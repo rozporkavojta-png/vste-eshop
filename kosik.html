@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="cs">
+ <head>
+  <link rel="icon" href="img/logo/vste-logo.svg"/>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1" name="viewport"/>
+  <title>Košík a pokladna – VŠTE Shop</title>
+  <meta content="Studentský návrh e-shopu VŠTE. Merch a výbava z jižních Čech." name="description"/>
+  <link href="https://fonts.googleapis.com" rel="preconnect"/>
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+  <link href="css/styl.css" rel="stylesheet"/>
+  <link href="css/stranky.css" rel="stylesheet"/>
+  <script src="js/data.js">
+  </script>
+  <script src="js/fotky.js">
+  </script>
+  <script src="js/ikony.js">
+  </script>
+  <script src="js/app.js">
+  </script>
+ </head>
+ <body>
+  <div id="hlavicka">
+  </div>
+  <main class="obal stranka" id="obsah">
+  </main>
+  <div id="paticka">
+  </div>
+  <script>
+/* Výdejní místa podle dotazníku: Zásilkovna (id box) a Balíkovna (id posta). Ukázková místa, ne skutečné pobočky. */
+const MISTA = { box: ["Ukázkové výdejní místo Zásilkovny – Lidická, České Budějovice", "Ukázkový Z-BOX – Nádraží, České Budějovice", "Ukázkový Z-BOX – Mercury, České Budějovice"],
+  posta: ["Ukázková Balíkovna – pošta Okružní, České Budějovice", "Ukázkový BALÍKOVNA-BOX – Pražská, České Budějovice", "Ukázková Balíkovna – Lannova třída, České Budějovice"] };
+function nastavMista(){const sel=document.getElementById('box');if(!sel)return;const d=document.querySelector('[name=doprava]:checked')?.value;if(!MISTA[d]||sel.dataset.pro===d)return;sel.dataset.pro=d;document.getElementById('box-nazev').textContent=d==='posta'?'Výdejní místo Balíkovny':'Výdejní místo Zásilkovny';sel.innerHTML='<option value="">Vyber výdejní místo</option>'+MISTA[d].map(m=>`<option>${m}</option>`).join('');}
+
+   $('#obsah').innerHTML='<p class="demo-pruh">Ukázkový e-shop – objednávka se nikam neodešle</p><h1>Košík a pokladna</h1><div id="pokladna"></div>';
+let dor='osobne',platba='kartou',hotovo=false;
+function dopravaCena(){return mezisoucet()>=DOPRAVA_ZDARMA_OD?0:DOPRAVA.find(d=>d.id===dor).cena;}
+function souhrn(){const s=mezisoucet();$$('[data-doprava-cena]').forEach(el=>{el.textContent=kc(s>=DOPRAVA_ZDARMA_OD?0:DOPRAVA.find(d=>d.id===el.dataset.dopravaCena).cena);});$('#souhrn-ceny').innerHTML=`<div class="radek-mezi"><span>Mezisoučet</span><b>${kc(s)}</b></div><div class="radek-mezi"><span>Doprava</span><b>${kc(dopravaCena())}</b></div><div class="radek-mezi soucet"><strong>Celkem</strong><strong>${kc(s+dopravaCena())}</strong></div>${dor==='osobne'?'<p>Osobní odběr máš zdarma.</p>':htmlDopravaZdarma(s)}`;$('#rekap').textContent=`${DOPRAVA.find(d=>d.id===dor).nazev} · ${platba==='kartou'?'Kartou':platba==='prevodem'?'Převodem':'Hotově'} · ${kc(s+dopravaCena())}`;}
+function pole(id,label,type='text',auto=''){return `<label class="pole">${label}<input id="${id}" name="${id}" type="${type}" ${auto?`autocomplete="${auto}"`:''} required aria-describedby="${id}-chyba"><span class="chyba" id="${id}-chyba" aria-live="polite"></span></label>`;}
+function vykresliPokladnu(){if(hotovo)return;const k=nactiKosik();if(!k.length){$('#pokladna').innerHTML='<section class="prazdny-stav"><h2>Košík je zatím prázdný</h2><p>Vyber si něco ze školy nebo jižních Čech.</p><a class="tl tl-cerne tl-velke" href="katalog.html">Prohlédnout katalog</a></section>';return;}if($('#objednavka')){$('#polozky').innerHTML=k.map((x,i)=>htmlPolozky(x,i).replaceAll('<button ', '<button type="button" ')).join('');souhrn();return;}
+$('#pokladna').innerHTML=`<div class="pokladna-layout"><form id="objednavka" novalidate><section class="krok"><h2><span class="cislo">1</span> Košík</h2><div id="polozky">${k.map((x,i)=>htmlPolozky(x,i).replaceAll('<button ', '<button type="button" ')).join('')}</div><a class="text-odkaz" href="katalog.html">Pokračovat v nákupu</a></section><section class="krok"><h2><span class="cislo">2</span> Doprava a platba</h2><fieldset><legend>Způsob doručení</legend><div class="formular">${DOPRAVA.map(d=>`<label class="volba"><input type="radio" name="doprava" value="${d.id}" ${d.id===dor?'checked':''}><span>${esc(d.nazev)}</span><span class="vpravo" data-doprava-cena="${d.id}">${kc(d.cena)}</span></label>`).join('')}</div></fieldset><p class="sekundarni">Ceny dopravy jsou ukázkové. Doručení zdarma od ${kc(DOPRAVA_ZDARMA_OD)}.</p><div id="vydej-info" class="demo-pruh">Ukázkové výdejní místo: Recepce VŠTE, Okružní 517/10, po–pá 8–16 h.</div><div id="box-pole" hidden><label class="pole"><span id="box-nazev">Výdejní místo</span><select id="box" required aria-describedby="box-chyba"><option value="">Vyber výdejní místo</option></select><span class="chyba" id="box-chyba"></span></label></div><div id="adresa" class="formular" hidden>${pole('ulice','Ulice a číslo domu','text','street-address')}<div class="dve-pole">${pole('mesto','Město','text','address-level2')}${pole('psc','PSČ','text','postal-code')}</div></div><fieldset><legend>Platba (ukázka)</legend><div class="vybery"><label class="volba"><input type="radio" name="platba" value="kartou" checked>Kartou</label><label class="volba"><input type="radio" name="platba" value="prevodem">Převodem</label><label class="volba" id="hotove-volba"><input type="radio" name="platba" value="hotove">Hotově při odběru</label></div></fieldset></section><section class="krok"><h2><span class="cislo">3</span> Kontakt a rekapitulace</h2><div class="formular">${pole('jmeno','Jméno a příjmení','text','name')}${pole('email','E-mail','email','email')}${pole('telefon','Telefon','tel','tel')}</div><div class="rekapitulace"><h3>Tvůj výběr</h3><p id="rekap"></p><p class="sekundarni">Na objednávku – výroba do 10 pracovních dnů. Osobní údaje se nikam neodesílají.</p></div><button class="tl tl-cerne tl-velke tl-plne">Dokončit ukázkovou objednávku</button><p class="sekundarni">Nic se neplatí. Dokončením se vyprázdní tento košík.</p></section></form><aside class="obj-souhrn"><h2>Souhrn objednávky</h2><div id="souhrn-ceny"></div><p class="sekundarni">Ukázka bez skutečné platby.</p><a class="text-odkaz" href="o-nas.html#kontakt">Kontakt a pomoc</a></aside></div>`;
+$('#polozky').addEventListener('click',e=>{const tl=e.target.closest('[data-ks],[data-odebrat]');if(!tl)return;const pred=nactiKosik(),i=Number(tl.dataset.ks??tl.dataset.odebrat),z=tl.dataset.z;if(!upravKosik(e))return;const k=nactiKosik();if(!k.length){$('#pokladna').insertAdjacentHTML('beforeend','<button class="tl tl-obrys" id="vratit">Vrátit odebrané položky</button>');$('#vratit').onclick=()=>{ulozKosik(pred);$('#polozky button')?.focus();};$('#vratit').focus();}else{const radek=$$('#polozky .polozka')[Math.min(i,k.length-1)];(z?radek.querySelector('[data-z="'+z+'"]'):radek.querySelector('[data-odebrat]'))?.focus();}});
+$('#objednavka').addEventListener('change',()=>{dor=$('[name=doprava]:checked').value;if(dor!=='osobne'&&$('[name=platba]:checked').value==='hotove')$('[name=platba][value=kartou]').checked=true;platba=$('[name=platba]:checked').value;$('#vydej-info').hidden=dor!=='osobne';$('#box-pole').hidden=dor==='osobne';$('#adresa').hidden=true;nastavMista();$('#hotove-volba').hidden=dor!=='osobne';souhrn();});
+$('#objednavka').addEventListener('submit',e=>{e.preventDefault();const ids=['jmeno','email','telefon',...(dor!=='osobne'?['box']:[])];let prvni=null;ids.forEach(id=>{const el=$('#'+id),val=el.value.trim();let chyba=!val?'Vyplň toto pole.':'';if(val&&id==='email'&&!el.validity.valid)chyba='Zadej platný e-mail.';if(val&&id==='telefon'&&(!/^\+?[\d\s()-]+$/.test(val)||!/^\d{9,15}$/.test(val.replace(/\D/g,''))))chyba='Zadej platné telefonní číslo.';if(val&&id==='psc'&&!/^\d{3}\s?\d{2}$/.test(val))chyba='Zadej PSČ ve tvaru 370 01.';$('#'+id+'-chyba').textContent=chyba;el.setAttribute('aria-invalid',!!chyba);if(chyba)prvni ||= el;});if(prvni){prvni.focus();return;}
+const k=nactiKosik(),s=mezisoucet(k),d=dopravaCena(),kontakt=ids.slice(0,3).map(id=>esc($('#'+id).value.trim())).join(' · '),misto=dor==='osobne'?'Ukázkové místo: Recepce VŠTE, Okružní 517/10, po–pá 8–16 h':$('#box').value;
+hotovo=true;$('#pokladna').innerHTML=`<section class="potvrzeni" tabindex="-1"><h2>Ukázková objednávka dokončena</h2><p><strong>Nic jsme neodeslali, nic se neplatí.</strong></p><p>Košík byl vyprázdněn. Toto je pouze souhrn ukázkového nákupu.</p><div>${k.map(x=>`<div class="radek-mezi"><span>${x.ks} × ${esc(x.typ==='b'?BALICKY.find(b=>b.id===x.id).nazev:produkt(x.id).nazev)}<small class="sekundarni"> ${esc(infoPolozky(x).pod)}</small></span><b>${kc(cenaPolozky(x)*x.ks)}</b></div>`).join('')}</div><p>${esc(misto)}</p><p>Platba: ${platba==='kartou'?'kartou':platba==='prevodem'?'převodem':'hotově'} (ukázka)</p><p>${kontakt}</p><div class="radek-mezi"><span>Doprava</span><b>${kc(d)}</b></div><div class="radek-mezi soucet"><strong>Celkem v ukázce</strong><strong>${kc(s+d)}</strong></div><a href="katalog.html" class="tl tl-cerne">Zpět do katalogu</a></section>`;ulozKosik([]);$('.potvrzeni').focus();});$('#objednavka').dispatchEvent(new Event('change'));}
+document.addEventListener('kosik-zmena',vykresliPokladnu);vykresliPokladnu();
+  </script>
+ </body>
+</html>

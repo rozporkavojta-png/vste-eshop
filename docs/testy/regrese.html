@@ -1,0 +1,65 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Regresní test VŠTE Shop</title>
+<!-- Spuštění: lokální server v ~/vste-eshop (python -m http.server 5300), pak otevřít http://localhost:5300/docs/testy/regrese.html
+     nebo headless: msedge --headless=new --dump-dom http://localhost:5300/docs/testy/regrese.html -->
+<iframe id="f" src="../../index.html" style="width:1400px;height:900px"></iframe>
+<pre id="o">běží…</pre>
+<script>
+const r = [], ch = [], B = "../../";
+let krok = 0;
+const ok = (podminka, text) => r.push((podminka ? "OK   " : "CHYBA") + " " + text);
+f.onload = () => {
+  f.contentWindow.addEventListener("error", e => ch.push(e.message));
+  setTimeout(() => { try {
+    const d = f.contentDocument, w = f.contentWindow;
+    const kosik = () => JSON.parse(w.localStorage.getItem("vste-eshop-kosik") || "[]");
+    if (krok === 0) {
+      krok = 1; w.localStorage.clear();
+      const i = d.querySelector("#hledat-pole");
+      const hledej = q => { i.value = q; i.dispatchEvent(new Event("input")); return [...d.querySelectorAll(".nas-produkt b")].map(b => b.textContent); };
+      ok(hledej("pero")[0]?.includes("Propiska"), "synonymum pero → propiska: " + hledej("pero")[0]);
+      ok(hledej("hrnicek").some(x => x.toLowerCase().includes("hrnek")), "hrníček → hrnek");
+      ok(hledej("black dogs").length >= 3, "black dogs: " + hledej("black dogs").join(" | "));
+      ok(hledej("xyzq").length === 0 && !!d.querySelector(".nas-prazdno"), "prázdné hledání má hlášku");
+      d.querySelector('.nav [data-kat="darky"]').click();
+      ok(d.querySelector("#mega").classList.contains("otevrene"), "mega menu Dárky se otevře");
+      d.querySelector('[data-pridat="tuzky"]').click();
+      ok(d.querySelector("#supl").classList.contains("otevrene") && kosik().length === 1, "rychlé přidání otevře košík");
+      ok(d.querySelector('[data-pridat="mikina"]').textContent.includes("velikost"), "mikina vyžaduje velikost");
+      ok(d.querySelectorAll("#oblibene .karta").length === 8, "oblíbené na kampusu: 8 nejžádanějších");
+      ok(d.querySelectorAll("#tymy .tym4").length === 7, "7 týmů VŠTE");
+      ok(d.querySelector(".logo img")?.getAttribute("src").includes("vste-logo.svg"), "oficiální logo v hlavičce");
+      f.src = B + "katalog.html?kat=obleceni&vel=M";
+    } else if (krok === 1) {
+      krok = 2;
+      ok(+d.querySelector("#pocet").textContent.split(" ")[0] >= 3, "oblečení ve velikosti M: " + d.querySelector("#pocet").textContent);
+      d.querySelector('[data-zrusit="vse"]').click();
+      ok(w.location.search === "?kat=obleceni", "zrušení filtrů → URL " + w.location.search);
+      f.src = B + "produkt.html?id=dres-black-dogs";
+    } else if (krok === 2) {
+      krok = 3;
+      const cta = d.querySelector("#hlavni-cta"); cta.click();
+      ok(kosik().length === 1, "dres bez velikosti nejde do košíku");
+      [...d.querySelectorAll("[data-vel]")].find(b => b.dataset.vel === "L").click();
+      cta.click();
+      ok(kosik().some(x => x.id === "dres-black-dogs" && x.velikost === "L"), "dres L v košíku");
+      ok(d.querySelectorAll(".vlastnosti li").length === 3, "3 body „co umí“");
+      ok(!!d.querySelector(".parametry dt"), "tabulka parametrů");
+      ok(!!d.querySelector(".zajem-detail"), "zájem z dotazníku na detailu");
+      f.src = B + "kosik.html";
+    } else if (krok === 3) {
+      krok = 4;
+      const posta = d.querySelector('[name=doprava][value=posta]'); posta.click(); posta.dispatchEvent(new Event("change", { bubbles: true }));
+      const o = [...d.querySelectorAll("#box option")].map(x => x.textContent);
+      ok(o.some(x => x.includes("Balíkovna")), "Balíkovna nabízí výdejní místa");
+      ok(!!d.querySelector("#box-pole") && !d.querySelector("#box-pole").hidden, "výběr výdejního místa je vidět");
+      f.src = B + "plan.html";
+    } else {
+      ok(d.querySelectorAll("#d-produkty tr").length >= 40, "plán: tabulka zájmu z dotazníku (" + d.querySelectorAll("#d-produkty tr").length + ")");
+      r.push("JS chyby: " + (ch.length ? ch.join("; ") : "žádné"));
+      o.textContent = r.join("\n");
+    }
+  } catch (e) { o.textContent = r.join("\n") + "\nVÝJIMKA v kroku " + krok + ": " + e.message; } }, 1200);
+};
+</script>

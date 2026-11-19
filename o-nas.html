@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="cs">
+ <head>
+  <link rel="icon" href="img/logo/vste-logo.svg"/>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1" name="viewport"/>
+  <title>O e-shopu – VŠTE Shop</title>
+  <meta content="Studentský návrh e-shopu VŠTE. Merch a výbava z jižních Čech." name="description"/>
+  <link href="https://fonts.googleapis.com" rel="preconnect"/>
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+  <link href="css/styl.css" rel="stylesheet"/>
+  <link href="css/stranky.css" rel="stylesheet"/>
+  <script src="js/data.js">
+  </script>
+  <script src="js/fotky.js">
+  </script>
+  <script src="js/ikony.js">
+  </script>
+  <script src="js/app.js">
+  </script>
+ </head>
+ <body>
+  <div id="hlavicka">
+  </div>
+  <main class="obal stranka" id="obsah">
+  </main>
+  <div id="paticka">
+  </div>
+  <script>
+   $('#obsah').innerHTML=`<header class="uvod-stranky"><h1>O e-shopu</h1><p>Ze školy. Z jižních Čech.</p></header><div class="o-nas-layout"><nav class="obsah-navigace" aria-label="Na této stránce"><a href="#pribeh">Náš příběh</a><a href="#doprava">Doprava a platba</a><a href="#vydej">Výdej na VŠTE</a><a href="#vraceni">Vrácení a výměna</a><a href="#kontakt">Kontakt</a><a href="#dilny">Dílny a výrobci</a></nav><div class="informace"><section id="pribeh"><h2>Studentský nápad, regionální příběh</h2><p>E-shop vzniká jako studentský projekt Vysoké školy technické a ekonomické v Českých Budějovicích. Spojuje školní merch, hry a praktickou výbavu pro studium s nápady na výrobu přímo ve škole a v regionu.</p><p>Chceme propojit studentské návrhy, 3D tisk, jihočeské řemeslo a práci chráněných dílen. Uvedení dodavatelé jsou zatím návrhy ke spolupráci. Nejde o potvrzené obchodní vztahy ani schválenou nabídku výrobků.</p><p class="demo-pruh">Toto je ukázkový e-shop. Objednávky ani poptávky se nikam neodesílají a neprobíhají platby.</p></section><section id="doprava"><h2>Doprava a platba</h2><p>Ukázkový ceník dopravy. Zboží je na objednávku, s uvedenou výrobou do 10 pracovních dnů. Konkrétní podmínky a lhůty musí před zahájením prodeje potvrdit provozovatel.</p><div class="tabulka-scroll"><table><thead><tr><th>Způsob doručení</th><th>Cena</th></tr></thead><tbody id="doprava-tabulka"></tbody></table></div><p id="limit-dopravy"></p><p>Navržené platby: kartou nebo převodem; hotově pouze při osobním odběru na VŠTE. V ukázkové pokladně se žádná platba neprovádí.</p></section><section id="vydej"><h2>Výdej na VŠTE</h2><p><strong>Ukázkové údaje:</strong> Recepce VŠTE, Okružní 517/10, České Budějovice. Pondělí až pátek 8–16 h.</p><p>Osobní odběr je v návrhu zdarma. Přesné místo, otevírací dobu a způsob oznámení připravené objednávky doplní provozovatel před spuštěním prodeje. Na základě této ukázky do školy pro zboží nechoď.</p></section><section id="vraceni"><h2>Vrácení a výměna velikosti</h2><p>Pro běžné zboží návrh počítá s vrácením do 14 dnů od převzetí a s výměnou velikosti po domluvě. Personalizované kusy vyrobené podle zadání nelze vrátit v rámci běžného odstoupení; případné vady tím nejsou dotčené.</p><p>Před vrácením nebo výměnou bude potřeba kontaktovat provozovatele a domluvit další postup. Kontaktní údaje, formulář odstoupení, reklamační postup a konečné obchodní podmínky zatím nejsou doplněné. Tyto informace popisují zamýšlený provoz studentského projektu.</p></section><section id="kontakt"><h2>Kontakt</h2><address>Vysoká škola technická a ekonomická v Českých Budějovicích<br>Okružní 517/10<br>370 01 České Budějovice</address><dl class="kontakt-udaje"><dt>E-mail e-shopu</dt><dd>doplní provozovatel</dd><dt>Telefon e-shopu</dt><dd>doplní provozovatel</dd></dl><p class="sekundarni">Adresa školy neznamená potvrzení provozovatele e-shopu. Jeho identifikaci a kontaktní osobu je nutné doplnit před skutečným prodejem.</p></section><section id="dilny"><h2>Dílny a výrobci</h2><p>Přehled zamýšlené výroby. Všichni uvedení dodavatelé mají stav <span class="odznak">návrh</span> a vyžadují ověření.</p><div class="tabulka-scroll"><table class="dodavatele"><thead><tr><th>Produkt</th><th>Výroba</th><th>Navržený dodavatel</th></tr></thead><tbody id="dilny-tabulka"></tbody></table></div></section></div></div>`;
+$('#doprava-tabulka').innerHTML=DOPRAVA.map(d=>`<tr><th>${esc(d.nazev)}</th><td>${kc(d.cena)}</td></tr>`).join('');$('#limit-dopravy').textContent=`Doprava zdarma při nákupu od ${kc(DOPRAVA_ZDARMA_OD)}. Osobní odběr je zdarma vždy.`;$('#dilny-tabulka').innerHTML=PRODUKTY.map(p=>`<tr><th><a class="text-odkaz" href="produkt.html?id=${p.id}">${esc(p.nazev)}</a></th><td>${esc(p.vyroba)}</td><td><span class="odznak">návrh</span> ${esc(p.dodavatel)}</td></tr>`).join('');
+  </script>
+ </body>
+</html>

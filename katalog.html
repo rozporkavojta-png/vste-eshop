@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Obchod – VŠTE Shop</title>
+<link rel="icon" href="img/logo/vste-logo.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styl.css">
+<script src="js/data.js"></script><script src="js/fotky.js"></script><script src="js/ikony.js"></script><script src="js/app.js"></script>
+</head>
+<body>
+<div id="hlavicka"></div>
+
+<main id="obsah" class="obal katalog">
+  <div class="kat-hlava">
+    <nav class="drobky" aria-label="Drobečková navigace" id="drobky"></nav>
+    <h1 id="titulek">Všechny produkty</h1>
+    <p id="podtitulek" class="mali"></p>
+  </div>
+  <div class="podkat-chipy nas-chipy" id="podkat"></div>
+
+  <div class="filtr-lista">
+    <button class="tl tl-obrys" id="otevrit-filtry" aria-controls="panel-filtru" aria-expanded="false">
+      <svg class="ik" viewBox="0 0 24 24"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>
+      Filtry a řazení<span class="pocet-filtru" id="pocet-filtru"></span></button>
+    <div class="rychle-filtry nas-chipy" id="rychle"></div>
+    <label class="razeni"><span class="sr">Řadit</span>
+      <select id="razeni">
+        <option value="">Doporučené</option>
+        <option value="levne">Od nejlevnějšího</option>
+        <option value="drahe">Od nejdražšího</option>
+        <option value="nazev">Podle názvu A–Z</option>
+      </select></label>
+  </div>
+  <div class="aktivni-filtry" id="aktivni" aria-live="polite"></div>
+  <p class="mali vysledky" id="pocet" aria-live="polite"></p>
+
+  <div id="balicky-darky"></div>
+  <div class="mrizka" id="vypis"></div>
+</main>
+
+<aside class="supl panel-filtru" id="panel-filtru" tabindex="-1" role="dialog" aria-label="Filtry a řazení">
+  <div class="supl-hlava"><h3>Filtry a řazení</h3><button class="ikona-tl" data-zavrit-filtry aria-label="Zavřít filtry"><svg class="ik" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <div class="supl-telo" id="filtry-telo"></div>
+  <div class="supl-pata" style="grid-template-columns:1fr 1.4fr">
+    <button class="tl tl-obrys" id="vymazat-panel">Vymazat vše</button>
+    <button class="tl tl-cerne" data-zavrit-filtry id="zobrazit">Zobrazit</button>
+  </div>
+</aside>
+
+<div id="paticka"></div>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  /* ---------- stav ze URL ---------- */
+  const url = new URLSearchParams(location.search);
+  const cislo = v => { const n = Math.floor(Number(v)); return Number.isFinite(n) && n > 0 ? Math.min(n, 100000) : 0; };
+  const seznam = k => (url.get(k) || "").split(",").filter(Boolean);
+  const stav = {
+    kat: kategorie(url.get("kat")) ? url.get("kat") : "",
+    pod: url.get("pod") || "",
+    stitek: [...new Set(seznam("stitek"))].filter(s => Object.hasOwn(STITKY, s)),
+    vel: [...new Set(seznam("vel"))].filter(v => PRODUKTY.some(p => (p.velikosti || []).includes(v))),
+    od: cislo(url.get("od")),
+    do: cislo(url.get("do")),
+    q: (url.get("q") || "").slice(0, 80),
+    razeni: ["levne", "drahe", "nazev"].includes(url.get("razeni")) ? url.get("razeni") : "",
+    oblibene: url.get("oblibene") === "1",
+    darky: url.get("darky") === "1",
+  };
+  if (stav.pod && !(kategorie(stav.kat)?.podkat || []).some(([id]) => id === stav.pod)) stav.pod = "";
+  if (stav.od && stav.do && stav.od > stav.do) [stav.od, stav.do] = [stav.do, stav.od];
+  const KOLEKCE = [["novinka", "Novinky"], ["region", "Z jižních Čech"], ["dilna", "Z chráněných dílen"], ["3d", "3D tisk ze školy"], ["eko", "Eko"]];
+  const CENY = [[0, 300, "Do 300 Kč"], [300, 600, "300–600 Kč"], [600, 0, "Nad 600 Kč"]];
+
+  function zapisUrl() {
+    const u = new URLSearchParams();
+    if (stav.kat) u.set("kat", stav.kat);
+    if (stav.pod) u.set("pod", stav.pod);
+    if (stav.stitek.length) u.set("stitek", stav.stitek.join(","));
+    if (stav.vel.length) u.set("vel", stav.vel.join(","));
+    if (stav.od) u.set("od", stav.od);
+    if (stav.do) u.set("do", stav.do);
+    if (stav.q) u.set("q", stav.q);
+    if (stav.razeni) u.set("razeni", stav.razeni);
+    if (stav.oblibene) u.set("oblibene", "1");
+    if (stav.darky) u.set("darky", "1");
+    history.replaceState(null, "", "katalog.html" + (u.toString() ? "?" + u : ""));
+  }
+
+  /* ---------- filtrování ---------- */
+  const DARKOVE_KAT = ["hry", "domov", "outdoor"];
+  function zaklad() {           // produkty před volitelnými filtry (kategorie, hledání, oblíbené, dárky)
+    let ps = stav.q ? hledat(stav.q) : PRODUKTY.slice();
+    if (stav.oblibene) { const o = oblibene(); ps = ps.filter(p => o.has(p.id)); }
+    if (stav.darky) ps = ps.filter(p => DARKOVE_KAT.includes(p.kat) || p.stitky.includes("klicovy"));
+    if (stav.kat) ps = ps.filter(p => p.kat === stav.kat);
+    return ps;
+  }
+  function filtruj(ps, krome = "") {
+    return ps.filter(p =>
+      (krome === "pod" || !stav.pod || p.podkat === stav.pod) &&
+      (krome === "stitek" || stav.stitek.every(s => p.stitky.includes(s))) &&          // AND mezi vlastnostmi
+      (krome === "vel" || !stav.vel.length || (p.velikosti || []).some(v => stav.vel.includes(v))) &&   // OR mezi velikostmi
+      (krome === "cena" || ((!stav.od || p.cena >= stav.od) && (!stav.do || p.cena <= stav.do))));
+  }
+  function serad(ps) {
+    const r = ps.slice();
+    if (stav.razeni === "levne") r.sort((a, b) => a.cena - b.cena);
+    else if (stav.razeni === "drahe") r.sort((a, b) => b.cena - a.cena);
+    else if (stav.razeni === "nazev") r.sort((a, b) => a.nazev.localeCompare(b.nazev, "cs"));
+    else if (!stav.q) r.sort((a, b) => (b.stitky.includes("klicovy") - a.stitky.includes("klicovy")));   // doporučené: klíčové napřed
+    return r;
+  }
+
+  /* ---------- vykreslení ---------- */
+  /* překreslení nahradí ovladače – zapamatovat si, který měl focus, a vrátit ho */
+  function klicFocusu() {
+    const a = document.activeElement; if (!a || a === document.body) return null;
+    for (const at of ["data-pod", "data-stitek", "data-f-stitek", "data-f-vel", "data-f-cena", "data-zrusit"])
+      if (a.hasAttribute(at)) return `[${at}="${CSS.escape(a.getAttribute(at))}"]`;
+    if (a.id) return "#" + CSS.escape(a.id);
+    if (a.name && a.value !== undefined && a.type === "radio") return `[name="${a.name}"][value="${CSS.escape(a.value)}"]`;
+    return null;
+  }
+  function vykresli() {
+    const fk = klicFocusu();
+    const z = zaklad();
+    const ps = serad(filtruj(z));
+    const k = kategorie(stav.kat);
+
+    // titulek a drobečky
+    const podN = stav.pod ? podkategorie(stav.kat, stav.pod) : "";
+    const titul = stav.q ? `Výsledky pro „${stav.q}“` : stav.oblibene ? "Oblíbené" : stav.darky ? "Dárky" : podN || k?.nazev
+      || (stav.stitek.length === 1 ? KOLEKCE.find(([s]) => s === stav.stitek[0])?.[1] : "") || "Všechny produkty";
+    $("#titulek").textContent = titul;
+    
+    document.title = titul + " – VŠTE Shop";
+    $("#podtitulek").textContent = stav.q ? "" : stav.oblibene ? "Produkty, které sis označil srdíčkem. Ukládají se jen v tomhle prohlížeči."
+      : stav.darky ? "Hry, dobroty a věci, které potěší – od drobností po balíčky." : (!podN && k?.popis) || "";
+    const dr = ['<a href="index.html">Domů</a>', '<a href="katalog.html">Obchod</a>'];
+    if (k) dr.push(podN ? `<a href="katalog.html?kat=${k.id}">${esc(k.nazev)}</a>` : `<span aria-current="page">${esc(k.nazev)}</span>`);
+    if (podN) dr.push(`<span aria-current="page">${esc(podN)}</span>`);
+    $("#drobky").innerHTML = dr.join('<span aria-hidden="true">/</span>');
+
+    // podkategorie jako rychlé odkazy
+    const zp = filtruj(z, "pod");
+    $("#podkat").innerHTML = k ? `<button class="chip${stav.pod ? "" : " aktivni"}" data-pod="">Vše <span class="mali">${zp.length}</span></button>` +
+      k.podkat.map(([id, n]) => { const c = zp.filter(p => p.podkat === id).length;
+        return `<button class="chip${stav.pod === id ? " aktivni" : ""}" data-pod="${id}"${c ? "" : " disabled"}>${esc(n)} <span class="mali">${c}</span></button>`; }).join("")
+      : (!stav.q && !stav.oblibene ? KATEGORIE.map(kk => `<a class="chip" href="katalog.html?kat=${kk.id}">${esc(kk.nazev)}</a>`).join("") : "");
+
+    // rychlé filtry (kolekce) v liště
+    $("#rychle").innerHTML = KOLEKCE.slice(0, 4).map(([s, n]) => {
+      const c = filtruj(z, "stitek").filter(p => p.stitky.includes(s)).length;
+      return c ? `<button class="chip${stav.stitek.includes(s) ? " aktivni" : ""}" data-stitek="${s}" aria-pressed="${stav.stitek.includes(s)}">${n}</button>` : "";
+    }).join("");
+
+    // aktivní filtry
+    const akt = [];
+    stav.stitek.forEach(s => akt.push([`stitek:${s}`, KOLEKCE.find(([x]) => x === s)?.[1] || s]));
+    stav.vel.forEach(v => akt.push([`vel:${v}`, "Velikost " + v]));
+    if (stav.od || stav.do) akt.push(["cena", stav.od && stav.do ? `${stav.od}–${stav.do} Kč` : stav.do ? `Do ${stav.do} Kč` : `Od ${stav.od} Kč`]);
+    if (stav.q) akt.push(["q", `Hledání: ${stav.q}`]);
+    $("#aktivni").innerHTML = akt.length ? akt.map(([id, n]) => `<button class="chip aktivni" data-zrusit="${esc(id)}" aria-label="Zrušit filtr ${esc(n)}">${esc(n)} <span class="x" aria-hidden="true">×</span></button>`).join("")
+      + `<button class="odkaz" data-zrusit="vse">Vymazat vše</button>` : "";
+    const nf = stav.stitek.length + stav.vel.length + (stav.od || stav.do ? 1 : 0);
+    $("#pocet-filtru").textContent = nf ? ` (${nf})` : "";
+
+    $("#pocet").textContent = `${ps.length} ${tvar(ps.length, "produkt", "produkty", "produktů")}`;
+    $("#zobrazit").textContent = `Zobrazit ${ps.length} ${tvar(ps.length, "produkt", "produkty", "produktů")}`;
+    $("#razeni").value = stav.razeni;
+
+    $("#balicky-darky").innerHTML = stav.darky && !nf ? `<h2 class="mezi-nadpis">Balíčky za méně</h2><div class="balicky">${BALICKY.map(kartaBalicku).join("")}</div><h2 class="mezi-nadpis">Jednotlivé dárky</h2>` : "";
+
+    $("#vypis").innerHTML = ps.length ? ps.map(kartaProduktu).join("") : prazdno(z);
+    vykresliPanel(z);
+    zapisUrl();
+    if (fk) { const el = $(fk); if (el && el !== document.activeElement) el.focus({ preventScroll: true }); }
+  }
+  function prazdno(z) {
+    if (stav.oblibene && !oblibene().size)
+      return `<div class="prazdny-stav" style="grid-column:1/-1"><b style="color:var(--text);font-size:18px">Zatím nemáš žádné oblíbené</b><span>Klikni na srdíčko u produktu a najdeš ho tady.</span><a class="tl tl-cerne" href="katalog.html">Prohlédnout obchod</a></div>`;
+    const tipy = stav.q ? `<span>Zkus jiné slovo, třeba <a class="odkaz" href="katalog.html?q=mikina">mikina</a>, <a class="odkaz" href="katalog.html?q=puzzle">puzzle</a> nebo <a class="odkaz" href="katalog.html?q=hrnek">hrnek</a>.</span>` : "";
+    return `<div class="prazdny-stav" style="grid-column:1/-1"><b style="color:var(--text);font-size:18px">Takovou kombinaci nemáme</b>
+      <span>Vybraným filtrům neodpovídá žádný produkt${z.length ? ` (bez nich jich je ${z.length})` : ""}.</span>${tipy}
+      <button class="tl tl-cerne" data-zrusit="vse">Zrušit filtry</button></div>`;
+  }
+
+  /* ---------- panel filtrů ---------- */
+  function vykresliPanel(z) {
+    const vel = [...new Set(z.flatMap(p => p.velikosti || []))];
+    const poradi = ["XS", "S", "M", "L", "XL", "XXL"];
+    vel.sort((a, b) => (poradi.indexOf(a) + 1 || 99) - (poradi.indexOf(b) + 1 || 99) || a.localeCompare(b));
+    const zs = filtruj(z, "stitek");
+    $("#filtry-telo").innerHTML = `
+      ${!stav.kat && !stav.oblibene ? `<fieldset class="fset"><legend>Kategorie</legend>${KATEGORIE.map(k => {
+        const c = filtruj(stav.q ? hledat(stav.q) : PRODUKTY).filter(p => p.kat === k.id).length;
+        return `<a class="volba-radek" href="katalog.html?kat=${k.id}${stav.q ? "&q=" + encodeURIComponent(stav.q) : ""}">${esc(k.nazev)}<span>${c}</span></a>`; }).join("")}</fieldset>` : ""}
+      <fieldset class="fset"><legend>Kolekce a původ</legend>${KOLEKCE.map(([s, n]) => {
+        const c = zs.filter(p => p.stitky.includes(s)).length;
+        return `<label class="volba-radek${c ? "" : " neni"}"><input type="checkbox" data-f-stitek="${s}" ${stav.stitek.includes(s) ? "checked" : ""} ${c || stav.stitek.includes(s) ? "" : "disabled"}> ${n}<span>${c}</span></label>`; }).join("")}</fieldset>
+      ${vel.length ? `<fieldset class="fset"><legend>Velikost</legend><div class="nas-chipy">${vel.map(v => `<button class="chip${stav.vel.includes(v) ? " aktivni" : ""}" data-f-vel="${esc(v)}" aria-pressed="${stav.vel.includes(v)}">${esc(v)}</button>`).join("")}</div>
+        <p class="mali" style="margin-top:8px">Ukážeme produkty, které se šijí v aspoň jedné vybrané velikosti.</p></fieldset>` : ""}
+      <fieldset class="fset"><legend>Cena</legend>
+        <div class="nas-chipy">${CENY.map(([o, d, n]) => `<button class="chip${stav.od === o && stav.do === d ? " aktivni" : ""}" data-f-cena="${o}-${d}">${n}</button>`).join("")}</div>
+        <div class="cena-pole"><label class="pole">Od (Kč)<input type="number" min="0" step="50" id="f-od" value="${stav.od || ""}" inputmode="numeric"></label>
+          <label class="pole">Do (Kč)<input type="number" min="0" step="50" id="f-do" value="${stav.do || ""}" inputmode="numeric"></label></div></fieldset>
+      <fieldset class="fset"><legend>Řazení</legend>${[["", "Doporučené"], ["levne", "Od nejlevnějšího"], ["drahe", "Od nejdražšího"], ["nazev", "Podle názvu A–Z"]].map(([v, n]) =>
+        `<label class="volba-radek"><input type="radio" name="f-razeni" value="${v}" ${stav.razeni === v ? "checked" : ""}> ${n}</label>`).join("")}</fieldset>`;
+  }
+  $("#otevrit-filtry").addEventListener("click", e => otevriPanel($("#panel-filtru"), e.currentTarget));
+  $$("[data-zavrit-filtry]").forEach(b => b.addEventListener("click", () => zavriPanel()));
+  $("#vymazat-panel").addEventListener("click", () => { zrusit("vse"); });
+
+  function zrusit(id) {
+    if (id === "vse") { stav.stitek = []; stav.vel = []; stav.od = stav.do = 0; stav.pod = ""; stav.q = ""; const i = $("#hledat-pole"); if (i) i.value = ""; }
+    else if (id.startsWith("stitek:")) stav.stitek = stav.stitek.filter(s => s !== id.slice(7));
+    else if (id.startsWith("vel:")) stav.vel = stav.vel.filter(v => v !== id.slice(4));
+    else if (id === "cena") stav.od = stav.do = 0;
+    else if (id === "q") { stav.q = ""; const i = $("#hledat-pole"); if (i) i.value = ""; }
+    vykresli();
+  }
+  const prepni = (pole, h) => pole.includes(h) ? pole.filter(x => x !== h) : [...pole, h];
+  document.addEventListener("click", e => {
+    const t = e.target.closest("[data-pod],[data-stitek],[data-zrusit],[data-f-vel],[data-f-cena]");
+    if (!t || t.closest(".naseptavac")) return;
+    if (t.dataset.pod !== undefined) stav.pod = t.dataset.pod;
+    else if (t.dataset.stitek) stav.stitek = prepni(stav.stitek, t.dataset.stitek);
+    else if (t.dataset.zrusit) return zrusit(t.dataset.zrusit);
+    else if (t.dataset.fVel) stav.vel = prepni(stav.vel, t.dataset.fVel);
+    else if (t.dataset.fCena) { const [o, d] = t.dataset.fCena.split("-").map(Number); const stejne = stav.od === o && stav.do === d; stav.od = stejne ? 0 : o; stav.do = stejne ? 0 : d; }
+    vykresli();
+  });
+  $("#panel-filtru").addEventListener("change", e => {
+    if (e.target.dataset.fStitek) stav.stitek = prepni(stav.stitek, e.target.dataset.fStitek);
+    else if (e.target.name === "f-razeni") stav.razeni = e.target.value;
+    else if (e.target.id === "f-od") stav.od = Math.max(0, +e.target.value || 0);
+    else if (e.target.id === "f-do") stav.do = Math.max(0, +e.target.value || 0);
+    else return;
+    vykresli();
+  });
+  $("#razeni").addEventListener("change", e => { stav.razeni = e.target.value; vykresli(); });
+  // oblíbené se mění srdíčkem i přímo ve výpisu
+  document.addEventListener("click", e => { if (stav.oblibene && e.target.closest("[data-oblibene]")) setTimeout(vykresli, 0); });
+  vykresli();
+});
+</script>
+</body>
+</html>

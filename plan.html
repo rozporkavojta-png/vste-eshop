@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plán e-shopu – VŠTE Shop</title>
+<link rel="icon" href="img/logo/vste-logo.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styl.css">
+<script src="js/data.js"></script><script src="js/fotky.js"></script><script src="js/ikony.js"></script><script src="js/app.js"></script>
+</head>
+<body>
+<div id="hlavicka"></div>
+
+<main id="obsah"><section class="obal plan-uvod"><div>
+  <span class="popisek">Seminář 8. 10. 2026 · dotazník 12. 11. 2026</span>
+  <h1>Plán e-shopu VŠTE</h1>
+  <p class="plan-perex" style="color:var(--text-2);max-width:720px;font-size:1.15rem">Co prodávat, komu, kdo to vyrobí a jak na tom vydělat. Cílová skupina jsou studenti, sekundárně absolventi, rodiče, firmy a návštěvníci jižních Čech. Sortiment vychází z dotazníku mezi studenty; náklady a marže jsou odhady – vše se počítá z <code>js/data.js</code>.</p>
+</div></section>
+
+<section class="sekce" style="padding-top:24px" id="dotaznik"><div class="obal">
+  <div class="hlava-sekce"><div><span class="popisek">Výsledky dotazníku</span><h2>Co studenti chtějí</h2></div>
+    <p id="d-perex"></p></div>
+  <div class="dlazdice" id="d-cisla"></div>
+  <div class="dva-sloupce">
+    <div class="box"><h3>Proč by nakupovali</h3><div id="d-duvody"></div></div>
+    <div class="box"><h3>Co z toho plyne pro e-shop</h3><ul id="d-zavery"></ul></div>
+  </div>
+  <div class="tabulka-obal" style="margin-top:16px"><table>
+    <thead><tr><th>#</th><th>Produkt v e-shopu</th><th>Kategorie</th><th class="cislo">Zájem</th><th class="cislo">Cena</th></tr></thead>
+    <tbody id="d-produkty"></tbody></table></div>
+  <p class="mali" style="margin-top:12px" id="d-vyrazeno"></p>
+</div></section>
+
+<section class="sekce" style="padding-top:20px"><div class="obal">
+  <div class="dlazdice" id="dlazdice"></div>
+
+  <div class="hlava-sekce"><div><span class="popisek">Portfolio</span><h2>15 nejžádanějších produktů</h2></div>
+    <p>Cena je s DPH 21 %, marže se počítá z ceny bez DPH mínus náklad na kus.
+      <label style="display:block;margin-top:10px;color:var(--text)">Prodej za rok od každého produktu:
+        <input type="number" id="kusy" value="80" min="0" step="10" style="width:90px;padding:6px 10px;border-radius:8px;border:1px solid var(--linka);font:inherit"> ks</label></p></div>
+  <div class="tabulka-obal"><table>
+    <thead><tr><th>Produkt</th><th>Pro koho</th><th>Výroba</th><th class="cislo">Náklad</th><th class="cislo">Cena</th><th class="cislo">Marže / ks</th><th class="cislo">Zisk za rok</th></tr></thead>
+    <tbody id="portfolio"></tbody>
+    <tfoot id="portfolio-soucet"></tfoot>
+  </table></div>
+</div></section>
+
+<section class="sekce" style="padding-top:0"><div class="obal dva-sloupce">
+  <div class="box">
+    <span class="popisek">Nejen e-shop</span>
+    <h3>Další zdroje příjmů</h3>
+    <ul>
+      <li><b>3D tisk na zakázku</b> – pro studenty, firmy i veřejnost; tiskárny škola už má, náklad je hlavně filament.</li>
+      <li><b>Týmový merch</b> – dresy a šály pro hokej, e-sport a studentské spolky; objednávky po desítkách kusů.</li>
+      <li><b>Firemní dárky (B2B)</b> – balíčky pro partnery školy a konference; od chráněné dílny jako náhradní plnění.</li>
+      <li><b>Workshopy</b> – 3D modelování pro střední školy = zároveň nábor budoucích studentů.</li>
+      <li><b>Dny otevřených dveří, Gaudeamus, promoce</b> – stánek a předprodej balíčků.</li>
+      <li><b>Dárkové poukazy</b> – v další fázi.</li>
+    </ul>
+  </div>
+  <div class="box">
+    <span class="popisek">Cílová skupina</span>
+    <h3>Pro koho</h3>
+    <div id="rozdeleni"></div>
+  </div>
+</div></section>
+
+<section class="sekce" style="padding-top:0"><div class="obal dva-sloupce">
+  <div class="box">
+    <span class="popisek">Jak to vyrábět</span>
+    <h3>Tři cesty výroby</h3>
+    <ul>
+      <li><b>Vlastní 3D tisk</b> (<span id="n3d"></span> produktů) – nejvyšší marže, výroba na objednávku, žádný sklad. Modely navrhují studenti v předmětech CAD.</li>
+      <li><b>Chráněné dílny</b> (<span id="ndil"></span> produktů) – textil, dřevo, kůže, kompletace balíčků. Sociální rozměr + náhradní plnění pro firmy.</li>
+      <li><b>Regionální výrobci</b> (<span id="nreg"></span> produktů) – med, keramika, psací potřeby, tisk her a puzzle. Malé série, potisk/etiketa VŠTE.</li>
+    </ul>
+    <p class="mali">Sklad držet jen u nejprodávanějších kusů (starterpack, lahve, kšiltovky). Ostatní vyrábět na objednávku nebo v předprodeji (hry, puzzle od 100 ks).</p>
+  </div>
+  <div class="box">
+    <span class="popisek">Slogany</span>
+    <h3>Značka a produkty</h3>
+    <ul id="slogany"></ul>
+  </div>
+</div></section>
+
+<section class="sekce" style="padding-top:0"><div class="obal">
+  <div class="box">
+    <span class="popisek">Další kroky</span>
+    <h3>Postup</h3>
+    <ol class="kroky">
+      <li><div><b>Oslovit dodavatele</b><span>Chráněné dílny v kraji, včelaři, keramika, kožedělná dílna, výrobce her a puzzle – nabídky a minimální série.</span></div></li>
+      <li><div><b>Pilotní sortiment</b><span>Začít 3D tiskem a starterpackem (nízké náklady), otestovat na Dni otevřených dveří.</span></div></li>
+      <li><div><b>Fotky a design</b><span>Nahradit kreslené ilustrace fotkami (pole <code>foto</code> v data.js), soutěž studentů o design her a dresů.</span></div></li>
+      <li><div><b>Platby a doprava</b><span>Napojit platební bránu a výdejní boxy, nasadit web.</span></div></li>
+      <li><div><b>Poukazy a B2B</b><span>Dárkové poukazy, firemní katalog a nabídka náhradního plnění.</span></div></li>
+    </ol>
+  </div>
+</div></section>
+
+</main>
+<div id="paticka"></div>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const bezDph = c => c / 1.21;
+  const marze = p => Math.round(bezDph(p.cena) - p.naklad);
+  const proText = { unisex: "Unisex", muzi: "Muži", zeny: "Ženy" };
+  const vyrobaText = p => p.stitky.includes("3d") ? "3D tisk VŠTE" : p.stitky.includes("dilna") ? "Chráněná dílna" : p.stitky.includes("region") ? "Jihočeský výrobce" : "Dodavatel + potisk";
+  const klicove = PRODUKTY.filter(p => p.zajem).sort((a, b) => b.zajem - a.zajem).slice(0, 15);
+
+  /* výsledky dotazníku */
+  const D = DOTAZNIK, pruh = (t, v) => `<div style="margin:10px 0"><div class="radek-mezi"><span>${t}</span><b>${v} %</b></div><div class="marze-pruh"><div style="width:${v}%"></div></div></div>`;
+  $("#d-perex").textContent = `Dotazník ${D.datum}, ${D.respondentu} odpovědí (62 % žen, 53 % prváků, 84 % prezenční studium). Zájem = podíl odpovědí „určitě ano“ a „spíše ano“.`;
+  $("#d-cisla").innerHTML = `<div><b>${D.logo.decentni} %</b><span>chce decentní a minimalistické logo</span></div>
+    <div><b>${D.hlasky.jenLogo} / ${D.hlasky.sHlaskou} %</b><span>jen logo / s vtipnou hláškou</span></div>
+    <div><b>${D.personalizace} %</b><span>chce personalizaci produktů</span></div>
+    <div><b>${D.doprava.osobne} %</b><span>chce osobní odběr ve škole (zbytek Zásilkovna/Balíkovna)</span></div>`;
+  $("#d-duvody").innerHTML = D.duvody.map(([t, v]) => pruh(t, v)).join("");
+  $("#d-zavery").innerHTML = [
+    "Logo všude malé: výšivka, gravír, slepotisk – žádné velké nápisy.",
+    "U triček, tašek a hrnků dvě provedení: decentní logo, nebo hláška.",
+    "Personalizace (jméno, hláška, rok promoce) jako placený doplněk.",
+    "Osobní odběr ve škole zdarma; Zásilkovna 69 Kč, Balíkovna 59 Kč.",
+    `Lokální výroba: připlatit si chce ${D.priplatek.ano} %, ${D.priplatek.zalezi} % podle produktu → regionální produkty jako doplněk, ne jádro.`,
+    "Hlavní motivace je vzpomínka na školu a praktická potřeba → absolventské dárky a věci do lavice.",
+  ].map(x => `<li>${x}</li>`).join("");
+  $("#d-produkty").innerHTML = PRODUKTY.filter(p => p.zajem).sort((a, b) => b.zajem - a.zajem).map((p, i) =>
+    `<tr><td>${i + 1}</td><td><a href="produkt.html?id=${p.id}"><b>${esc(p.nazev)}</b></a></td><td>${esc(kategorie(p.kat).nazev)}</td><td class="cislo">${p.zajem} %<div class="marze-pruh"><div style="width:${p.zajem}%"></div></div></td><td class="cislo">${kc(p.cena)}</td></tr>`).join("");
+  $("#d-vyrazeno").textContent = "Vyřazeno kvůli nízkému zájmu: " + D.vyrazeno.join(", ") + ".";
+
+  const prumMarze = Math.round(PRODUKTY.reduce((s, p) => s + marze(p) / bezDph(p.cena), 0) / PRODUKTY.length * 100);
+  $("#dlazdice").innerHTML = `
+    <div><b>${PRODUKTY.length}</b><span>produktů celkem</span></div>
+    <div><b>${klicove.length}</b><span>klíčových v portfoliu</span></div>
+    <div><b>${prumMarze} %</b><span>průměrná marže (bez DPH)</span></div>
+    <div><b>${BALICKY.length} + ${SLUZBY.length}</b><span>balíčky + služby</span></div>`;
+
+  function tabulka() {
+    const ks = Math.max(0, +$("#kusy").value || 0);
+    const max = Math.max(...klicove.map(marze));
+    $("#portfolio").innerHTML = klicove.map(p => {
+      const m = marze(p), proc = Math.round(m / bezDph(p.cena) * 100);
+      return `<tr>
+        <td><a href="produkt.html?id=${p.id}"><b>${esc(p.nazev)}</b></a><div class="mali">${esc(p.slogan)}</div></td>
+        <td>${proText[p.pro]}</td><td>${vyrobaText(p)}</td>
+        <td class="cislo">${kc(p.naklad)}</td><td class="cislo">${kc(p.cena)}</td>
+        <td class="cislo">${kc(m)} <span class="mali">(${proc} %)</span><div class="marze-pruh"><div style="width:${m / max * 100}%"></div></div></td>
+        <td class="cislo">${kc(m * ks)}</td></tr>`;
+    }).join("");
+    const celkem = klicove.reduce((s, p) => s + marze(p) * ks, 0);
+    const trzba = klicove.reduce((s, p) => s + p.cena * ks, 0);
+    $("#portfolio-soucet").innerHTML = `<tr><td colspan="4">Celkem za rok (${ks} ks od každého)</td><td class="cislo">${kc(trzba)}</td><td></td><td class="cislo">${kc(celkem)}</td></tr>`;
+  }
+  $("#kusy").addEventListener("input", tabulka);
+  tabulka();
+
+  const n = s => PRODUKTY.filter(p => p.stitky.includes(s)).length;
+  $("#n3d").textContent = n("3d"); $("#ndil").textContent = n("dilna"); $("#nreg").textContent = n("region");
+
+  const seznam = pro => PRODUKTY.filter(p => p.pro === pro).map(p => `<a href="produkt.html?id=${p.id}">${p.nazev}</a>`).join(", ");
+  $("#rozdeleni").innerHTML = `
+    <p>Celý sortiment je <b>unisex</b> – oblečení v unisex střihu a velikostech XS–XXL, aby se nemusel držet sklad ve dvou verzích.</p>
+    <p>Dotazník vyplnilo 62 % žen a 38 % mužů; preference produktů se mezi nimi příliš neliší, proto nedělíme nabídku na „pro něj / pro ni“.</p>
+    <p class="mali">Nápady na rozšíření z volných odpovědí: diář, batoh, tepláková souprava, otvírák, šperky a přívěsky.</p>`;
+
+  $("#slogany").innerHTML = SLOGANY.map(s => `<li><b>${s}</b></li>`).join("") +
+    klicove.slice(0, 8).map(p => `<li>${p.nazev}: „${p.slogan}“</li>`).join("");
+});
+</script>
+</body>
+</html>

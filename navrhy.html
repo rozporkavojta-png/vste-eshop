@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Návrhy vzhledu – VŠTE Shop</title>
+<style>
+  body { margin: 0; font: 16px/1.5 system-ui, sans-serif; background: #f2f2f0; color: #161616; }
+  header { padding: 28px 32px 8px; max-width: 1600px; margin: 0 auto; }
+  h1 { margin: 0 0 6px; font-size: 28px; }
+  p { margin: 0; color: #555; }
+  .mrizka { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; padding: 20px 32px 40px; max-width: 1600px; margin: 0 auto; }
+  figure { margin: 0; background: #fff; border-radius: 14px; overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+  figure a { display: block; }
+  img { width: 100%; display: block; }
+  figcaption { padding: 14px 16px 18px; }
+  figcaption b { font-size: 18px; display: block; }
+  figcaption span { font-size: 14px; color: #666; }
+  .chybi { aspect-ratio: 2 / 3; display: grid; place-items: center; color: #999; }
+  @media (max-width: 1100px) { .mrizka { grid-template-columns: repeat(2, 1fr); } }
+</style>
+</head>
+<body>
+<header>
+  <h1>4 návrhy vzhledu VŠTE Shopu</h1>
+  <p>Klikni na obrázek pro plnou velikost. Vyber jeden – podle něj web postavím.</p>
+</header>
+<div class="mrizka">
+  <figure><a href="img/navrhy/v4-1-galerie.png" target="_blank"><img src="img/navrhy/v4-1-galerie.png" alt="Návrh 1" onerror="this.outerHTML='<div class=chybi>ještě se generuje…</div>'"></a>
+    <figcaption><b>1 · Bílá galerie</b><span>Jako Apple Store nebo Aesop: hodně bílé, obrovské fotky, jemné černé písmo, luxusní klid.</span></figcaption></figure>
+  <figure><a href="img/navrhy/v4-2-magazin.png" target="_blank"><img src="img/navrhy/v4-2-magazin.png" alt="Návrh 2" onerror="this.outerHTML='<div class=chybi>ještě se generuje…</div>'"></a>
+    <figcaption><b>2 · Kampusový magazín</b><span>Jako ARKET: krémová, patkové nadpisy, velké fotky „v akci“ v časopisecké mřížce.</span></figcaption></figure>
+  <figure><a href="img/navrhy/v4-3-dilna.png" target="_blank"><img src="img/navrhy/v4-3-dilna.png" alt="Návrh 3" onerror="this.outerHTML='<div class=chybi>ještě se generuje…</div>'"></a>
+    <figcaption><b>3 · Dílna 3D tisku</b><span>Jako Teenage Engineering: technická mřížka, produkty jako exponáty, důraz na 3D tisk ze školy.</span></figcaption></figure>
+  <figure><a href="img/navrhy/v4-4-mekky.png" target="_blank"><img src="img/navrhy/v4-4-mekky.png" alt="Návrh 4" onerror="this.outerHTML='<div class=chybi>ještě se generuje…</div>'"></a>
+    <figcaption><b>4 · Moderní značka</b><span>Jako Allbirds: tlumené pastelové barvy podle kategorií, zaoblené fotky, přátelské písmo.</span></figcaption></figure>
+</div>
+</body>
+</html>
