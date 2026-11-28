@@ -1,0 +1,27 @@
+CÍL: Vygeneruj funkcí image_generation obrázky produktů nové Kolekce VŠTE ve stylu špičkového 3D renderu. Každý obrázek ZVLÁŠŤ, ulož PŘESNĚ do uvedené cesty
+(zkopíruj z ~/.codex/generated_images, existující soubor přepiš). Pracovní složka C:/Users/vojta/vste-eshop. NEMĚŇ žádné HTML/CSS/JS ani jiné soubory.
+
+PŘEDLOHY (závazné): složka img/terka2 obsahuje schválené návrhy kolekce (u01–u26.jpg). U každého obrázku je uvedena jeho předloha – OTEVŘI SI JI a dodrž tvar výrobku,
+umístění a velikost loga a hlavně průběh VLNY. Pravidla kolekce:
+- Malé logo VŠTE (písmena VŠTE zaříznutá kruhem + oblouček vlevo nahoře, přesně podle img/logo/vste-logo-ref.png): na textilu 6–7 cm, na kšiltovce 4 cm, na hrnku a lahvi 3 cm. Žádné velké nápisy.
+- VLNA je samostatný prvek: tenká plynulá linka, NIKDY se nedotýká loga. Mikina: vede od manžety po rukávu přes rameno až přes záda. Kšiltovka: po boku od kšiltu k zadnímu pásku. Taška: tenká přes celou šířku dole. Lahev: jemná obíhající linka dole. Termohrnek: vlna tvoří hranici mezi dvěma barvami.
+- Barvy kolekce: vínová #A31B1F, černá #1d1d1f, krémová #EFE6D6, šedý melír #9a9a9c (u termohrnku navíc šalvějová, petrolejová, okrová, pudrová růžová, lahvově zelená).
+
+STYL RENDERU (stejný pro všechny):
+- Špičkový CGI / 3D produktový render: měkké studiové světlo zleva shora, jemné protisvětlo po obvodu, plastické stíny. Textil má objem jako na neviditelné figuríně (ghost mannequin), ne položený naplocho. Detailní struktura materiálu.
+- PRŮHLEDNÉ POZADÍ (transparentní PNG, RGBA), čtverec 1024×1024, výrobek celý, vycentrovaný, zabírá asi 82 %, bez podlahy a bez stínu na zemi, bez rekvizit. Pohled rovně zepředu (pokud není uvedeno jinak).
+- ŽÁDNÍ LIDÉ: žádná postava, obličej ani ruce. Žádný text mimo výrobek.
+- BAREVNÉ VARIANTY téhož výrobku musí mít STEJNOU polohu, velikost a úhel jako první (hlavní) barva – liší se jen barvou.
+
+Po uložení každý obrázek otevři a zkontroluj: RGBA s průhlednými rohy (ověř PIL), žádná část člověka, logo malé a správné, vlna vede správně a nedotýká se loga, varianta sedí polohou na hlavní barvu. Jinak vygeneruj znovu.
+NA KONEC NAPIŠ: seznam uložených souborů a výhrady.
+
+OBRÁZKY (cesta – popis – předloha):
+1. img/raw/termohrnek.png – dvoubarevný kelímek to go s víčkem: horní část krémová s malým vínovým logem, dolní část VÍNOVÁ, hranici mezi barvami tvoří jemná vlna; nastojato, zepředu – předloha img/terka2/u18.jpg a u16.jpg
+2. img/raw/termohrnek-cerna.png – stejný kelímek, dolní část ČERNÁ; stejná poloha a velikost – předloha img/terka2/u16.jpg
+3. img/raw/termohrnek-seda.png – stejný kelímek, dolní část ŠEDÝ MELÍR (světle šedá) – předloha img/terka2/u16.jpg
+4. img/raw/termohrnek-salvejova.png – stejný kelímek, dolní část ŠALVĚJOVÁ (šedozelená) – předloha img/terka2/u16.jpg
+5. img/raw/termohrnek-petrolejova.png – stejný kelímek, dolní část PETROLEJOVÁ (tmavě modrozelená) – předloha img/terka2/u16.jpg
+6. img/raw/termohrnek-okrova.png – stejný kelímek, dolní část OKROVÁ (hořčicově žlutá) – předloha img/terka2/u16.jpg
+7. img/raw/termohrnek-ruzova.png – stejný kelímek, dolní část PUDROVÁ RŮŽOVÁ – předloha img/terka2/u16.jpg
+8. img/raw/termohrnek-zelena.png – stejný kelímek, dolní část LAHVOVĚ ZELENÁ (tmavě zelená) – předloha img/terka2/u16.jpg

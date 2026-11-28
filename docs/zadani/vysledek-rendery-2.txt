@@ -1,0 +1,29 @@
+Codex pracuje v Auroře na pozadí: úkol „Codex: 3D rendery 2“ (id 7ff848bd3f), složka C:\Users\vojta\vste-eshop
+
+===== Codex: závěrečná zpráva =====
+ImageGenem jsem vygeneroval a uložil čtyři samostatné rendery. Přepsal jsem pouze tyto soubory:
+
+| Soubor | Záběr |
+|---|---|
+| [img/raw/mikina.png](C:/Users/vojta/vste-eshop/img/raw/mikina.png) | Vínová zepředu, bílé logo a vlnka |
+| [img/raw/mikina-cerna.png](C:/Users/vojta/vste-eshop/img/raw/mikina-cerna.png) | Černá zepředu, vínové logo a vlnka |
+| [img/raw/mikina-kremova.png](C:/Users/vojta/vste-eshop/img/raw/mikina-kremova.png) | Krémová zepředu, vínové logo a vlnka |
+| [img/raw/mikina-zada.png](C:/Users/vojta/vste-eshop/img/raw/mikina-zada.png) | Vínová zezadu, pod kapucí bílý nápis „České Budějovice“ s obloučkem |
+
+PIL u všech čtyř uložených PNG potvrdil rozměr **1024 × 1024 px**, režim **RGBA** a plně průhledné rohy. Při vizuální kontrole byly všechny mikiny celé, vycentrované a bez viditelných částí člověka. Delší rozměr každé mikiny zabírá přibližně 82 % plátna.
+
+**Výhrady.** Přední varianty mají shodnou výšku, ale obrys rukávů se mezi nimi mírně liší. Tvar generované výšivky jsem porovnal s předlohou vizuálně. Přesnou shodu s originálem na úrovni pixelů nemám ověřenou.
+
+Nové obrázky (10):
+C:\Users\vojta\.codex\generated_images\01a21c28-ce0c-72b1-a0db-474a81c530a8\exec-5433195f-52b5-4800-877b-e33a9312b7fc.png
+C:\Users\vojta\.codex\generated_images\01a21c28-cd79-7513-bdca-d1bd5444c981\exec-c4226807-0354-4cca-a6d9-a96fe67e0923.png
+C:\Users\vojta\.codex\generated_images\01a21c28-ce0c-72b1-a0db-474a81c530a8\exec-f5e740cf-8b3b-40b5-994a-bb3b92ff7b90.png
+C:\Users\vojta\.codex\generated_images\01a21c28-cd79-7513-bdca-d1bd5444c981\exec-f7f0266f-a18c-4846-8551-be63227a6ebd.png
+C:\Users\vojta\.codex\generated_images\01a21c28-ce0c-72b1-a0db-474a81c530a8\exec-4e2a9226-f143-4fd1-b2b9-ea6c64c85f72.png
+C:\Users\vojta\.codex\generated_images\01a21c28-ce0c-72b1-a0db-474a81c530a8\exec-533034f6-1bab-4d19-b0ce-cd01768b2095.png
+C:\Users\vojta\.codex\generated_images\01a21c28-cd79-7513-bdca-d1bd5444c981\exec-1eacb378-27f9-4396-a631-6ee19cbc7ee6.png
+C:\Users\vojta\.codex\generated_images\01a21c28-ce0c-72b1-a0db-474a81c530a8\exec-a70e1997-86b6-4443-88df-a5b8e82dffd3.png
+C:\Users\vojta\.codex\generated_images\01a21c28-cd79-7513-bdca-d1bd5444c981\exec-aa619627-cafd-4f4e-b279-de5fa2b24c04.png
+C:\Users\vojta\.codex\generated_images\01a21c28-ce0c-72b1-a0db-474a81c530a8\exec-12594100-8c3e-4e14-9ad9-abd59bdf1eda.png
+
+Okno Codexu zavřeno (konverzace zůstává v Auroře v Chatu u projektu).

@@ -1,0 +1,38 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>QA Volný – izolovaný viewport</title>
+<style>*{box-sizing:border-box}body{margin:0}iframe{display:block;border:0}</style>
+<iframe title="Testovaná stránka"></iframe>
+<script>
+const args = new URLSearchParams(location.search), frame = document.querySelector('iframe');
+frame.width = args.get('w');
+frame.height = args.get('h');
+const url = new URL('/' + args.get('page'), location.origin);
+url.searchParams.set('vzhled', 'volny');
+const state = args.get('state') || '';
+if (state === 'plny' || state === 'supl') {
+  localStorage.setItem('vste-eshop-kosik', JSON.stringify([{typ:'p',id:'mikina',varianta:'Vínová',velikost:'M',ks:1}]));
+} else localStorage.removeItem('vste-eshop-kosik');
+async function nastav(state) {
+  const w = frame.contentWindow, d = w.document, q = s => d.querySelector(s);
+  await d.fonts.ready;
+  if (state.startsWith('scena')) {
+    const [,index,t] = state.split('-'), scene = d.querySelectorAll('.scena')[index-1];
+    w.scrollTo({top:scene.offsetTop + (scene.offsetHeight-w.innerHeight)*Number(t),behavior:'instant'});
+    w.dispatchEvent(new Event('resize'));
+  } else if (state.startsWith('mrizka')) {
+    const grid = d.querySelectorAll('.vse')[Number(state.slice(-1))-1];
+    w.scrollTo({top:grid.offsetTop-q('.hl-misto').offsetHeight,behavior:'instant'});
+  } else if (state==='menu') q('.menu-tl').click();
+  else if (state==='kategorie') q('.nav [data-kat]').click();
+  else if (state==='supl') q('[data-otevrit-supl]').click();
+  else if (state==='filtry') q('#otevrit-filtry').click();
+  else if (state==='velikosti') q('[data-tabulka]').click();
+  else if (state==='hledani') {
+    const input=q('#hledat-pole'); input.focus(); input.value='mik'; input.dispatchEvent(new Event('input',{bubbles:true}));
+  }
+  document.body.dataset.ready='yes';
+};
+frame.onload = () => nastav(state);
+frame.src=url;
+</script>

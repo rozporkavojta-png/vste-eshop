@@ -1,0 +1,331 @@
+/* =====================================================================
+   VŠTE Shop – úvodní stránka ze scén (26. 11. 2026)
+   Každá kategorie = jedna scéna přes celou obrazovku: jeden velký produkt, pár slov, vlastní efekt.
+   Scéna je vysoká 2–3 obrazovky, její obsah „lepí“ nahoře a JS do ní zapisuje --t (0…1) podle posunu.
+   Všechny efekty jsou jen transformace a průhlednost → plynulé i na mobilu.
+   ===================================================================== */
+.scena { position: relative; height: 240vh; --t: 0; --bg: var(--noc); --ink: var(--text); color: var(--ink); }
+.scena-lepiva { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; background: var(--bg); transition: background-color .7s var(--ease), color .5s; }
+.scena-obsah { height: 100%; display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); align-items: center; gap: clamp(16px, 3vw, 48px); padding-top: var(--hl-v); padding-bottom: 24px; }
+.scena-obsah.naopak .scena-text { order: 2; }
+.scena-obsah.stred { grid-template-columns: 1fr; grid-template-rows: auto 1fr; justify-items: center; text-align: center; align-items: start; }
+.scena-text { display: grid; gap: clamp(12px, 1.6vw, 20px); justify-items: start; align-content: center; position: relative; z-index: 2; }
+.scena-obsah.stred .scena-text { justify-items: center; padding-top: clamp(8px, 3vh, 40px); }
+.scena .nadpisek { color: inherit; opacity: .62; }
+.scena h2 { font-size: clamp(44px, 7.4vw, 118px); font-weight: 400; line-height: .98; letter-spacing: -.045em; color: inherit; }
+.scena-cena { font-family: var(--font-nadpis); font-size: clamp(20px, 2vw, 28px); opacity: .9; }
+.scena-odkaz { display: inline-flex; align-items: center; gap: 8px; font-size: clamp(16px, 1.3vw, 19px); font-weight: 500; text-decoration: underline; text-underline-offset: 7px; text-decoration-thickness: 1px; padding: 6px 0; min-height: 44px; }
+.scena-odkaz:hover { text-decoration-thickness: 2px; }
+.scena-odkaz .ik { width: 18px; height: 18px; transition: transform .2s var(--ease); }
+.scena-odkaz:hover .ik { transform: translateX(4px); }
+.scena-odkaz.druhy { opacity: .7; font-size: 15px; margin-top: -10px; }
+.scena-produkt { position: relative; height: min(74vh, 760px); display: grid; place-items: center; }
+.scena-produkt img { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; filter: drop-shadow(0 34px 34px rgba(20, 10, 12, .28)); }
+.scena.tmava { --bg: #17171a; --ink: #fff; }
+/* texty, které se během scény střídají */
+.stridani { display: grid; }
+.stridani > div { grid-area: 1 / 1; display: grid; gap: inherit; justify-items: start; align-content: center; opacity: 0; transform: translateY(20px); transition: opacity .4s var(--ease), transform .4s var(--ease); pointer-events: none; }
+.stridani > div.videt { opacity: 1; transform: none; pointer-events: auto; }
+
+/* 1 · mikina – barva pozadí podle vybrané barvy, ostatní barvy rozmazané za ní */
+.s-obleceni[data-barva="Vínová"] { --bg: #8a181b; --ink: #fff; }
+.s-obleceni[data-barva="Černá"] { --bg: #232327; --ink: #fff; }
+.s-obleceni[data-barva="Krémová"] { --bg: #e6dac6; --ink: #231a16; }
+.s-obleceni .barvy { display: flex; gap: 12px; align-items: center; }
+.s-obleceni .barvy span { font-size: 15px; opacity: .8; min-width: 76px; }
+.s-obleceni .barvy button { width: 30px; height: 30px; border-radius: 50% !important; border: 2px solid currentColor; background: var(--b); opacity: .75; transition: transform .2s var(--ease), opacity .2s; }
+.s-obleceni .barvy button[aria-pressed="true"] { opacity: 1; transform: scale(1.25); }
+.s-obleceni .barvy button:hover { opacity: 1; }
+.mikiny img { position: absolute; left: 50%; top: 50%; height: 100%; max-width: none; transform: translate(-50%, -50%) scale(.44); opacity: .45; filter: blur(8px); transition: transform .9s var(--ease), opacity .6s, filter .6s, margin .9s var(--ease); }
+.mikiny img.pred { margin-left: -34%; }
+.mikiny img.po { margin-left: 34%; }
+.mikiny img.akt { transform: translate(-50%, -50%) scale(calc(.92 + var(--t) * .1)); opacity: 1; filter: drop-shadow(0 34px 40px rgba(0, 0, 0, .4)); z-index: 2; transition: opacity .6s, filter .6s, margin .9s var(--ease); }
+
+/* 2 · dres – otočka zepředu dozadu */
+.otocka { perspective: 1600px; }
+.otocka-vnitrek { position: relative; height: 100%; aspect-ratio: 1; max-width: 100%; transform-style: preserve-3d; --u: clamp(0, calc((var(--t) - .12) / .7), 1); transform: rotateY(calc(var(--u) * 180deg)) scale(calc(.9 + var(--t) * .12)); }
+.otocka-vnitrek img { position: absolute; inset: 0; width: 100%; height: 100%; backface-visibility: hidden; -webkit-backface-visibility: hidden; filter: drop-shadow(0 30px 30px rgba(0, 0, 0, .5)); }
+.otocka-vnitrek img.zada { transform: rotateY(180deg); }
+
+/* 3 · do školy – balíček odjede doleva, hra přijede zprava */
+.vymena img { position: absolute; height: 92%; }
+.vymena { --u: clamp(0, calc((var(--t) - .32) / .36), 1); }
+.vymena .prvni { transform: translateX(calc(var(--u) * -70%)) rotate(calc(var(--u) * -10deg)) scale(calc(1 - var(--u) * .3)); opacity: calc(1 - var(--u) * 1.4); }
+.vymena .druhy { transform: translateX(calc((1 - var(--u)) * 70%)) rotate(calc((1 - var(--u)) * 10deg)) scale(calc(.7 + var(--u) * .3)); opacity: calc(var(--u) * 1.4 - .4); }
+
+/* 4 · powerbanka – narovná se, za ní běží procenta */
+.s-elektro { --bg: #ece8e1; }
+.nabijeni img { height: 86%; transform: rotate(calc(-34deg + var(--t) * 30deg)) scale(calc(.82 + var(--t) * .26)); }
+.procenta { position: absolute; z-index: 0; left: 50%; top: 50%; transform: translate(-50%, -54%); font-family: var(--font-nadpis); font-weight: 600; font-size: clamp(110px, 26vw, 420px); line-height: 1; letter-spacing: -.06em; color: var(--cervena-vste); opacity: calc(.1 + var(--t) * .18); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.nabijeni img { position: relative; z-index: 1; }
+
+/* 5 · na pití – přijedou ze stran */
+.dvojice { display: flex; justify-content: center; align-items: end; gap: clamp(8px, 4vw, 70px); width: 100%; height: min(62vh, 640px); --u: clamp(0, calc(var(--t) / .6), 1); }
+.dvojice a { display: grid; justify-items: center; gap: 14px; height: 100%; grid-template-rows: 1fr auto; min-width: 0; }
+.dvojice a img { min-height: 0; height: 100%; }
+.dvojice a span { font-size: clamp(15px, 1.3vw, 18px); text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 1px; white-space: nowrap; }
+.dvojice a:hover span { color: var(--cervena); }
+.dvojice .zleva { transform: translateX(calc((1 - var(--u)) * -46vw)) rotate(calc((1 - var(--u)) * -14deg)); }
+.dvojice .zprava { transform: translateX(calc((1 - var(--u)) * 46vw)) rotate(calc((1 - var(--u)) * 14deg)); }
+
+/* 6 · tisk – sekvence snímků */
+.s-tisk { height: 300vh; }
+#tisk-platno { width: 100%; height: auto; max-height: 100%; object-fit: contain; }
+
+/* tečky vpravo: kde jsem a rychlý skok */
+.tecky { position: fixed; right: 14px; top: 50%; transform: translateY(-50%); z-index: 30; display: grid; gap: 4px; transition: opacity .3s; mix-blend-mode: difference; }
+.tecky.skryt { opacity: 0; pointer-events: none; }
+.tecky a { width: 24px; height: 24px; display: grid; place-items: center; }
+.tecky a::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #fff; opacity: .45; transition: transform .2s, opacity .2s; }
+.tecky a.akt::before { opacity: 1; transform: scale(1.7); }
+
+/* hlavička na úvodu: průhledná nad scénami */
+body.uvod .hl-misto { position: fixed; left: 0; right: 0; top: 0; }
+body.uvod .utilita { display: none; }
+body.uvod #obsah { margin-top: 0; }
+.vse .b-hlava { margin-bottom: 32px; }
+.vse .b-hlava h2 { font-size: clamp(34px, 4.6vw, 64px); font-weight: 400; letter-spacing: -.03em; }
+.vse .b-hlava h2::before, .vse .b-hlava h2::after { display: none; }
+
+@media (max-width: 860px) {
+  .scena { height: 220vh; }
+  .scena-obsah, .scena-obsah.naopak { grid-template-columns: 1fr; grid-template-rows: minmax(0, 1fr) auto; gap: 8px; padding-bottom: 28px; }
+  .scena-obsah .scena-text, .scena-obsah.naopak .scena-text { order: 2; }
+  .scena-obsah.stred { grid-template-rows: auto minmax(0, 1fr); }
+  .scena-obsah.stred .scena-text { order: 0; }
+  .scena-produkt { height: 100%; min-height: 0; }
+  .scena h2 { font-size: clamp(40px, 12vw, 72px); }
+  .scena-text { gap: 10px; }
+  .dvojice { height: 100%; }
+  .tecky { right: 2px; }
+  .mikiny img.pred { margin-left: -40%; } .mikiny img.po { margin-left: 40%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .scena, .s-tisk { height: auto; }
+  .scena-lepiva { position: static; height: auto; min-height: 80vh; }
+  .stridani > div { position: static; opacity: 1; transform: none; grid-area: auto; }
+  .tecky { display: none; }
+}
+
+/* opravy: kolečka barev vždy kulatá; střídané texty se přepnou hned (bez prolínání dvou nadpisů) */
+#obsah .s-obleceni .barvy button { border-radius: 50% !important; }
+.stridani > div { transition: transform .4s var(--ease); visibility: hidden; }
+.stridani > div.videt { visibility: visible; }
+
+/* (Codexovy úpravy tří efektů vráceny: dres se má otáčet plynule, pití přijíždět ze stran, balíček střídat hra.) */
+/* nápoje: na konci dráhy stojí vedle sebe, začínají těsně za okrajem */
+.dvojice .zleva { transform: translateX(calc((1 - var(--u)) * -38vw)) rotate(calc((1 - var(--u)) * -12deg)); }
+.dvojice .zprava { transform: translateX(calc((1 - var(--u)) * 38vw)) rotate(calc((1 - var(--u)) * 12deg)); }
+
+@media (max-width: 860px) {
+  /* QA: fotografie má samostatný řádek mezi hlavičkou a popiskem. */
+  html[data-styl=volny] .scena-obsah { padding-top: calc(var(--hl-v) + 6px); padding-bottom: 12px; }
+  html[data-styl=volny] .scena-produkt { width: 100%; min-width: 0; grid-template: minmax(0, 1fr) / minmax(0, 1fr); }
+  html[data-styl=volny] .scena .mikiny img { max-height: 100%; height: min(100vw, 100%); }
+  html[data-styl=volny] .scena .mikiny img.akt { transform: translate(-50%, -50%); }
+  html[data-styl=volny] .otocka-vnitrek { width: min(100vw, 100%); height: auto; max-height: 100%; }
+  html[data-styl=volny] .scena-odkaz.druhy { margin-top: 0; }
+  html[data-styl=volny] .scena .nadpisek { opacity: .9; }
+  html[data-styl=volny] .dvojice { display: grid; grid-template: minmax(0, 1fr) / repeat(2, minmax(0,1fr)); gap: 4px; }
+  html[data-styl=volny] .dvojice a { width: 100%; grid-template-rows: minmax(0, 1fr) auto; align-items: center; }
+  html[data-styl=volny] .dvojice img {
+    width: 100%; height: min(54svh, 86vw); object-fit: cover; object-position: center;
+  }
+  html[data-styl=volny] .dvojice span { white-space: normal; }
+}
+@media (max-width: 620px) {
+  html[data-styl=volny] .scena-obsah { row-gap: 4px; }
+  html[data-styl=volny] .scena-text { gap: 4px; }
+  html[data-styl=volny] .scena .barvy button { width: 44px; height: 44px; border: 10px solid transparent; background-clip: padding-box; }
+  html[data-styl=volny] .scena .barvy button[aria-pressed=true] { outline: 1px solid currentColor; transform: none; }
+  html[data-styl=volny] .tecky { top: auto; bottom: 8px; right: var(--okraj); transform: none; grid-auto-flow: column; gap: 0; }
+  html[data-styl=volny] .tecky a { width: 44px; height: 44px; }
+  html[data-styl=volny] .scena-obsah { padding-bottom: 54px; }
+  html[data-styl=volny] .scena-produkt:not(.dvojice) { width: 100vw; margin-left: calc(-1 * var(--okraj)); }
+  html[data-styl=volny] .dvojice img { height: min(54svh, 111vw); }
+  html[data-styl=volny] .nabijeni img { width: 100%; height: 100%; transform: rotate(calc(72deg + var(--t) * 12deg)); }
+  html[data-styl=volny] #tisk-platno { width: 140vw; max-width: none; }
+}
+
+/* Audit Volný: kresba a oba popisky zůstávají uvnitř záběru i na krajích posunu. */
+html[data-styl="volny"] .scena .nadpisek { color: inherit; opacity: .85; }
+html[data-styl="volny"] .scena-obsah.naopak { grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); }
+html[data-styl="volny"] .nabijeni { isolation: isolate; }
+html[data-styl="volny"] .procenta { font-size: clamp(96px, 16vw, 260px); }
+html[data-styl="volny"] .dvojice .zleva { transform: translateX(calc((1 - var(--u)) * -2vw)); }
+html[data-styl="volny"] .dvojice .zprava { transform: translateX(calc((1 - var(--u)) * 2vw)); }
+
+/* Portret: samostatne misto pro obraz, text a navigaci mezi scenami. */
+@media (max-width: 860px) {
+  html[data-styl="volny"] .scena-obsah,
+  html[data-styl="volny"] .scena-obsah.naopak {
+    grid-template-columns: minmax(0, 1fr);
+    padding-bottom: 48px;
+    row-gap: 4px;
+  }
+  html[data-styl="volny"] .tecky {
+    top: auto; bottom: 0; left: 50%; right: auto;
+    transform: translateX(-50%); grid-auto-flow: column; gap: 0;
+  }
+  html[data-styl="volny"] .tecky a { width: 44px; height: 44px; }
+  html[data-styl="volny"] .tecky a::before { width: 14px; height: 2px; border-radius: 0; }
+  html[data-styl="volny"] .scena-text { gap: 3px; }
+  html[data-styl="volny"] .scena h2 { font-size: clamp(36px, 9.6vw, 68px); }
+  html[data-styl="volny"] .scena-odkaz.druhy { margin-top: 0; }
+  html[data-styl="volny"] .scena-produkt {
+    width: calc(100% + 2 * var(--okraj)); justify-self: center; min-width: 0;
+  }
+  html[data-styl="volny"] .mikiny img.akt { max-width: 104%; transform: translate(-50%, -50%); }
+  html[data-styl="volny"] .scena-produkt:not(.dvojice) { margin-left: 0; }
+  html[data-styl="volny"] .nabijeni img { transform: rotate(calc(75deg + var(--t) * 8deg)); height: 100%; }
+  html[data-styl="volny"] .vymena img { width: 100%; height: 100%; transform: none; }
+  html[data-styl="volny"] .vymena .prvni { opacity: clamp(0, calc((.5 - var(--t)) * 40), 1); }
+  html[data-styl="volny"] .vymena .druhy { opacity: clamp(0, calc((var(--t) - .475) * 40), 1); }
+  html[data-styl="volny"] .dvojice { gap: 0; width: 100%; }
+  html[data-styl="volny"] .dvojice a { width: 100%; grid-template-rows: minmax(0,1fr) auto; }
+  html[data-styl="volny"] .dvojice a img { width: 100%; object-fit: cover; max-height: min(56svh, 110vw); align-self: center; }
+  html[data-styl="volny"] .dvojice span { white-space: normal; }
+  html[data-styl="volny"] #tisk-platno { width: 140%; max-width: none; }
+  html[data-styl="volny"] .barvy button { min-width: 44px; min-height: 44px; }
+  html[data-styl="volny"] .barvy button[aria-pressed="true"] { transform: none; outline: 1px solid currentColor; outline-offset: 2px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html[data-styl="volny"] .scena { height: auto; }
+  html[data-styl="volny"] .scena-lepiva { position: relative; height: auto; }
+  html[data-styl="volny"] .scena-produkt { height: 55svh; }
+  html[data-styl="volny"] .stridani > div:not(.videt) { display: none; }
+}
+
+/* QA: vycentrování přes celou šířku a ořez pouze průhledných okrajů nápojů. */
+@media (max-width: 860px) {
+  html[data-styl=volny] .scena-produkt:not(.dvojice) { justify-self: center; margin-inline: 0; }
+  html[data-styl=volny] .scena-produkt.dvojice { width: 100vw; justify-self: center; }
+  html[data-styl=volny] .dvojice a { width: 100%; }
+  html[data-styl=volny] .dvojice a img { width: 100%; height: min(55svh, 118vw); max-height: 100%; }
+  html[data-styl=volny] .nabijeni img { transform: rotate(calc(72deg + var(--t) * 12deg)); }
+  html[data-styl=volny] .s-tisk #tisk-platno { width: min(115vw, 100svh); }
+}
+
+/* Šířka podle nejširšího ze 72 snímků (1090 z 1280 px); rezerva nad powerbankou. */
+@media (max-width: 860px) {
+  html[data-styl="volny"] .s-tisk #tisk-platno { width: min(116vw, 100svh); }
+  html[data-styl="volny"] .nabijeni img { scale: .95; }
+}
+
+/* Na širokém monitoru určuje velikost dlouhého titulku jeho sloupec. */
+@media (min-width: 861px) {
+  html[data-styl="volny"] .scena .stridani { container-type: inline-size; }
+  html[data-styl="volny"] .stridani h2 { font-size: min(7.4vw, 19cqw, 118px); }
+}
+
+
+/* ---------- v8: rozlití barvy, jméno na dresu, nápověda, papírové zrno ---------- */
+.rozliti { position: absolute; inset: 0; z-index: 0; display: none; pointer-events: none; }
+.scena-obsah { position: relative; z-index: 1; }
+/* barva textu se přepne hned, pozadí až po dolití kruhu */
+.s-obleceni[data-text="Vínová"], .s-obleceni[data-text="Černá"] { --ink: #fff; }
+.s-obleceni[data-text="Krémová"] { --ink: #231a16; }
+.scena-lepiva { transition: color .4s; }
+/* jméno a číslo na zádech dresu (souřadnice v procentech fotky) */
+.otocka-vnitrek .zada { position: absolute; inset: 0; transform: rotateY(180deg); backface-visibility: hidden; -webkit-backface-visibility: hidden; container-type: inline-size; }
+.otocka-vnitrek .zada img { transform: none; }
+.dres-napis, .dres-cislo { position: absolute; left: 50%; transform: translateX(-50%); color: #fff; font-family: var(--font-nadpis); text-transform: uppercase; white-space: nowrap; line-height: 1; pointer-events: none; }
+.dres-napis { top: 20.5%; font-weight: 700; font-size: min(7.6cqw, calc(46cqw / var(--zn, 5))); letter-spacing: .05em; }
+.dres-cislo { top: 31%; font-weight: 800; font-size: 31cqw; letter-spacing: -.02em; -webkit-text-stroke: 1.1cqw #8a181b; paint-order: stroke fill; text-shadow: 0 .4cqw .6cqw rgba(0, 0, 0, .35); }
+.dres-pole { display: flex; gap: 18px; align-items: end; }
+.dres-pole label { display: grid; gap: 4px; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; opacity: .9; }
+.dres-pole input { width: 190px; height: 46px; background: none; border: 0; border-bottom: 1px solid currentColor; border-radius: 0; color: inherit; font: 500 22px var(--font-nadpis); text-transform: uppercase; letter-spacing: .04em; padding: 0 2px; outline-offset: 4px; }
+.dres-pole label + label input { width: 70px; }
+.dres-pole input:focus { border-bottom-width: 2px; }
+/* nápověda k posunu na první scéně */
+.posun-napoveda { position: absolute; left: var(--okraj); bottom: 18px; font-size: 12px; letter-spacing: .2em; text-transform: uppercase; opacity: calc(.7 - var(--t) * 6); display: inline-flex; align-items: center; gap: 12px; }
+.posun-napoveda::after { content: ""; width: 1px; height: 34px; background: currentColor; animation: posun 1.6s ease-in-out infinite; transform-origin: top; }
+@keyframes posun { 0% { transform: scaleY(0); } 50% { transform: scaleY(1); } 100% { transform: scaleY(1) translateY(34px); opacity: 0; } }
+/* jemné papírové zrno přes celou stránku (statické, neklikatelné) */
+html[data-styl="volny"] body::after { content: ""; position: fixed; inset: 0; z-index: 60; pointer-events: none; opacity: .05; mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+@media (max-width: 860px) {
+  .dres-pole input { width: 150px; height: 44px; font-size: 19px; }
+  .posun-napoveda { display: none; }
+}
+
+
+/* ---------- v9: otáčení mikiny posunem (sekvence z videa přes celou scénu) ---------- */
+.s-obleceni { height: 380vh; }
+.otocka-platno { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; z-index: 0; opacity: 0; transition: opacity .5s; pointer-events: none; transform: translateX(14%) scale(1.12); transform-origin: 50% 50%; }
+.s-obleceni.ma-otocku[data-barva="Vínová"] .otocka-platno { opacity: 1; }
+/* když běží otáčení, výřezy mikin se schovají (vínová je na plátně) */
+.s-obleceni.ma-otocku[data-barva="Vínová"] .mikiny { opacity: 0; }
+.mikiny { transition: opacity .4s; }
+.s-obleceni.ma-otocku[data-barva="Vínová"] { --bg: #5d1318 !important; }
+.s-obleceni.ma-otocku[data-barva="Vínová"] .scena-lepiva::after { display: none; }
+@media (max-width: 860px) {
+  .s-obleceni { height: 340vh; }
+  .otocka-platno { transform: translateY(-14%) scale(1.5); }
+}
+@media (prefers-reduced-motion: reduce) { .s-obleceni { height: auto; } }
+
+/* v9 doladění: otáčející se mikina se vejde celá; na mobilu se nepřibližuje ořezem */
+.otocka-platno { transform: translateX(13%) scale(1); }
+@media (max-width: 860px) {
+  .otocka-platno { object-fit: contain; transform: translateY(-13%) scale(1.75); }
+}
+@media (min-width: 861px) { .otocka-platno { transform: translateX(13%) scale(.9); } }
+
+
+/* ---------- v10: Kolekce VŠTE – jedna scéna na produkt, otáčení posunem (img/otocky/<id>) ---------- */
+.s-prod { height: 300vh; }
+.s-prod .barvy { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+.s-prod .barvy span { font-size: 15px; opacity: .8; min-width: 96px; }
+html .s-prod .barvy button { width: 28px; height: 28px; border-radius: 50% !important; border: 2px solid currentColor; background: var(--b); opacity: .75; transition: transform .2s var(--ease), opacity .2s; padding: 0; }
+.s-prod .barvy button[aria-pressed="true"] { opacity: 1; transform: scale(1.25); }
+.s-prod .barvy button:hover { opacity: 1; }
+/* bez videa: výřez produktu se posunem lehce přibližuje a naklání */
+.s-prod:not(.s-tymy) .scena-foto { transform: scale(calc(.86 + var(--t) * .16)) rotate(calc((var(--t) - .5) * 5deg)); transition: opacity .35s; }
+/* s videem: plátno přes celou scénu, výřez schovaný (dokud si nevyberu jinou barvu) */
+.s-prod.ma-video { --bg: var(--video-bg, #5d1318) !important; }
+.s-prod.ma-video .scena-lepiva::after { display: none; }
+.s-prod.ma-video.bezi .scena-foto { opacity: 0; }
+.s-prod.ma-video.bezi.jina-barva .otocka-platno { opacity: 0; }
+.s-prod.ma-video.bezi.jina-barva .scena-foto { opacity: 1; }
+@media (max-width: 860px) {
+  .s-prod { height: 260vh; }
+  .s-prod .barvy span { min-width: 0; width: 100%; }
+  .s-prod .barvy button { width: 32px; height: 32px; }
+}
+@media (prefers-reduced-motion: reduce) { .s-prod { height: auto; } .s-prod .scena-foto { transform: none !important; } }
+
+
+/* ---------- v11: ostré otáčení – čtverec 720 px ve sloupci produktu, nikdy větší než skutečná velikost ---------- */
+html .s-prod { --bg: var(--video-bg, #641519) !important; }
+html .s-prod .scena-lepiva::after { display: none; }
+html .s-prod .scena-produkt .otocka-platno, html .s-prod.ma-video:has(.naopak) .scena-produkt .otocka-platno {
+  position: absolute; inset: auto; left: 50%; top: 50%; width: min(100%, 74vh, 720px); height: auto; aspect-ratio: 1; object-fit: contain;
+  transform: translate(-50%, -50%); opacity: 0; transition: opacity .35s; pointer-events: none; z-index: 1;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 11%, #000 89%, transparent), linear-gradient(to bottom, transparent, #000 11%, #000 89%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 11%, #000 89%, transparent), linear-gradient(to bottom, transparent, #000 11%, #000 89%, transparent);
+  -webkit-mask-composite: source-in; mask-composite: intersect; }
+html .s-prod.ma-video.bezi .scena-produkt .otocka-platno { opacity: 1; }
+html .s-prod.ma-video.bezi.jina-barva .scena-produkt .otocka-platno { opacity: 0; }
+html .s-prod:not(.s-tymy) .scena-foto { max-height: min(100%, 720px); }
+/* nadpisy: verzálky s háčky a čárkami se nesmí dotýkat řádku nad sebou; dlouhá slova se vejdou */
+html[data-svet="vino"] .scena.s-prod h2 { line-height: 1.08; font-size: clamp(44px, min(6.6vw, 13vh), 116px); overflow-wrap: normal; text-wrap: balance; padding-top: .08em; }
+.s-prod .scena-text { min-width: 0; }
+@media (max-width: 860px) {
+  html .s-prod .scena-produkt .otocka-platno, html .s-prod.ma-video:has(.naopak) .scena-produkt .otocka-platno { width: min(100%, 46vh, 720px); transform: translate(-50%, -50%); }
+  html[data-svet="vino"] .scena.s-prod h2 { font-size: clamp(34px, 10.5vw, 58px); line-height: 1.1; }
+  .s-prod .scena-produkt { height: 100%; min-height: 0; }
+  .s-prod .scena-text { gap: 10px; padding-bottom: 26px; }
+}
+
+
+/* ---------- v12: pozadí scény navazuje na pozadí videa – světlejší svislý pruh za produktem přes celou výšku (žádný čtverec) ---------- */
+html .s-prod.ma-video .scena-produkt::before { content: ""; position: absolute; left: 50%; top: -60vh; bottom: -60vh; width: calc(min(100%, 74vh, 720px) * 1.778); transform: translateX(-50%); pointer-events: none; z-index: 0;
+  background: linear-gradient(to right, transparent 3%, color-mix(in srgb, var(--video-sv, #7e181f) 30%, transparent) 12%, color-mix(in srgb, var(--video-sv, #7e181f) 72%, transparent) 21%, color-mix(in srgb, var(--video-sv, #7e181f) 94%, transparent) 32%, var(--video-sv, #7e181f) 44%, var(--video-sv, #7e181f) 56%, color-mix(in srgb, var(--video-sv, #7e181f) 94%, transparent) 68%, color-mix(in srgb, var(--video-sv, #7e181f) 72%, transparent) 79%, color-mix(in srgb, var(--video-sv, #7e181f) 30%, transparent) 88%, transparent 97%); }
+html .s-prod .scena-produkt .scena-foto { position: relative; z-index: 1; }
+@media (max-width: 860px) { html .s-prod.ma-video .scena-produkt::before { width: calc(min(100%, 46vh, 720px) * 1.778); } }
+
+/* nadpis scény: každý řádek vcelku, velikost se řídí šířkou sloupce (nejdelší řádek má 12 znaků) */
+.s-prod .scena-text { container-type: inline-size; width: 100%; }
+html[data-svet="vino"] .scena.s-prod h2 { white-space: nowrap; text-wrap: nowrap; font-size: clamp(30px, min(6.6vw, 13vh, 15.5cqw), 116px); }
+@media (max-width: 860px) { html[data-svet="vino"] .scena.s-prod h2 { font-size: clamp(28px, min(10.5vw, 15.5cqw), 58px); } }

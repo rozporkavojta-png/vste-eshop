@@ -1,0 +1,7 @@
+CÍL: Vygeneruj funkcí image_generation JEDEN obrázek pro e-shop VŠTE a ulož ho přesně do cesty C:/Users/vojta/vste-eshop/img/raw/dres-black-dogs-zada-cisty.png (zkopíruj z ~/.codex/generated_images). Pracovní složka C:/Users/vojta/vste-eshop. Neměň žádné jiné soubory.
+
+Předloha: img/raw/dres-black-dogs-zada.png – hokejový dres zezadu (černý, vínové a bílé pruhy na rukávech a dole, vínový límec) se jménem NOVÁK a číslem 17. Otevři si ji a prohlédni.
+Úkol: vytvoř PŘESNĚ STEJNÝ dres zezadu ve stejné poloze, velikosti, úhlu a osvětlení, ale BEZ jména a BEZ čísla – záda jsou čistě černá hladká látka (místo pro vlastní jméno a číslo doplní web). Pruhy na rukávech a dole, límec a malé logo VŠTE na rameni zůstávají.
+Formát: realistická studiová produktová fotografie, PRŮHLEDNÉ POZADÍ (transparentní PNG, RGBA), čtverec 1024×1024, dres vycentrovaný a stejně velký jako na předloze, bez stínu, bez rekvizit, žádní lidé.
+Ověř PIL: RGBA, průhledné rohy, na zádech není žádný text ani číslo. Jinak vygeneruj znovu.
+NA KONEC NAPIŠ: cestu k souboru a případné výhrady (zejména jestli sedí poloha a velikost s předlohou).

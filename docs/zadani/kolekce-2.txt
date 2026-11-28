@@ -1,0 +1,26 @@
+CÍL: Vygeneruj funkcí image_generation obrázky produktů nové Kolekce VŠTE ve stylu špičkového 3D renderu. Každý obrázek ZVLÁŠŤ, ulož PŘESNĚ do uvedené cesty
+(zkopíruj z ~/.codex/generated_images, existující soubor přepiš). Pracovní složka C:/Users/vojta/vste-eshop. NEMĚŇ žádné HTML/CSS/JS ani jiné soubory.
+
+PŘEDLOHY (závazné): složka img/terka2 obsahuje schválené návrhy kolekce (u01–u26.jpg). U každého obrázku je uvedena jeho předloha – OTEVŘI SI JI a dodrž tvar výrobku,
+umístění a velikost loga a hlavně průběh VLNY. Pravidla kolekce:
+- Malé logo VŠTE (písmena VŠTE zaříznutá kruhem + oblouček vlevo nahoře, přesně podle img/logo/vste-logo-ref.png): na textilu 6–7 cm, na kšiltovce 4 cm, na hrnku a lahvi 3 cm. Žádné velké nápisy.
+- VLNA je samostatný prvek: tenká plynulá linka, NIKDY se nedotýká loga. Mikina: vede od manžety po rukávu přes rameno až přes záda. Kšiltovka: po boku od kšiltu k zadnímu pásku. Taška: tenká přes celou šířku dole. Lahev: jemná obíhající linka dole. Termohrnek: vlna tvoří hranici mezi dvěma barvami.
+- Barvy kolekce: vínová #A31B1F, černá #1d1d1f, krémová #EFE6D6, šedý melír #9a9a9c (u termohrnku navíc šalvějová, petrolejová, okrová, pudrová růžová, lahvově zelená).
+
+STYL RENDERU (stejný pro všechny):
+- Špičkový CGI / 3D produktový render: měkké studiové světlo zleva shora, jemné protisvětlo po obvodu, plastické stíny. Textil má objem jako na neviditelné figuríně (ghost mannequin), ne položený naplocho. Detailní struktura materiálu.
+- PRŮHLEDNÉ POZADÍ (transparentní PNG, RGBA), čtverec 1024×1024, výrobek celý, vycentrovaný, zabírá asi 82 %, bez podlahy a bez stínu na zemi, bez rekvizit. Pohled rovně zepředu (pokud není uvedeno jinak).
+- ŽÁDNÍ LIDÉ: žádná postava, obličej ani ruce. Žádný text mimo výrobek.
+- BAREVNÉ VARIANTY téhož výrobku musí mít STEJNOU polohu, velikost a úhel jako první (hlavní) barva – liší se jen barvou.
+
+Po uložení každý obrázek otevři a zkontroluj: RGBA s průhlednými rohy (ověř PIL), žádná část člověka, logo malé a správné, vlna vede správně a nedotýká se loga, varianta sedí polohou na hlavní barvu. Jinak vygeneruj znovu.
+NA KONEC NAPIŠ: seznam uložených souborů a výhrady.
+
+OBRÁZKY (cesta – popis – předloha):
+1. img/raw/ksiltovka.png – bavlněná kšiltovka ČERNÁ, malé vínové logo vpředu, vínová vyšitá vlna po boku od kšiltu k zadnímu pásku; pohled 3/4 zboku, aby byla vlna vidět – předloha img/terka2/u05.jpg
+2. img/raw/ksiltovka-vinova.png – stejná kšiltovka VÍNOVÁ, krémové logo a krémová vlna; stejná poloha – předloha img/terka2/u05.jpg
+3. img/raw/ksiltovka-kremova.png – stejná kšiltovka KRÉMOVÁ, vínové logo a vínová vlna; stejná poloha – předloha img/terka2/u05.jpg
+4. img/raw/taska.png – plátěná taška REŽNÁ s dlouhými uchy, malé vínové logo nahoře, tenká vínová vlna přes celou šířku dole; zepředu, visí – předloha img/terka2/u07.jpg
+5. img/raw/taska-cerna.png – stejná taška ČERNÁ, krémové logo a krémová vlna; stejná poloha – předloha img/terka2/u07.jpg
+6. img/raw/starterpack.png – startovací balíček: otevřená KRÉMOVÁ krabice s vínovým logem VŠTE a jemnou vlnou na víku, uvnitř vínový zápisník s logem, propiska, pouzdro na ISIC se šňůrkou, krémová lahev, samolepky a kartička s nápisem Vítej na VŠTE; pohled shora 3/4 – předloha img/terka2/u11.jpg
+7. img/raw/powerbanka.png – tenká matná powerbanka ČERNÁ s USB-C, malé gravírované logo VŠTE a krátká vlnka vedle něj; leží, pohled 3/4 shora – předloha img/terka2/u15.jpg

@@ -1,3 +1,14 @@
+/* vzhled webu (?vzhled=…, prohlížeč si ho pamatuje):
+   "vino"   – výchozí: jednobarevný vínový svět, úzké verzálky (css/vino.css nad Volným)
+   "volny"  – světlý papír bez dlaždic a bublin (css/volny.css nad světlým)
+   "svetly" – světlý minimalistický, "sklo" – tmavý skleněný (starší návrhy) */
+const VZHLED = (() => { const u = new URLSearchParams(location.search).get("vzhled");
+  try { if (u) localStorage.setItem("vste-vzhled", u); return u || localStorage.getItem("vste-vzhled") || "vino"; } catch { return u || "vino"; } })();
+document.documentElement.dataset.vzhled = VZHLED === "sklo" ? "sklo" : "svetly";
+if (VZHLED !== "sklo" && VZHLED !== "svetly") document.documentElement.dataset.styl = "volny";
+if (VZHLED !== "sklo" && VZHLED !== "svetly" && VZHLED !== "volny") document.documentElement.dataset.svet = "vino";
+document.head.insertAdjacentHTML("beforeend", '<link rel="stylesheet" href="css/svetly.css"><link rel="stylesheet" href="css/volny.css"><link rel="stylesheet" href="css/vino.css">');
+
 /* =====================================================================
    E-shop VŠTE – společné části všech stránek
    hlavička (mega menu, hledání s našeptávačem), košík v šuplíku, oblíbené,
@@ -47,19 +58,36 @@ function nactiKosik() {
   if (!Array.isArray(k)) return [];
   return k.filter(x => x && typeof x === "object" && (x.typ === "p" ? produkt(x.id) : x.typ === "b" && BALICKY.some(b => b.id === x.id)))
     .map(x => ({ typ: x.typ, id: x.id, varianta: String(x.varianta || ""), velikost: String(x.velikost || ""),
-      pozn: String(x.pozn || "").slice(0, 30), ks: Math.min(MAX_KS, Math.max(1, Math.floor(+x.ks) || 1)) }));
+      volba: String(x.volba || ""), pozn: String(x.pozn || "").slice(0, 30), ks: Math.min(MAX_KS, Math.max(1, Math.floor(+x.ks) || 1)) }));
 }
 function ulozKosik(k) { uloz(KOSIK_KLIC, k); obnovPocty(); vykresliSupl(); document.dispatchEvent(new CustomEvent("kosik-zmena")); }
 /* položka: { typ: "p" | "b", id, varianta, velikost, pozn, ks }
    varianta = barva/model/provedení (p.varianty), velikost = p.velikosti, pozn = personalizace (jméno, číslo…) */
 function pridej(typ, id, varianta = "", ks = 1, otevrit = true, extra = {}) {
   const k = nactiKosik();
-  const velikost = extra.velikost || "", pozn = (extra.pozn || "").trim();
-  const ex = k.find(x => x.typ === typ && x.id === id && x.varianta === varianta && (x.velikost || "") === velikost && (x.pozn || "") === pozn);
+  const velikost = extra.velikost || "", volba = extra.volba || "", pozn = (extra.pozn || "").trim();
+  const ex = k.find(x => x.typ === typ && x.id === id && x.varianta === varianta && (x.velikost || "") === velikost && (x.volba || "") === volba && (x.pozn || "") === pozn);
   ks = Math.max(1, Math.floor(+ks) || 1);
-  if (ex) ex.ks = Math.min(MAX_KS, ex.ks + ks); else k.push({ typ, id, varianta, velikost, pozn, ks: Math.min(MAX_KS, ks) });
+  if (ex) ex.ks = Math.min(MAX_KS, ex.ks + ks); else k.push({ typ, id, varianta, velikost, volba, pozn, ks: Math.min(MAX_KS, ks) });
   ulozKosik(k);
-  if (otevrit) otevriSupl();
+  letDoKosiku(id);
+  if (otevrit) setTimeout(otevriSupl, MENE_POHYBU ? 0 : 420);
+}
+/* let fotky produktu do košíku (FLIP přes Web Animations API) + poskočení počitadla */
+const MENE_POHYBU = matchMedia("(prefers-reduced-motion: reduce)").matches;
+function letDoKosiku(id) {
+  const cil = $(".kosik-tl"); if (!cil || MENE_POHYBU) return;
+  const img = [...$$(`#render img, img[data-vt="${id}"]`)].find(i => { const r = i.getBoundingClientRect(); return r.width > 20 && r.bottom > 0 && r.top < innerHeight; });
+  cil.animate([{ transform: "scale(1)" }, { transform: "scale(1.18)" }, { transform: "scale(1)" }], { duration: 380, delay: 380, easing: "ease-out" });
+  if (!img) return;
+  const a = img.getBoundingClientRect(), b = cil.getBoundingClientRect(), k = img.cloneNode();
+  k.dataset.vt = ""; k.id = ""; k.className = "";
+  k.style.cssText = `position:fixed;left:${a.left}px;top:${a.top}px;width:${a.width}px;height:${a.height}px;object-fit:contain;z-index:90;pointer-events:none;view-transition-name:none;filter:drop-shadow(0 20px 20px rgba(0,0,0,.2))`;
+  document.body.append(k);
+  const dx = b.left + b.width / 2 - (a.left + a.width / 2), dy = b.top + b.height / 2 - (a.top + a.height / 2);
+  const let_ = k.animate([{ transform: "translate(0,0) scale(1)", opacity: 1 }, { transform: `translate(${dx * .5}px,${dy * .2 - 40}px) scale(.5)`, opacity: 1, offset: .5 },
+    { transform: `translate(${dx}px,${dy}px) scale(.06)`, opacity: .2 }], { duration: 620, easing: "cubic-bezier(.5,0,.2,1)" });
+  let_.onfinish = () => k.parentNode && k.parentNode.removeChild(k);
 }
 function cenaBalicku(b) {
   const plna = b.produkty.reduce((s, id) => s + produkt(id).cena, 0);
@@ -68,17 +96,17 @@ function cenaBalicku(b) {
 function cenaPolozky(x) {
   if (x.typ === "b") return cenaBalicku(BALICKY.find(b => b.id === x.id)).cena;
   const p = produkt(x.id);
-  let c = p.cena;
+  let c = (p.volby || []).find(v => v.nazev === x.volba)?.cena ?? p.cena;
   const m = /\+(\d+) Kč/.exec(x.varianta || "");
   if (m) c += +m[1];
   if (x.pozn && p.personalizace) c += +(/\+(\d+) Kč/.exec(p.personalizace)?.[1] || 0);
   return c;
 }
 /* potřebuje produkt před přidáním do košíku výběr (velikost, barva, model…)? */
-const potrebujeVyber = p => !!(p.velikosti?.length || p.varianty.length > 1);
+const potrebujeVyber = p => !!(p.velikosti?.length || p.varianty.length > 1 || p.volby?.length > 1);
 function popisPolozky(x) {
   const p = produkt(x.id);
-  return [x.varianta && `${p.variantyNazev || "Varianta"}: ${x.varianta}`, x.velikost && `Velikost: ${x.velikost}`, x.pozn && `Potisk: ${x.pozn}`].filter(Boolean).join(" · ");
+  return [x.varianta && `${p.variantyNazev || "Varianta"}: ${x.varianta}`, x.velikost && `Velikost: ${x.velikost}`, x.volba && `${p.volbyNazev || "Provedení"}: ${x.volba}`, x.pozn && `Potisk: ${x.pozn}`].filter(Boolean).join(" · ");
 }
 const mezisoucet = (k = nactiKosik()) => k.reduce((s, x) => s + cenaPolozky(x) * x.ks, 0);
 
@@ -111,29 +139,33 @@ function toast(text) {
 /* ---------- produktová karta ---------- */
 function odznakyProduktu(p) {
   const o = [];
+  if (p.stitky.includes("predobjednavka")) o.push('<span class="odznak predobj">Předobjednávka</span>');
   if (p.stitky.includes("klicovy")) o.push('<span class="odznak top">Top z dotazníku</span>');
   if (p.stitky.includes("novinka")) o.push('<span class="odznak novinka">Novinka</span>');
-  if (p.stitky.includes("dilna")) o.push('<span class="odznak">Chráněná dílna</span>');
-  else if (p.stitky.includes("3d")) o.push('<span class="odznak">3D tisk VŠTE</span>');
-  else if (p.stitky.includes("region")) o.push('<span class="odznak">Z jižních Čech</span>');
+  if (p.stitky.includes("3d") && !o.length) o.push('<span class="odznak">3D tisk VŠTE</span>');
   return o.slice(0, 2).join("");
 }
 /* fotka „v akci“ (co produkt dělá) – img/sceny/<id>.jpg, seznam v js/fotky.js */
+/* produkty Kolekce VŠTE staré fotky „v akci“ nepoužívají (ukazují dřívější vzhled výrobků) */
+if (typeof SCENY !== "undefined" && typeof KOLEKCE !== "undefined") for (const id in KOLEKCE) delete SCENY[id];
 const maAkci = p => typeof SCENY !== "undefined" && !!SCENY[p.id];
-const akceFoto = p => maAkci(p) ? `<img class="akce-foto" src="img/sceny/${SCENY[p.id]}.jpg" alt="" loading="lazy">` : "";
+/* fotka s pozadím na kartě po najetí: vlastní scéna, jinak první fotka s pozadím z galerie */
+const fotoSPozadim = p => maAkci(p) ? `img/sceny/${SCENY[p.id]}.jpg` : (p.galerie || []).find(g => g.typ === "foto")?.src || "";
+const akceFoto = p => fotoSPozadim(p) ? `<img class="akce-foto" src="${fotoSPozadim(p)}" alt="" loading="lazy">` : "";
+const BARVY_TECEK = { "Vínová": "#8a181b", "Černá": "#1b1b1f", "Krémová": "#e6dac6", "Tmavě šedá": "#3a3a3f", "Bílá": "#f2efe9" };
 function kartaProduktu(p) {
   const obl = oblibene().has(p.id);
   return `<article class="karta">
     <div class="karta-obr">
       <div class="odznaky">${odznakyProduktu(p)}</div>
-      ${obrazek(p)}${akceFoto(p)}
+      ${obrazek(p).replace("<img ", `<img data-vt="${p.id}" style="view-transition-name:p-${p.id}" `)}${akceFoto(p)}
       <button class="oblibene-tl${obl ? " ano" : ""}" data-oblibene="${p.id}" aria-pressed="${obl}" aria-label="Oblíbené: ${esc(p.nazev)}">${IK.srdce}</button>
-      <button class="rychle-tl" data-pridat="${p.id}">${potrebujeVyber(p) ? (p.velikosti ? "Vybrat velikost" : "Vybrat " + (p.variantyNazev || "variantu").toLowerCase()) : "Přidat do košíku"}</button>
+      <button class="rychle-tl" data-pridat="${p.id}">${potrebujeVyber(p) ? (p.velikosti || p.volbyNazev === "Velikost" ? "Vybrat velikost" : p.volby?.length > 1 ? (p.volbyNazev === "Verze" ? "Vybrat verzi" : "Vybrat provedení") : "Vybrat barvu") : "Přidat do košíku"}</button>
     </div>
     <div class="karta-text">
       <h3>${esc(p.nazev)}</h3>
+      ${p.fotoVarianty ? `<span class="tecky-barev" aria-label="Barvy">${p.varianty.map(b => `<button type="button" data-tecka="${esc(b)}" data-foto="${fotoId(p, b)}" style="--b:${(typeof BARVY_KOLEKCE !== "undefined" && BARVY_KOLEKCE[b]) || BARVY_TECEK[b] || "#999"}" aria-label="${esc(b)}"></button>`).join("")}</span>` : ""}
       <span class="pod">${esc(podkategorie(p.kat, p.podkat))}</span>
-      ${p.zajem >= 50 ? `<span class="zajem">Chce ${p.zajem} % studentů</span>` : ""}
       <span class="cena">${kc(p.cena)}</span>
     </div>
     <a class="plocha" href="produkt.html?id=${p.id}" aria-label="${esc(p.nazev)}"></a>
@@ -171,7 +203,7 @@ function indexHledani() {
 const SYNONYMA = { hrnicek: "hrnek", hrnecek: "hrnek", flaska: "lahev", lahvicka: "lahev", pero: "propiska", propisku: "propiska",
   nabijecka: "powerbanka", baterka: "powerbanka", flashka: "flashdisk", usb: "flashdisk", isicu: "isic", karticka: "isic",
   prvak: "startovaci", starter: "startovaci", cepice: "ksiltovka", tricko: "tricko", tricka: "tricko", mikiny: "mikina",
-  hokej: "dogs", fanshop: "dogs", volejbal: "minotaurs", darky: "darek", kafe: "kava", kaficko: "kava", pivo: "pullitr" };
+  hokej: "dogs", fanshop: "dogs", hrnek: "termohrnek", cepice: "ksiltovka", ksilt: "ksiltovka", nabijeni: "powerbanka", karty: "karetni", hra: "karetni", flaska: "lahev", batoh: "taska", volejbal: "minotaurs", darky: "darek", kafe: "kava", kaficko: "kava", pivo: "pullitr" };
 function hledat(dotaz) {
   const slova = bezDiakritiky(dotaz).split(/\s+/).filter(Boolean).map(s => SYNONYMA[s] || s);
   if (!slova.length) return [];
@@ -192,7 +224,7 @@ function zvyrazni(text, dotaz) {
   const i = bezDiakritiky(text).indexOf(s);
   return i < 0 ? esc(text) : esc(text.slice(0, i)) + "<mark>" + esc(text.slice(i, i + s.length)) + "</mark>" + esc(text.slice(i + s.length));
 }
-const OBLIBENA_HLEDANI = ["Propiska", "Mikina", "Powerbanka", "ISIC", "Kelímek", "Black Dogs"];
+const OBLIBENA_HLEDANI = ["Mikina", "Powerbanka", "Black Dogs", "Termohrnek", "Lahev", "Taška"];
 
 function vykresliNaseptavac(dotaz) {
   const box = $("#naseptavac");
@@ -407,6 +439,11 @@ function upravKosik(e) {
 document.addEventListener("click", e => {
   const ob = e.target.closest("[data-oblibene]");
   if (ob) { e.preventDefault(); prepniOblibene(ob.dataset.oblibene); return; }
+  const tk = e.target.closest("[data-tecka]");
+  if (tk) { e.preventDefault(); const k = tk.closest(".karta"), im = k.querySelector(".karta-obr > img[data-vt]"), od = k.querySelector("a.plocha");
+    if (im) im.src = `img/produkty/${tk.dataset.foto}.webp`;
+    if (od) { const u = new URL(od.href); u.searchParams.set("v", tk.dataset.tecka); od.href = u.pathname.split("/").pop() + u.search; }
+    k.querySelectorAll("[data-tecka]").forEach(t => t.setAttribute("aria-pressed", t === tk)); return; }
   const tp = e.target.closest("[data-pridat]");
   if (tp) {
     e.preventDefault();
@@ -430,10 +467,17 @@ function hlavicka() {
   const str = location.pathname.split("/").pop() || "index.html";
   const katUrl = new URLSearchParams(location.search).get("kat");
   return `<a class="skip" href="#obsah">Přeskočit na obsah</a>
+  <div class="pozadi" aria-hidden="true"><span class="kruhy kruhy-1"></span><span class="kruhy kruhy-2"></span></div>
+  <div class="utilita"><span>Studentský projekt VŠTE · ukázkový e-shop, objednávky se neodesílají</span><nav aria-label="Rychlé odkazy"><a href="sluzby.html">Personalizace a služby</a><a href="o-nas.html#doprava">Doprava a výdej</a><a href="o-nas.html">O e-shopu</a><a href="plan.html">Plán e-shopu</a><a href="?vzhled=${VZHLED === "volny" ? "vino" : "volny"}" title="Přepnout vzhled">Vzhled: ${VZHLED === "volny" ? "světlý" : "vínový"} ⇄</a></nav></div>
   <div class="hl-misto"><header class="hl-karta hlavicka">
-    <div class="utilita"><nav aria-label="Rychlé odkazy"><a href="sluzby.html">Personalizace a služby</a><a href="o-nas.html#doprava">Doprava a výdej ve škole</a><a href="o-nas.html">O e-shopu</a><a href="plan.html">Plán e-shopu</a></nav><span>Studentský projekt · ukázkový e-shop, objednávky se neodesílají</span></div>
     <div class="hl-radek">
-      <a class="logo" href="index.html" aria-label="VŠTE Shop – domů">${LOGO()}</a>
+      <a class="logo" href="index.html" aria-label="VŠTE Shop – domů">${LOGO(true)}</a>
+      <nav class="nav" id="hlavni-nav" aria-label="Kategorie">
+        ${KATEGORIE.map(k => `<button data-kat="${k.id}" aria-expanded="false" class="${k.id === katUrl ? "aktivni" : ""}">${esc(k.kratce || k.nazev)}</button>`).join("")}
+        <a class="jen-mobil" href="katalog.html">Celý sortiment</a>
+        <a class="jen-mobil" href="sluzby.html">Personalizace a služby</a>
+        <a class="jen-mobil" href="o-nas.html">O e-shopu</a>
+      </nav>
       <div class="hledani" role="search">
         <label class="hledani-pole">${IK.hledat}<span class="sr">Hledat</span>
           <input id="hledat-pole" type="search" autocomplete="off" placeholder="Hledat" aria-controls="naseptavac" aria-expanded="false" aria-autocomplete="list">
@@ -446,12 +490,6 @@ function hlavicka() {
         <button class="ikona-tl menu-tl" aria-label="Menu" aria-controls="hlavni-nav" aria-expanded="false">${IK.menu}</button>
       </div>
     </div>
-    <nav class="nav" id="hlavni-nav" aria-label="Kategorie">
-      ${KATEGORIE.map(k => `<button data-kat="${k.id}" aria-expanded="false" class="${k.id === katUrl ? "aktivni" : ""}">${esc(k.kratce || k.nazev)}</button>`).join("")}
-      <a class="jen-mobil" href="katalog.html?darky=1">Dárky</a>
-      <a class="jen-mobil" href="sluzby.html">Personalizace a služby</a>
-      <a class="jen-mobil" href="o-nas.html">O e-shopu</a>
-    </nav>
     <div class="mega" id="mega"></div>
   </header></div>
   <div class="zastinit"></div>
@@ -472,9 +510,9 @@ function paticka() {
       <div><a class="logo" href="index.html" aria-label="VŠTE Shop – domů">${LOGO(true)}</a>
         <p style="margin-top:16px;max-width:300px">Studentský návrh e-shopu Vysoké školy technické a ekonomické v Českých Budějovicích. Sortiment podle dotazníku mezi ${DOTAZNIK.respondentu} studenty.</p>
         <form class="newsletter" onsubmit="event.preventDefault();this.innerHTML='<b>Ukázka: e-mail jsme nikam neuložili, odběr zatím nefunguje.</b>'">
-          <input type="email" required placeholder="Tvůj e-mail" aria-label="E-mail pro novinky"><button class="tl tl-cerne">Odebírat</button></form></div>
+          <input type="email" required placeholder="Tvůj e-mail" aria-label="E-mail pro novinky"><button class="tl tl-bile">Odebírat</button></form></div>
       <div><h4>Obchod</h4>${KATEGORIE.map(k => `<a href="katalog.html?kat=${k.id}">${esc(k.nazev)}</a>`).join("")}</div>
-      <div><h4>Kolekce</h4><a href="katalog.html?stitek=klicovy">Top z dotazníku</a><a href="katalog.html?stitek=novinka">Novinky</a><a href="katalog.html?kat=tymy">Týmy VŠTE</a><a href="katalog.html?stitek=region">Z jižních Čech</a><a href="katalog.html?darky=1">Dárky</a></div>
+      <div><h4>Výběr</h4><a href="index.html#top">Celá kolekce</a><a href="katalog.html?stitek=klicovy">Top z dotazníku</a><a href="katalog.html?kat=tymy">Fanshop Black Dogs</a><a href="katalog.html?stitek=region">Z jižních Čech</a></div>
       <div><h4>Nákup a pomoc</h4><a href="o-nas.html#doprava">Doprava a platba</a><a href="o-nas.html#vydej">Výdej na VŠTE</a><a href="o-nas.html#vraceni">Vrácení a výměna velikosti</a><a href="o-nas.html#kontakt">Kontakt</a><a href="kosik.html">Košík</a></div>
       <div><h4>O projektu</h4><a href="o-nas.html">O e-shopu</a><a href="o-nas.html#dilny">Chráněné dílny a výrobci</a><a href="sluzby.html">Služby a zakázky</a><a href="plan.html">Plán e-shopu (pro školu)</a></div>
     </div>
@@ -482,8 +520,30 @@ function paticka() {
   </div></footer>`;
 }
 
+/* plynulé rolování kolečkem (Lenis, js/vendor) – jen myš/trackpad; dotyk nechává nativní. Při otevřeném panelu stojí. */
+if (!MENE_POHYBU && matchMedia("(hover: hover) and (pointer: fine)").matches) {
+  const sk = document.createElement("script"); sk.src = "js/vendor/lenis.min.js";
+  sk.onload = () => { try { const l = window.lenis = new Lenis({ autoRaf: true, anchors: true, lerp: 0.11 });
+    new MutationObserver(() => document.documentElement.classList.contains("zamceno") ? l.stop() : l.start()).observe(document.documentElement, { attributes: true, attributeFilter: ["class"] }); } catch {} };
+  document.head.append(sk);
+}
+
+/* počítadlo 0–100 % při prvním načtení úvodu (jednou za návštěvu, ne při omezeném pohybu) */
+function nacitani() {
+  let videl = false; try { videl = sessionStorage.getItem("vste-nacteno") === "1"; sessionStorage.setItem("vste-nacteno", "1"); } catch {}
+  if (videl || MENE_POHYBU || !document.body.classList.contains("uvod") || document.documentElement.dataset.svet !== "vino") return;
+  const o = document.createElement("div"); o.className = "nacitani"; o.setAttribute("aria-hidden", "true");
+  o.innerHTML = "<span>VŠTE Shop · načítám</span><b>0</b><i></i>"; document.body.append(o);
+  const cislo = o.querySelector("b"), zacatek = performance.now(), delka = 1100;
+  const tik = ted => { const t = Math.min(1, (ted - zacatek) / delka), p = Math.round((1 - Math.pow(1 - t, 3)) * 100);
+    cislo.textContent = p; o.style.setProperty("--p", p);
+    if (t < 1) requestAnimationFrame(tik); else { o.classList.add("pryc"); setTimeout(() => o.parentNode && o.parentNode.removeChild(o), 800); } };
+  requestAnimationFrame(tik);
+}
+
 document.addEventListener("DOMContentLoaded", () => {
-  const h = $("#hlavicka"); if (h) { h.outerHTML = hlavicka(); zapojHledani(); zapojMenu(); vykresliSupl();
+  const h = $("#hlavicka");
+  nacitani(); if (h) { h.outerHTML = hlavicka(); zapojHledani(); zapojMenu(); vykresliSupl();
     /* výška plovoucí hlavičky → CSS proměnná --hl-v (červený pruh pod hlavičkou) */
     const hm = $(".hl-misto"), vyska = () => document.documentElement.style.setProperty("--hl-v", hm.offsetHeight + "px");
     vyska(); if (window.ResizeObserver) new ResizeObserver(vyska).observe(hm); }

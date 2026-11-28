@@ -1,0 +1,45 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Kontrola odkazů VŠTE Shop</title>
+<!-- Spuštění přes server: http://localhost:5300/docs/testy/odkazy.html
+     Projde všechny stránky, posbírá odkazy (i z otevřených nabídek kategorií) a ověří, že cíl existuje:
+     soubor, produkt (?id=), kategorie (?kat=, &pod=) a kotva (#…). -->
+<script src="../../js/data.js"></script><script src="../../js/faze1.js"></script><script src="../../js/kolekce.js"></script>
+<pre id="o">běží…</pre>
+<script>
+const B = "../../", STRANKY = ["index.html", "katalog.html", "katalog.html?kat=piti", "katalog.html?kat=obleceni", "produkt.html?id=mikina", "produkt.html?id=dres-black-dogs", "produkt.html?id=termohrnek", "produkt.html?id=zkouskove",
+  "kosik.html", "sluzby.html", "o-nas.html", "plan.html"];
+const chyby = [], videne = new Map(), cekej = ms => new Promise(r => setTimeout(r, ms));
+const nacti = src => new Promise(r => { const f = document.createElement("iframe"); f.style = "width:1280px;height:800px;position:absolute;left:-9999px"; f.src = src; f.onload = () => r(f); document.body.append(f); });
+(async () => {
+  const kotvy = {};                                   // stránka → množina id
+  for (const s of STRANKY) {
+    const f = await nacti(B + s); await cekej(900); const d = f.contentDocument;
+    d.querySelectorAll(".nav [data-kat]").forEach(b => { try { b.click(); } catch {} });      // otevřít nabídky kategorií
+    await cekej(150);
+    kotvy[s.split("?")[0]] = new Set([...d.querySelectorAll("[id]")].map(e => e.id));
+    for (const a of d.querySelectorAll("a[href]")) {
+      const h = a.getAttribute("href"); if (!h || /^(https?:|mailto:|tel:)/.test(h)) continue;
+      const klic = h.startsWith("#") || h.startsWith("?") ? s.split("?")[0] + h : h;
+      if (!videne.has(klic)) videne.set(klic, s);
+    }
+    f.remove();
+  }
+  for (const [h, odkud] of videne) {
+    const u = new URL(h, location.origin + "/"), soubor = u.pathname.slice(1) || "index.html", q = u.searchParams, kot = u.hash.slice(1);
+    const r = await fetch(B + soubor, { method: "HEAD" }).catch(() => null);
+    if (!r || !r.ok) { chyby.push(`CHYBÍ SOUBOR  ${h}  (na ${odkud})`); continue; }
+    if (soubor === "produkt.html" && q.get("id") && !PRODUKTY.some(p => p.id === q.get("id"))) chyby.push(`NEZNÁMÝ PRODUKT  ${h}  (na ${odkud})`);
+    if (q.get("kat")) { const k = KATEGORIE.find(k => k.id === q.get("kat"));
+      if (!k) chyby.push(`NEZNÁMÁ KATEGORIE  ${h}  (na ${odkud})`);
+      else if (q.get("pod") && !k.podkat.some(p => p[0] === q.get("pod"))) chyby.push(`NEZNÁMÁ PODKATEGORIE  ${h}  (na ${odkud})`);
+      else if (!PRODUKTY.some(p => p.kat === k.id && (!q.get("pod") || p.podkat === q.get("pod")))) chyby.push(`PRÁZDNÁ KATEGORIE  ${h}  (na ${odkud})`); }
+    if (q.get("stitek") && !PRODUKTY.some(p => p.stitky.includes(q.get("stitek")))) chyby.push(`ŠTÍTEK BEZ PRODUKTŮ  ${h}  (na ${odkud})`);
+    if (kot) { if (!kotvy[soubor]) { const f = await nacti(B + soubor); await cekej(900); kotvy[soubor] = new Set([...f.contentDocument.querySelectorAll("[id]")].map(e => e.id)); f.remove(); }
+      if (!kotvy[soubor].has(kot)) chyby.push(`CHYBÍ KOTVA  ${h}  (na ${odkud})`); }
+  }
+  /* každý produkt má fotku a jde otevřít */
+  for (const p of PRODUKTY) { const r = await fetch(B + "img/produkty/" + p.id + ".webp", { method: "HEAD" }).catch(() => null); if (!r || !r.ok) chyby.push(`PRODUKT BEZ FOTKY  ${p.id}`); }
+  o.textContent = `Zkontrolováno odkazů: ${videne.size}, produktů: ${PRODUKTY.length}\n` + (chyby.length ? chyby.join("\n") : "VŠE V POŘÁDKU");
+})();
+</script>

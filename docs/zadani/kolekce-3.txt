@@ -1,0 +1,26 @@
+CÍL: Vygeneruj funkcí image_generation obrázky produktů nové Kolekce VŠTE ve stylu špičkového 3D renderu. Každý obrázek ZVLÁŠŤ, ulož PŘESNĚ do uvedené cesty
+(zkopíruj z ~/.codex/generated_images, existující soubor přepiš). Pracovní složka C:/Users/vojta/vste-eshop. NEMĚŇ žádné HTML/CSS/JS ani jiné soubory.
+
+PŘEDLOHY (závazné): složka img/terka2 obsahuje schválené návrhy kolekce (u01–u26.jpg). U každého obrázku je uvedena jeho předloha – OTEVŘI SI JI a dodrž tvar výrobku,
+umístění a velikost loga a hlavně průběh VLNY. Pravidla kolekce:
+- Malé logo VŠTE (písmena VŠTE zaříznutá kruhem + oblouček vlevo nahoře, přesně podle img/logo/vste-logo-ref.png): na textilu 6–7 cm, na kšiltovce 4 cm, na hrnku a lahvi 3 cm. Žádné velké nápisy.
+- VLNA je samostatný prvek: tenká plynulá linka, NIKDY se nedotýká loga. Mikina: vede od manžety po rukávu přes rameno až přes záda. Kšiltovka: po boku od kšiltu k zadnímu pásku. Taška: tenká přes celou šířku dole. Lahev: jemná obíhající linka dole. Termohrnek: vlna tvoří hranici mezi dvěma barvami.
+- Barvy kolekce: vínová #A31B1F, černá #1d1d1f, krémová #EFE6D6, šedý melír #9a9a9c (u termohrnku navíc šalvějová, petrolejová, okrová, pudrová růžová, lahvově zelená).
+
+STYL RENDERU (stejný pro všechny):
+- Špičkový CGI / 3D produktový render: měkké studiové světlo zleva shora, jemné protisvětlo po obvodu, plastické stíny. Textil má objem jako na neviditelné figuríně (ghost mannequin), ne položený naplocho. Detailní struktura materiálu.
+- PRŮHLEDNÉ POZADÍ (transparentní PNG, RGBA), čtverec 1024×1024, výrobek celý, vycentrovaný, zabírá asi 82 %, bez podlahy a bez stínu na zemi, bez rekvizit. Pohled rovně zepředu (pokud není uvedeno jinak).
+- ŽÁDNÍ LIDÉ: žádná postava, obličej ani ruce. Žádný text mimo výrobek.
+- BAREVNÉ VARIANTY téhož výrobku musí mít STEJNOU polohu, velikost a úhel jako první (hlavní) barva – liší se jen barvou.
+
+Po uložení každý obrázek otevři a zkontroluj: RGBA s průhlednými rohy (ověř PIL), žádná část člověka, logo malé a správné, vlna vede správně a nedotýká se loga, varianta sedí polohou na hlavní barvu. Jinak vygeneruj znovu.
+NA KONEC NAPIŠ: seznam uložených souborů a výhrady.
+
+OBRÁZKY (cesta – popis – předloha):
+1. img/raw/powerbanka-vinova.png – stejná powerbanka VÍNOVÁ, krémové logo a vlnka; stejná poloha – předloha img/terka2/u15.jpg
+2. img/raw/powerbanka-kremova.png – stejná powerbanka KRÉMOVÁ, vínové logo a vlnka; stejná poloha – předloha img/terka2/u15.jpg
+3. img/raw/lahev.png – nerezová lahev 750 ml s matným lakem VÍNOVÁ, malé krémové gravírované logo, jemná krémová obíhající vlna dole; nastojato – předloha img/terka2/u20.jpg
+4. img/raw/lahev-kremova.png – stejná lahev KRÉMOVÁ, vínové logo a vlna; stejná poloha – předloha img/terka2/u20.jpg
+5. img/raw/lahev-cerna.png – stejná lahev ČERNÁ, krémové logo a vlna; stejná poloha – předloha img/terka2/u20.jpg
+6. img/raw/zkouskove.png – karetní hra: krémová výsuvná krabička s černým nápisem ZKOUŠKOVÉ, podtitulem karetní hra, čtyřmi barevnými kartami na obálce (vínová, petrolejová, okrová, zelená), údaji 2–5 hráčů • 20 min • 15+ a malým logem VŠTE; vysunutý balíček vínových karet s krémovou vlnou na rubu – předloha img/terka2/u24.jpg
+7. img/raw/zkouskove-deskova.png – desková hra: krémová čtvercová krabice s nápisem ZKOUŠKOVÉ a podtitulem Nezlob se, je zkouškové!, na obálce barevný křížový herní plán (vínová, zelená, petrolejová, okrová), údaje 2–4 hráči • 30 min • 15+, malé logo VŠTE; vedle krabice čtyři figurky z 3D tisku ve tvaru absolventské čepice (vínová, zelená, petrolejová, okrová) a kostka – předloha img/terka2/u21.jpg a u23.jpg

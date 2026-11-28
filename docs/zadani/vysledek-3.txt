@@ -1,0 +1,19 @@
+Codex pracuje v Auroře na pozadí: úkol „Codex: fotky e-shop 3“ (id 58017e2188), složka C:\Users\vojta\vste-eshop
+
+===== Codex: závěrečná zpráva =====
+| Uložený soubor | Kontrola |
+|---|---|
+| [img/raw/starterpack.png](C:/Users/vojta/vste-eshop/img/raw/starterpack.png) | 1024 × 1024, RGBA. V otevřené krabici jsou všechny požadované položky. Nápis „Vítej na VŠTE“ je čitelný. |
+| [img/raw/zkouskove.png](C:/Users/vojta/vste-eshop/img/raw/zkouskove.png) | 1024 × 1024, RGBA. Před krabičkou jsou ve vějíři všechny čtyři motivy a jedna kostka. |
+| [img/raw-akce/zkouskove.png](C:/Users/vojta/vste-eshop/img/raw-akce/zkouskove.png) | 1536 × 1024, RGB. Na stole je rozehraná hra, balíček rubem nahoru, kostka a hrnek. Na snímku nejsou vidět lidé, části těla ani lidské odrazy. |
+
+PIL u obou výřezů potvrdil nulovou alfu ve všech čtyřech rozích.
+
+**Výhrada:** Logo je na víku, láhvi i herní krabičce malé a má požadovaný oblouček. Jeho přesnou geometrickou shodu s předlohou jsem ověřil pouze pohledem.
+
+Nové obrázky (3):
+C:\Users\vojta\.codex\generated_images\01a217b6-6d1c-7b22-9826-341abae97a40\exec-69a14d00-32dd-4031-a978-e2afdcf20665.png
+C:\Users\vojta\.codex\generated_images\01a217b6-6d1c-7b22-9826-341abae97a40\exec-944d7f2e-7131-4f48-a2bf-9558114a75f6.png
+C:\Users\vojta\.codex\generated_images\01a217b6-6d1c-7b22-9826-341abae97a40\exec-6cbcda0e-029d-4ba6-bdbf-3f2e98727726.png
+
+Okno Codexu zavřeno (konverzace zůstává v Auroře v Chatu u projektu).

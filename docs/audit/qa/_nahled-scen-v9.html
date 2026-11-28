@@ -1,0 +1,5 @@
+<!doctype html><meta charset="utf-8"><body style="margin:0;display:grid;grid-template-columns:repeat(4,640px);gap:4px;background:#888"><script>
+const q=[[0,.02],[0,.15],[0,.3],[0,.62],[0,.9],[1,.95],[2,.1],[2,.9],[3,.9],[4,.9],[0,.2,375],[1,.95,375]];
+for (const [n,y,w] of q) { const f=document.createElement("iframe"); const W=w||1280; f.style=`width:${W}px;height:760px;border:0;transform:scale(.5);transform-origin:0 0;margin:0 ${-(W-640)}px -380px 0`; f.src="index.html?vzhled=vino"; document.body.append(f);
+ f.onload=()=>setTimeout(()=>{const w=f.contentWindow;try{w.sessionStorage.setItem("vste-nacteno","1")}catch(e){};const o=f.contentDocument.querySelector(".nacitani");if(o)o.style.display="none";const s=f.contentDocument.querySelectorAll(".scena")[n];const top=s.getBoundingClientRect().top+w.scrollY;w.scrollTo(0,top+(s.offsetHeight-760)*y);w.dispatchEvent(new Event("scroll"));},1500);}
+</script>

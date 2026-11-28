@@ -1,0 +1,28 @@
+Codex pracuje v Auroře na pozadí: úkol „Codex: fotky e-shop 4“ (id 8b6b1d58c2), složka C:\Users\vojta\vste-eshop
+
+===== Codex: závěrečná zpráva =====
+Vygeneroval a uložil jsem všech pět fotografií. V projektu jsem změnil pouze těchto pět PNG.
+
+| Uložený soubor | Obsah |
+|---|---|
+| [img/raw/dres-black-dogs.png](C:/Users/vojta/vste-eshop/img/raw/dres-black-dogs.png) | Dres zepředu se znakem Black Dogs na hrudi |
+| [img/raw/dres-black-dogs-zada.png](C:/Users/vojta/vste-eshop/img/raw/dres-black-dogs-zada.png) | Dres zezadu se jménem NOVÁK a číslem 17 |
+| [img/raw/sala-black-dogs.png](C:/Users/vojta/vste-eshop/img/raw/sala-black-dogs.png) | Pletená šála s nápisem BLACK DOGS a vínovými třásněmi |
+| [img/raw/termohrnek.png](C:/Users/vojta/vste-eshop/img/raw/termohrnek.png) | Vínový termohrnek s gravírovaným logem a vlnkou |
+| [img/raw-akce/termohrnek.png](C:/Users/vojta/vste-eshop/img/raw-akce/termohrnek.png) | Termohrnek s párou na dřevěné lavičce vedle sešitu |
+
+**Kontrola.** PIL potvrdil u všech čtyř studiových snímků rozměr 1024 × 1024 px, režim RGBA a plně průhledné rohy. Produkty jsou vycentrované a jejich delší rozměr zabírá 80 % plátna. U fotografie z kampusu jsem ověřil rozměr 1536 × 1024 px a vizuálně zkontroloval scénu včetně oken. Žádná osoba, část těla ani lidský odraz nejsou vidět.
+
+**Výhrada.** Předloha `t09.jpg` zachycuje pouze záda dresu. Velikost a umístění znaku Black Dogs na hrudi jsou proto odvozené ze zadání.
+
+Nové obrázky (8):
+C:\Users\vojta\.codex\generated_images\01a217b6-6d1c-7b22-9826-341abae97a40\exec-69a14d00-32dd-4031-a978-e2afdcf20665.png
+C:\Users\vojta\.codex\generated_images\01a217b6-6d1c-7b22-9826-341abae97a40\exec-944d7f2e-7131-4f48-a2bf-9558114a75f6.png
+C:\Users\vojta\.codex\generated_images\01a217b6-6d1c-7b22-9826-341abae97a40\exec-6cbcda0e-029d-4ba6-bdbf-3f2e98727726.png
+C:\Users\vojta\.codex\generated_images\01a217b6-449d-7521-97de-4ed9ed85b3e6\exec-8a027efd-5109-4d69-ba20-929c9c2f9e48.png
+C:\Users\vojta\.codex\generated_images\01a217b6-449d-7521-97de-4ed9ed85b3e6\exec-c8fe21d6-fd2e-4aba-8f20-4e7f38ab2760.png
+C:\Users\vojta\.codex\generated_images\01a217b6-449d-7521-97de-4ed9ed85b3e6\exec-e7894054-7033-469e-8c97-c1563ccacac8.png
+C:\Users\vojta\.codex\generated_images\01a217b6-449d-7521-97de-4ed9ed85b3e6\exec-c38f8870-79a7-445a-a7c5-43fbef929268.png
+C:\Users\vojta\.codex\generated_images\01a217b6-449d-7521-97de-4ed9ed85b3e6\exec-45dea96b-a8f2-4f22-afe0-c4185a4a2bb8.png
+
+Okno Codexu zavřeno (konverzace zůstává v Auroře v Chatu u projektu).

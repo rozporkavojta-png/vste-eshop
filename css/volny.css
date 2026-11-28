@@ -1,0 +1,262 @@
+/* =====================================================================
+   VŠTE Shop – vzhled „Volný“ (26. 11. 2026)
+   Bez dlaždic, rámečků a bublin: produkty leží volně přímo na papírově světlé stránce,
+   strukturu drží jen písmo, tenké linky a volné místo. Odkazy jsou podtržený text se šipkou,
+   jediné plné tlačítko je hranaté „Do košíku“. Staví na css/svetly.css (stejné barvy),
+   zapíná se přes ?vzhled=volny (výchozí).
+   ===================================================================== */
+html[data-styl="volny"] {
+  --noc: #f7f4ef; --platno: #f7f4ef; --foto: transparent; --plocha: transparent; --karta: transparent;
+  --r-s: 0px; --r: 0px; --r-l: 0px; --r-velky: 0px; --r-pill: 0px; --r-tl: 0px;
+  --linka: #dcd7cf; --linka-silna: #1f1e21;
+  background: var(--noc);
+}
+
+/* ---------- nic nemá podklad ani zaoblení ---------- */
+html[data-styl="volny"] :is(.karta, .karta-obr, .panel, .tym4, .balicek, .box, .dlazdice div, .foto5, .sluzba-karta, .obj-souhrn, .rekapitulace, .kat5 a, .kat5 .obr, .nas-obr, .polozka-obr, .balicek-obr span, .mega-tip, .mega-tip img, .hlavni-render, .galerie, .nakup-panel, .zajem-detail, .demo-pruh, .tabulka-obal, .tisk5-odkazy a, .miniatury button img, .tym4 img, .fan6 .panel .logo-tymu, .poradi, .oblibene-tl, .odznak, .supl, .mega, .naseptavac, #velikosti-dialog, .toast, .pocet-ovl, .pocet-ovl button, .ikona-tl, .volba, .chip, .tl, .b-hlava > a, .kosik-tl, .hledani-pole, .rychle-tl, .foto5 .obr, .nav > a, .nav > button, .nas-produkt, .nas-vse, .mega li a, .kroky li::before, .cislo, .barvy button, .napoveda-3d) { border-radius: 0 !important; }
+html[data-styl="volny"] :is(.karta, .karta-obr, .panel, .tym4, .balicek, .box, .dlazdice div, .sluzba-karta, .obj-souhrn, .rekapitulace, .nas-obr, .polozka-obr, .balicek-obr span, .mega-tip, .mega-tip img, .hlavni-render, .zajem-detail, .demo-pruh, .tabulka-obal, .miniatury button img, .tym4 img, .fan6 .panel .logo-tymu, .poradi, .oblibene-tl, .pocet-ovl) { background: none !important; }
+
+/* ---------- hlavička: jen text a jedna linka ---------- */
+html[data-styl="volny"] .hl-misto { background: rgba(247, 244, 239, .94); border-top: 0; border-bottom: 1px solid var(--linka-silna); }
+html[data-styl="volny"] .utilita { border-bottom: 1px solid var(--linka); max-width: none; padding-inline: calc((100% - var(--sirka)) / 2 + var(--okraj)); }
+html[data-styl="volny"] .nav > a, html[data-styl="volny"] .nav > button { padding: 8px 12px; color: var(--text); }
+html[data-styl="volny"] .nav > .aktivni, html[data-styl="volny"] .nav > button[aria-expanded="true"], html[data-styl="volny"] .nav > button:hover { box-shadow: inset 0 -1.5px 0 var(--text); background: none; }
+html[data-styl="volny"] .hledani-pole { background: none; border: 0; border-bottom: 1px solid var(--linka-silna); padding-left: 2px; }
+html[data-styl="volny"] .hledani-pole:focus-within { background: none; border-bottom-width: 2px; }
+html[data-styl="volny"] .kosik-tl { background: none; color: var(--text); padding: 0 4px; text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 1px; }
+html[data-styl="volny"] .kosik-tl:hover { background: none; color: var(--cervena); }
+html[data-styl="volny"] .ikona-tl:hover { background: none; color: var(--cervena); }
+html[data-styl="volny"] :is(.mega, .naseptavac) { border: 0; border-top: 1px solid var(--linka-silna); border-bottom: 1px solid var(--linka-silna); background: #f7f4ef; box-shadow: 0 30px 40px rgba(31, 30, 33, .08); }
+html[data-styl="volny"] .mega li a:hover, html[data-styl="volny"] .nas-produkt:hover, html[data-styl="volny"] .nas-produkt.vybrany { background: none; color: var(--cervena); }
+html[data-styl="volny"] .nas-vse { background: none; text-align: left; text-decoration: underline; text-underline-offset: 4px; }
+
+/* ---------- tlačítka: podtržený text se šipkou; plné hranaté jen pro nákup ---------- */
+html[data-styl="volny"] :is(.tl-obrys, .tl-obrys-bile, .tl-bile, .b-hlava > a) { background: none; color: var(--text); border: 0; padding: 0; min-height: 0; font-weight: 500; text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 1px; }
+html[data-styl="volny"] :is(.tl-obrys, .tl-obrys-bile, .tl-bile, .b-hlava > a):hover { background: none; color: var(--cervena); }
+html[data-styl="volny"] :is(.tl-hlavni, .tl-cerne) { background: var(--text); color: #fff; border: 0; letter-spacing: .02em; }
+html[data-styl="volny"] :is(.tl-hlavni, .tl-cerne):hover { background: var(--cervena); }
+html[data-styl="volny"] .filtr-lista .tl { padding: 0; }
+html[data-styl="volny"] .chip { background: none; border: 0; padding: 0 2px; margin-right: 16px; min-height: 34px; font-weight: 500; color: var(--text-2); }
+html[data-styl="volny"] .chip:hover { background: none; color: var(--text); }
+html[data-styl="volny"] :is(.chip.aktivni, .chip[aria-pressed="true"], .vybery .chip[aria-pressed="true"]) { background: none; color: var(--text); box-shadow: inset 0 -1.5px 0 var(--text); }
+html[data-styl="volny"] .vybery .chip { border: 0; min-width: 0; padding: 0 4px; margin-right: 14px; font-size: 16px; }
+html[data-styl="volny"] .podkat-chipy .chip { padding: 0 2px; font-size: 16px; }
+
+/* ---------- sekce a nadpisy ---------- */
+html[data-styl="volny"] .sekce { border-top: 1px solid var(--linka-silna); padding-block: clamp(40px, 5vw, 72px) clamp(56px, 7vw, 104px); }
+html[data-styl="volny"] .hero7 + .sekce { border-top: 0; }
+html[data-styl="volny"] .b-hlava { align-items: baseline; margin-bottom: 40px; padding-inline: 0; }
+html[data-styl="volny"] .b-hlava h2, html[data-styl="volny"] .tisk5-text h2 { font-size: clamp(34px, 4.6vw, 64px); font-weight: 400; letter-spacing: -.03em; }
+html[data-styl="volny"] .nadpisek, html[data-styl="volny"] .popisek { letter-spacing: .16em; font-size: 12px; }
+
+/* ---------- hlavní pruh: přes celou šířku, bez rámečku ---------- */
+html[data-styl="volny"] .hero7 { margin-top: 0; border-radius: 0; background: none; border-image: linear-gradient(var(--h-bg), var(--h-bg)) fill 0 / 0 / 0 100vw; min-height: min(640px, 78vh); padding-inline: 0; }
+html[data-styl="volny"] .hero7::before { inset: 0 -50vw; }
+html[data-styl="volny"] .hero7-text h1 { font-weight: 400; letter-spacing: -.04em; font-size: clamp(48px, 7vw, 104px); }
+html[data-styl="volny"] .hero7 .tl-hero { background: var(--h-tl); color: var(--h-tl-text); padding: 0 26px; min-height: 52px; text-decoration: none; }
+html[data-styl="volny"] .hero7 .tl-hero-2 { border: 0; padding: 0; text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 1px; }
+html[data-styl="volny"] .hero7 .tl-hero-2:hover { background: none; opacity: .75; }
+html[data-styl="volny"] .barvy button { border-radius: 50% !important; }
+
+/* ---------- produkty leží volně na stránce ---------- */
+html[data-styl="volny"] .mrizka, html[data-styl="volny"] .top-mrizka { gap: 56px 28px; }
+html[data-styl="volny"] .karta-obr { aspect-ratio: 1; overflow: visible; }
+html[data-styl="volny"] .karta-obr > img:not(.akce-foto) { width: 100%; height: 100%; filter: drop-shadow(0 18px 18px rgba(31, 30, 33, .16)); transition: transform .5s var(--ease), filter .5s; }
+html[data-styl="volny"] .karta:hover .karta-obr > img:not(.akce-foto) { transform: translateY(-8px) scale(1.03); filter: drop-shadow(0 30px 24px rgba(31, 30, 33, .18)); }
+html[data-styl="volny"] .karta-obr .akce-foto { display: none; }
+html[data-styl="volny"] .karta-obr .ilu { color: var(--text-3); }
+html[data-styl="volny"] .karta-text { padding: 18px 0 0; border-top: 1px solid var(--linka); margin-top: 14px; grid-template-columns: 1fr auto; column-gap: 12px; }
+html[data-styl="volny"] .karta-text .pod, html[data-styl="volny"] .karta-text .zajem { grid-column: 1 / -1; }
+html[data-styl="volny"] .karta-text h3 { grid-column: 1; font-weight: 500; font-size: 16px; }
+html[data-styl="volny"] .cena { grid-column: 2; grid-row: 2; margin: 0; font-size: 16px; font-weight: 500; white-space: nowrap; }
+html[data-styl="volny"] .karta-text .pod { font-size: 11.5px; letter-spacing: .12em; }
+html[data-styl="volny"] .odznaky { top: 0; left: 0; }
+html[data-styl="volny"] .odznak, html[data-styl="volny"] .odznak.top, html[data-styl="volny"] .odznak.predobj, html[data-styl="volny"] .odznak.novinka { background: none; border: 0; padding: 0; height: auto; color: var(--cervena); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; font-weight: 600; margin-right: 10px; }
+html[data-styl="volny"] .poradi { left: auto; right: 0; bottom: auto; top: 0; padding: 0; font-family: var(--font-nadpis); font-size: 13px; font-weight: 400; color: var(--text-3); letter-spacing: .08em; }
+html[data-styl="volny"] .top-mrizka .oblibene-tl { display: none; }
+html[data-styl="volny"] .oblibene-tl { top: -4px; right: -8px; }
+html[data-styl="volny"] .rychle-tl { left: 0; right: 0; bottom: -6px; background: var(--text); }
+html[data-styl="volny"] .mrizka-6 { gap: 40px 22px; margin-top: 64px; }
+html[data-styl="volny"] .mrizka-6 .cena { font-size: 15px; }
+
+/* ---------- 3D tisk, fanshop, týmy ---------- */
+html[data-styl="volny"] .tisk5 { gap: 40px; }
+html[data-styl="volny"] .tisk5-odkazy a { border: 0; border-bottom: 1px solid var(--linka); padding: 14px 0; }
+html[data-styl="volny"] .foto5 .radek { padding: 14px 0 0; }
+html[data-styl="volny"] .fan6 { gap: 40px; align-items: center; }
+html[data-styl="volny"] .fan6 .panel { padding: 0; }
+html[data-styl="volny"] .fan6 .panel .logo-tymu { padding: 0; width: 120px; height: 120px; }
+html[data-styl="volny"] .tymy4 { margin-top: 64px; padding-top: 28px; border-top: 1px solid var(--linka); gap: 24px; }
+html[data-styl="volny"] .tym4 { padding: 0; gap: 10px; }
+html[data-styl="volny"] .tym4:hover { background: none; transform: none; }
+html[data-styl="volny"] .tym4:hover b { text-decoration: underline; text-underline-offset: 4px; }
+html[data-styl="volny"] .tym4 img { padding: 0; width: 72px; height: 72px; }
+html[data-styl="volny"] .tym4 .bez-loga { border: 0; border-bottom: 1px solid var(--linka); }
+
+/* ---------- katalog, tituly stránek ---------- */
+html[data-styl="volny"] :is(.kat-hlava, .uvod-stranky, .plan-uvod) { border-bottom: 1px solid var(--linka-silna); padding-inline: 0 !important; margin-top: 8px !important; }
+html[data-styl="volny"] :is(.kat-hlava, .uvod-stranky, .plan-uvod) h1 { font-weight: 400; letter-spacing: -.04em; font-size: clamp(44px, 6.4vw, 96px); }
+html[data-styl="volny"] .filtr-lista { border-color: var(--linka); }
+html[data-styl="volny"] .razeni select { border: 0; border-bottom: 1px solid var(--linka-silna); background: none; padding-left: 2px; }
+html[data-styl="volny"] .drobky { padding-inline: 0; }
+
+/* ---------- formuláře: jen linka dole ---------- */
+html[data-styl="volny"] :is(.pole input, .pole select, .pole textarea, .newsletter input) { background: none; border: 0; border-bottom: 1px solid var(--linka-silna); padding-left: 2px; }
+html[data-styl="volny"] :is(.pole input, .pole select, .pole textarea):focus { background: none; border-bottom-width: 2px; }
+html[data-styl="volny"] .volba { background: none; border: 0; border-bottom: 1px solid var(--linka); padding-inline: 0; }
+html[data-styl="volny"] .volba:has(input:checked) { background: none; border-bottom-color: var(--text); }
+html[data-styl="volny"] .pocet-ovl { border: 0; border-bottom: 1px solid var(--linka-silna); }
+html[data-styl="volny"] .toast { background: var(--text); }
+
+/* ---------- detail produktu ---------- */
+html[data-styl="volny"] .detail-layout { gap: 56px; }
+html[data-styl="volny"] .hlavni-render > img:not(.scena-render) { width: 96%; height: 96%; filter: drop-shadow(0 30px 30px rgba(31, 30, 33, .18)); }
+html[data-styl="volny"] .miniatury { grid-template-columns: repeat(auto-fill, minmax(74px, 1fr)); gap: 14px; border-top: 1px solid var(--linka); padding-top: 14px; }
+html[data-styl="volny"] .miniatury button img { padding: 0; border: 0; border-bottom: 2px solid transparent; }
+html[data-styl="volny"] .miniatury button[aria-pressed="true"] img { border-bottom-color: var(--text); }
+html[data-styl="volny"] .miniatury .mini-3d::after { border-radius: 0; left: 0; top: 0; }
+html[data-styl="volny"] .nakup-panel { padding: 0; }
+html[data-styl="volny"] .nakup-panel h1 { font-weight: 400; letter-spacing: -.035em; font-size: clamp(36px, 4.2vw, 60px); }
+html[data-styl="volny"] .zajem-detail { padding: 2px 0 2px 14px; border-left: 2px solid var(--cervena) !important; }
+html[data-styl="volny"] .vlastnosti li { grid-template-columns: 14px 1fr; }
+html[data-styl="volny"] .vlastnosti li::before { width: 10px; height: 1.5px; margin-top: 12px; background: var(--text) !important; background-image: none !important; }
+html[data-styl="volny"] .akordeony details { border-top-color: var(--linka); }
+html[data-styl="volny"] .tabulka-obal { border: 0; border-top: 1px solid var(--linka-silna); border-bottom: 1px solid var(--linka-silna); }
+html[data-styl="volny"] .tabulka-obal thead th, html[data-styl="volny"] .stranka thead { background: none; }
+html[data-styl="volny"] #velikosti-dialog { background: #f7f4ef; border: 1px solid var(--linka-silna); }
+html[data-styl="volny"] .demo-pruh { padding: 10px 0; border: 0; border-bottom: 1px solid var(--linka); }
+
+/* ---------- košík, služby, plán ---------- */
+html[data-styl="volny"] .supl { background: #f7f4ef; border-left: 1px solid var(--linka-silna); }
+html[data-styl="volny"] :is(.obj-souhrn, .rekapitulace, .sluzba-karta, .box, .dlazdice div) { padding: 20px 0 0; border-top: 1px solid var(--linka-silna); }
+html[data-styl="volny"] .dlazdice b { font-weight: 400; font-size: 52px; }
+html[data-styl="volny"] .kroky li::before { background: none; color: var(--text); border: 0; border-bottom: 1px solid var(--text); }
+html[data-styl="volny"] .cislo { border: 0; border-bottom: 1px solid var(--text); }
+html[data-styl="volny"] .tabulka-obal .cislo { border: 0; }
+html[data-styl="volny"] :is(.postup, .marze-pruh) { height: 2px; }
+
+/* ---------- patička ---------- */
+html[data-styl="volny"] .paticka { border-top: 1px solid var(--linka-silna); margin-top: 0; }
+html[data-styl="volny"] .paticka > .obal { padding-inline: var(--okraj); max-width: var(--sirka); }
+
+@media (max-width: 990px) {
+  html[data-styl="volny"] .nav.mob-otevrene { background: #f7f4ef; border: 0; border-right: 1px solid var(--linka-silna); }
+  html[data-styl="volny"] .hero7 { padding-inline: 0; }
+}
+@media (max-width: 620px) {
+  html[data-styl="volny"] .mrizka, html[data-styl="volny"] .top-mrizka, html[data-styl="volny"] .mrizka-6 { gap: 40px 16px; }
+  html[data-styl="volny"] .karta-text { grid-template-columns: 1fr; }
+  html[data-styl="volny"] .cena { grid-column: 1; grid-row: auto; margin-top: 4px; }
+}
+
+/* opravy po první kontrole */
+html[data-styl="volny"] .hero7::before { display: none; }
+html[data-styl="volny"] .hero7 .barvy button { border-radius: 50% !important; }
+html[data-styl="volny"] .kosik-tl .pocet-odznak { background: none; color: inherit; }
+html[data-styl="volny"] .karta { padding-top: 26px; }
+html[data-styl="volny"] .odznaky { top: -26px; }
+html[data-styl="volny"] .poradi { top: -26px; }
+html[data-styl="volny"] .oblibene-tl { top: -34px; right: -10px; }
+html[data-styl="volny"] .top-mrizka .karta { padding: 26px 0 0; }
+html[data-styl="volny"] .mrizka-6 .karta { padding: 26px 0 0; }
+html[data-styl="volny"] #hero .barvy button { border-radius: 50% !important; }
+html[data-styl="volny"] .stranka .pole input { border-radius: 0; }
+
+/* QA: nabídka ukotvená k oknu, nerušená plocha hlavičky a řazení na lince. */
+html[data-styl=volny] .hl-misto {
+  backdrop-filter: none;
+  background: var(--noc);
+}
+html[data-styl=volny] .mega { max-height: calc(100dvh - var(--hl-v) - 10px); overflow-y: auto; }
+html[data-styl=volny] .razeni select {
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--linka-silna);
+  border-radius: 0;
+}
+html[data-styl=volny] :is(.mega-tip, .napoveda-3d) { border: 0; background: transparent; }
+html[data-styl=volny] .napoveda-3d { inset: auto 0 0; transform: none; text-align: center; white-space: normal; }
+html[data-styl=volny] #velikosti-dialog { margin: auto; border: 0; }
+html[data-styl=volny] .pat-mrizka a { align-content: center; }
+
+@media (max-width: 620px) {
+  /* QA: čitelné popisky a dotykové plochy v navigaci, katalogu a detailu. */
+  html[data-styl=volny] :is(.utilita, .popisek, .nadpisek, .karta-text .pod, .karta-text .zajem,
+      .odznak, .poradi, .pat-mrizka h4, .stranka .drobky, .miniatury button span, .galerie-pozn,
+      .text-odkaz.maly, .zajem-detail span, .tabulka-obal thead th, .napoveda-3d) { font-size: 14px; }
+  html[data-styl=volny] :is(.logo, .ikona-tl, .kosik-tl, .hledani-pole, .smazat, .tl,
+      .chip, .vybery .chip, .oblibene-tl, .volba-radek, .pocet-ovl button, .odebrat,
+      .razeni select, .pat-mrizka a, .b-hlava > a, .drobky a, summary) { min-height: 44px; min-width: 44px; }
+  html[data-styl=volny] .text-odkaz.maly { min-height: 44px !important; }
+  html[data-styl=volny] .pocet-ovl { height: auto; }
+  html[data-styl=volny] .drobky { align-items: center; }
+  html[data-styl=volny] .drobky a { display: inline-flex; align-items: center; }
+  html[data-styl=volny] .hledani-pole input { height: 44px; }
+  html[data-styl=volny] .nav.mob-otevrene { justify-content: flex-start; }
+  html[data-styl=volny] .b-hlava { flex-wrap: wrap; gap: 4px 14px; }
+  html[data-styl=volny] .karta-text { overflow-wrap: anywhere; }
+  html[data-styl=volny] .odznaky { right: 32px; }
+  html[data-styl=volny] .karta-obr .odznak { font-size: 14px; letter-spacing: .035em; margin: 0; }
+  /* QA: všechny čtyři sloupce velikostí včetně délky rukávu na jednom řádku tabulky. */
+  html[data-styl=volny] #velikosti-dialog { padding: 16px; max-height: calc(100dvh - 24px); }
+  html[data-styl=volny] :is(#velikosti-dialog, .akordeony) .tabulka-obal table { table-layout: fixed; }
+  html[data-styl=volny] :is(#velikosti-dialog, .akordeony) .tabulka-obal :is(th,td) {
+    padding: 10px 4px;
+    white-space: normal;
+    letter-spacing: normal;
+    overflow-wrap: anywhere;
+  }
+}
+
+/* Audit Volný: čitelné panely, volné nadpisy a stránkové okraje plánu. */
+html[data-styl="volny"] .plan-uvod.obal {
+  max-width: var(--sirka); margin-inline: auto !important; padding-inline: var(--okraj) !important;
+}
+html[data-styl="volny"] .mega,
+html[data-styl="volny"] .naseptavac { max-height: calc(100dvh - var(--hl-v) - 12px); overflow-y: auto; box-shadow: none; }
+html[data-styl="volny"] #velikosti-dialog { border: 0; max-height: 90dvh; overflow: auto; }
+html[data-styl="volny"] :is(.nas-obr,.sluzba-ikona,.razeni select,.detail-scena img) { border-radius: 0; }
+html[data-styl="volny"] .demo-pruh { background: transparent !important; border-radius: 0 !important; }
+html[data-styl="volny"] .dlazdice div b { overflow-wrap: anywhere; }
+@media (max-width: 990px) {
+  /* Rozmazání hlavičky původně uzavíralo pevně umístěné menu do prvních dvou řádků. */
+  html[data-styl="volny"] .hl-misto:has(.mob-otevrene) { backdrop-filter: none; -webkit-backdrop-filter: none; }
+  html[data-styl="volny"] .nav.mob-otevrene { max-height: 100dvh; }
+}
+@media (max-width: 620px) {
+  html[data-styl="volny"] :is(.utilita,.drobky,.nadpisek,.popisek,.pat-mrizka h4,.karta-text .pod,.odznaky .odznak,.poradi,.galerie-pozn,.text-odkaz.maly,.miniatury button span,.tabulka-obal thead th) {
+    font-size: 14px; letter-spacing: .025em;
+  }
+  html[data-styl="volny"] :is(.hl-akce button,.ikona-tl,.hledani-pole .smazat,.oblibene-tl,.pocet-ovl button,.text-odkaz,.chip,.vybery .chip) { min-width: 44px; min-height: 44px; }
+  html[data-styl="volny"] :is(.logo,.tl,.b-hlava > a,.razeni select,.hledani-pole,.volba-radek,.odebrat) { min-height: 44px; }
+  html[data-styl="volny"] .hledani-pole { height: 46px; }
+  html[data-styl="volny"] :is(.pat-mrizka a,.drobky a) { display: flex; align-items: center; min-height: 44px; min-width: 44px; }
+  html[data-styl="volny"] .drobky { align-items: center; }
+  html[data-styl="volny"] .odznaky { position: static; grid-area: 1 / 1; justify-self: start; align-self: start; padding-right: 42px; }
+  html[data-styl="volny"] .karta-obr > img { grid-area: 1 / 1; }
+  html[data-styl="volny"] .karta-obr { padding-top: 34px; }
+  html[data-styl="volny"] .karta-obr .odznaky { position: absolute; top: 0; }
+  html[data-styl="volny"] .karta-obr .oblibene-tl { top: -12px; right: 0; }
+  html[data-styl="volny"] .karta-obr .poradi { top: 0; }
+  html[data-styl="volny"] #velikosti-dialog { padding: 16px; }
+  html[data-styl="volny"] #velikosti-dialog :is(th,td) { padding: 8px 4px; white-space: normal; }
+}
+
+/* Plán: číselné pole má stejnou dotykovou výšku jako ostatní formuláře. */
+html[data-styl="volny"] #kusy {
+  min-height: 44px; border: 0 !important; border-bottom: 1px solid var(--linka-silna) !important;
+  border-radius: 0 !important; background: transparent;
+}
+
+/* Textové odkazy v tabulkách a kontaktech lze na telefonu stisknout celou výškou řádku. */
+@media (max-width: 620px) {
+  html[data-styl="volny"] :is(.tabulka-obal td, .box, .informace address, .kontakt-udaje, .polozka > div) a {
+    display: inline-flex; align-items: center; min-height: 44px; min-width: 44px;
+  }
+  html[data-styl="volny"] main code { font-size: max(14px, .92em); }
+}
+
+/* Tip v nabídce: jednosloupcový popisek a obrázek bez pevné HTML výšky 900 px. */
+html[data-styl="volny"] .mega-tip { align-self: start; padding: 0; }
+html[data-styl="volny"] .mega-tip img { height: auto; max-height: 22vh; }
+html[data-styl="volny"] .mega-tip .cena { grid-column: auto; grid-row: auto; }

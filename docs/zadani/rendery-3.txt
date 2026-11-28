@@ -1,0 +1,22 @@
+CÍL: Vygeneruj funkcí image_generation obrázky produktů pro e-shop VŠTE ve stylu špičkového 3D renderu. Každý obrázek ZVLÁŠŤ, ulož PŘESNĚ do uvedené cesty
+(zkopíruj z ~/.codex/generated_images, existující soubor přepiš). Pracovní složka C:/Users/vojta/vste-eshop. NEMĚŇ žádné HTML/CSS/JS ani jiné soubory.
+
+STYL (stejný pro všechny, dodrž přesně):
+- Špičkový CGI / 3D produktový render (vzhled jako z Blenderu/Octane): měkké studiové světlo zleva shora, jemné protisvětlo po obvodu (rim light), plastické stíny v záhybech,
+  látka má objem a váhu – oblečení je „nafouknuté“ jako na neviditelné figuríně (ghost mannequin), NE položené naplocho. Detailní struktura materiálu (úplet, šev, výšivka).
+- Barevný svět VŠTE: vínová #8a181b, černá/antracit, krémová, bílá. Žádné jiné barvy.
+- Produkt musí zůstat TÝMŽ výrobkem jako na předloze (tvar, barva, umístění a velikost loga, jemná vlnka) – předlohy jsou stávající fotky v img/archiv-rendery/<id>.png, před generováním si je otevři.
+- LOGO VŠTE malé a decentní, přesně podle img/logo/vste-logo-ref.png. Nevymýšlej jiné logo ani další nápisy.
+- ŽÁDNÍ LIDÉ: žádná postava, obličej, ruce. Jen výrobek.
+
+TYP A – PRODUKT BEZ POZADÍ (img/raw/<id>.png): PRŮHLEDNÉ POZADÍ (transparentní PNG, RGBA), čtverec 1024×1024, produkt celý, vycentrovaný, zabírá asi 82 %, pohled zepředu mírně z 3/4 (pokud není uvedeno jinak), bez podlahy a bez stínu na zemi.
+TYP C – ZÁBĚR S POZADÍM (img/raw-hero/<id>.png): 1536×1024, pozadí jednolitá tmavě vínová stěna #5a0f13 s jemným světelným kuželem a lehkou mlhou, produkt ve vínovém světě tón v tónu, filmové světlo. Žádný text v obraze.
+
+Po uložení každý obrázek otevři a zkontroluj: typ A je RGBA s průhlednými rohy (ověř PIL), žádná část člověka, logo malé, stejný výrobek jako předloha. Jinak vygeneruj znovu.
+NA KONEC NAPIŠ: seznam uložených souborů a výhrady.
+
+OBRÁZKY:
+1. TYP A → img/raw/dres-black-dogs.png – hokejový dres ZEPŘEDU: černý, vínové a bílé pruhy na rukávech a dole, vínový límec, na hrudi logo Black Dogs podle img/logo/black-dogs.png, malé logo VŠTE na rameni; rovně zepředu (ne 3/4)
+2. TYP A → img/raw/dres-black-dogs-zada.png – stejný dres rovně ZEZADU: bílé jméno NOVÁK a velké číslo 17 s vínovým obrysem
+3. TYP A → img/raw/dres-black-dogs-zada-cisty.png – stejný dres rovně ZEZADU ve STEJNÉ poloze a velikosti jako předchozí, ale BEZ jména a čísla – čistá černá záda (jméno doplní web)
+4. TYP A → img/raw/sala-black-dogs.png – pletená fanouškovská šála černá a vínová s bílými proužky, bílý nápis BLACK DOGS, malé logo VŠTE u třásní; volně složená do U

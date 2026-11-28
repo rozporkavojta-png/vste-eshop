@@ -1,0 +1,30 @@
+Codex pracuje v Auroře na pozadí: úkol „Codex: fotky e-shop 2“ (id ad744b9e6f), složka C:\Users\vojta\vste-eshop
+
+===== Codex: závěrečná zpráva =====
+Uložil jsem všech pět fotografií. V projektu jsem změnil pouze tyto soubory.
+
+| Soubor | Obsah |
+|---|---|
+| [img/raw/ksiltovka.png](C:/Users/vojta/vste-eshop/img/raw/ksiltovka.png) | Černá kšiltovka z tříčtvrtečního pohledu, s vínovou výšivkou a boční vlnkou |
+| [img/raw/taska.png](C:/Users/vojta/vste-eshop/img/raw/taska.png) | Prázdná režná taška zepředu, s nataženými uchy |
+| [img/raw-akce/taska.png](C:/Users/vojta/vste-eshop/img/raw-akce/taska.png) | Taška na kampusové lavičce se skripty, vínovou lahví a jablkem |
+| [img/raw/powerbanka.png](C:/Users/vojta/vste-eshop/img/raw/powerbanka.png) | Matně černá powerbanka s viditelným portem USB-C |
+| [img/raw/lahev.png](C:/Users/vojta/vste-eshop/img/raw/lahev.png) | Matně bílá láhev nastojato s nerezovým uzávěrem |
+
+PIL u všech čtyř studiových snímků potvrdil rozměr **1024 × 1024**, režim **RGBA** a zcela průhledné rohy. Produkty jsou vycentrované a v delším rozměru zabírají přibližně 80 % záběru. Fotografie z kampusu má **1536 × 1024** a při vizuální kontrole na ní nebyl vidět člověk, část těla, silueta ani lidský odraz.
+
+**Výhrada k logu:** Na všech snímcích je malé vínové logo s háčkem nad Š a obloučkem vlevo nahoře. Jeho shodu s předlohou jsem posoudil vizuálně. Přesnou geometrii zaříznutí písmen u generované výšivky a potisků nemám ověřenou.
+
+Nové obrázky (10):
+C:\Users\vojta\.codex\generated_images\01a217b2-ce96-7ac0-8b00-8bff194522f1\exec-2802810d-8600-4fec-9ca1-ac5fc72a5abc.png
+C:\Users\vojta\.codex\generated_images\01a217b2-cf78-79d2-871d-a37cfa9a11ad\exec-5ed6ca29-9af0-4e75-b8fb-c88781955b13.png
+C:\Users\vojta\.codex\generated_images\01a217b2-cf78-79d2-871d-a37cfa9a11ad\exec-2e158b32-cbcb-424f-ad1a-c230bc70a058.png
+C:\Users\vojta\.codex\generated_images\01a217b2-ce96-7ac0-8b00-8bff194522f1\exec-c1390160-faf5-44f5-8ebd-6846bfea2f28.png
+C:\Users\vojta\.codex\generated_images\01a217b2-cf78-79d2-871d-a37cfa9a11ad\exec-5382b0d1-5bf1-48a5-b2ab-c8a45c3fbe58.png
+C:\Users\vojta\.codex\generated_images\01a217b2-ce96-7ac0-8b00-8bff194522f1\exec-2cddf339-0a72-4140-9e74-16751547f486.png
+C:\Users\vojta\.codex\generated_images\01a217b2-cf78-79d2-871d-a37cfa9a11ad\exec-6a1dd07c-400f-455e-a9f1-0ba3844e7e51.png
+C:\Users\vojta\.codex\generated_images\01a217b2-ce96-7ac0-8b00-8bff194522f1\exec-0459b78f-48c2-4d1f-83b2-16b02cf26e56.png
+C:\Users\vojta\.codex\generated_images\01a217b2-cf78-79d2-871d-a37cfa9a11ad\exec-1a381cbf-1c48-4573-9333-488202aea561.png
+C:\Users\vojta\.codex\generated_images\01a217b2-ce96-7ac0-8b00-8bff194522f1\exec-d77edc6d-84e2-4796-8da8-937d4c30de31.png
+
+Okno Codexu zavřeno (konverzace zůstává v Auroře v Chatu u projektu).

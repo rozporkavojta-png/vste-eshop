@@ -1,0 +1,22 @@
+CÍL: Vygeneruj funkcí image_generation produktové fotky pro e-shop VŠTE. Každý obrázek ZVLÁŠŤ, ulož PŘESNĚ do uvedené cesty
+(zkopíruj z ~/.codex/generated_images, existující soubor přepiš). Pracovní složka: C:/Users/vojta/vste-eshop. NEMĚŇ žádné HTML/CSS/JS ani jiné soubory.
+
+PŘEDLOHY: ve složce img/terka jsou schválené vizualizace produktů (t01–t15.jpg). Každý produkt musí vypadat PŘESNĚ jako na své předloze
+(tvar, barva, materiál, umístění a velikost loga, jemná vlnka). Před generováním si předlohu otevři a prohlédni.
+LOGO VŠTE: malé a decentní, přesně podle img/logo/vste-logo-ref.png (písmena VŠTE zaříznutá kruhem + oblouček vlevo nahoře). Nevymýšlej jiné logo.
+
+TYP A – FOTKA BEZ POZADÍ (img/raw/<id>.png): realistická studiová produktová fotografie, měkké světlo, PRŮHLEDNÉ POZADÍ (transparentní PNG, RGBA),
+bez stínu na zemi, bez podlahy, bez rekvizit. Čtverec 1024×1024, produkt celý, vycentrovaný, zabírá asi 80 %. Žádný text kolem.
+Oblečení foť zepředu naplocho / na neviditelné figuríně (ghost mannequin), ne složené.
+TYP B – FOTKA S POZADÍM (img/raw-akce/<id>.png): fotografie 1536×1024 ve stejném teplém stylu jako předlohy (dřevěný stůl, kampus, podzimní světlo).
+ŽÁDNÍ LIDÉ: žádný člověk, ruce, prsty, nohy, silueta ani odraz. Produkt hlavní a ostrý, přesně jako na předloze.
+
+Po uložení každý obrázek otevři a zkontroluj: typ A je RGBA s průhlednými rohy (ověř PIL), typ B nemá žádnou část člověka, logo je malé. Jinak vygeneruj znovu.
+NA KONEC NAPIŠ: seznam uložených souborů a výhrady.
+
+OBRÁZKY:
+1. TYP A → img/raw/dres-black-dogs.png – hokejový dres ZEPŘEDU ve stylu img/terka/t09.jpg: černý s vínovými a bílými pruhy na rukávech a dole, vínový límec, na hrudi logo Black Dogs podle img/logo/black-dogs.png, malé logo VŠTE na rameni
+2. TYP A → img/raw/dres-black-dogs-zada.png – stejný hokejový dres ZEZADU přesně podle img/terka/t09.jpg: bílé jméno NOVÁK a velké číslo 17 s vínovým obrysem
+3. TYP A → img/raw/sala-black-dogs.png – pletená fanouškovská šála podle img/terka/t10.jpg: černá a vínová s bílými proužky, bílý nápis BLACK DOGS, malé logo VŠTE u třásní; složená do tvaru U
+4. TYP A → img/raw/termohrnek.png – nerezový termohrnek 400 ml VÍNOVÝ s černým víčkem podle img/terka/t14.jpg, gravírované logo VŠTE a vlnka; nastojato
+5. TYP B → img/raw-akce/termohrnek.png – vínový termohrnek podle t14.jpg stojí na dřevěné lavičce před moderní budovou školy, stoupá z něj pára, vedle sešit; BEZ LIDÍ

@@ -1,0 +1,31 @@
+Codex pracuje v Auroře na pozadí: úkol „Codex: 3D rendery 4“ (id 9aa16a95a6), složka C:\Users\vojta\vste-eshop
+
+===== Codex: závěrečná zpráva =====
+Vygeneroval jsem čtyři samostatné rendery a přepsal pouze tyto soubory:
+
+- [dres-black-dogs.png](C:/Users/vojta/vste-eshop/img/raw/dres-black-dogs.png) — dres zepředu se znakem Black Dogs.
+- [dres-black-dogs-zada.png](C:/Users/vojta/vste-eshop/img/raw/dres-black-dogs-zada.png) — dres zezadu se jménem **NOVÁK** a číslem **17**.
+- [dres-black-dogs-zada-cisty.png](C:/Users/vojta/vste-eshop/img/raw/dres-black-dogs-zada-cisty.png) — čistá záda pro doplnění jména a čísla na webu.
+- [sala-black-dogs.png](C:/Users/vojta/vste-eshop/img/raw/sala-black-dogs.png) — pletená šála s nápisem **BLACK DOGS** a logem VŠTE u třásní.
+
+Všechny uložené soubory jsem znovu otevřel. PIL u každého potvrdil **1024 × 1024 px, režim RGBA a plně průhledné rohy**. Každý výrobek je celý, bez postavy či viditelné figuríny, a zabírá přibližně 82 % delšího rozměru plátna.
+
+**Výhrada:** Oba zadní pohledy mají stejnou šířku a zarovnání horního okraje. Spodní okraj se liší o 1 px a záhyby látky se místy mírně liší.
+
+Nové obrázky (14):
+C:\Users\vojta\.codex\generated_images\01a21c2c-7765-7511-af2a-3005c688d918\exec-a00dfd8d-6685-420d-ad04-7dd1b517c6f2.png
+C:\Users\vojta\.codex\generated_images\01a21c2c-960f-75a1-b29b-0b85d4e50f9a\exec-dafaed4c-b7fc-45d7-aeba-bb88058b4485.png
+C:\Users\vojta\.codex\generated_images\01a21c2c-7765-7511-af2a-3005c688d918\exec-1abc0d0b-402c-4ddf-9d47-0da88c49b80a.png
+C:\Users\vojta\.codex\generated_images\01a21c2c-d7bf-7372-87de-0c5f57eaf46a\exec-0b3d466f-52e1-41dc-85a8-48cd798b8dcc.png
+C:\Users\vojta\.codex\generated_images\01a21c2c-960f-75a1-b29b-0b85d4e50f9a\exec-39553de3-de12-4c86-83f6-6ee3978f01a5.png
+C:\Users\vojta\.codex\generated_images\01a21c2c-7765-7511-af2a-3005c688d918\exec-34b2ca28-a58f-43dc-8182-30e0f490aad1.png
+C:\Users\vojta\.codex\generated_images\01a21c2c-d7bf-7372-87de-0c5f57eaf46a\exec-c4b2cac1-9b4b-44c1-bb00-88098ba4301b.png
+C:\Users\vojta\.codex\generated_images\01a21c2c-d7bf-7372-87de-0c5f57eaf46a\exec-9a7f26c9-c127-4734-902a-4dd3489f408b.png
+C:\Users\vojta\.codex\generated_images\01a21c2c-960f-75a1-b29b-0b85d4e50f9a\exec-09493d23-f56c-4420-973c-b3ebcaed4fe4.png
+C:\Users\vojta\.codex\generated_images\01a21c2c-7765-7511-af2a-3005c688d918\exec-d3785903-6d85-4193-8a41-4a1bae056fd8.png
+C:\Users\vojta\.codex\generated_images\01a21c2c-d7bf-7372-87de-0c5f57eaf46a\exec-729bb8fb-e32b-4092-ad51-5a99fc7e3fbd.png
+C:\Users\vojta\.codex\generated_images\01a21c2c-7765-7511-af2a-3005c688d918\exec-c2944425-4c7a-4ccc-a241-6f209180f558.png
+C:\Users\vojta\.codex\generated_images\01a21c2c-960f-75a1-b29b-0b85d4e50f9a\exec-8020bab0-d346-435e-a056-39a86812766e.png
+C:\Users\vojta\.codex\generated_images\01a21c2c-d7bf-7372-87de-0c5f57eaf46a\exec-32fa0d85-f4c8-43ef-b4bc-235927cfb308.png
+
+Okno Codexu zavřeno (konverzace zůstává v Auroře v Chatu u projektu).

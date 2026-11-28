@@ -1,0 +1,139 @@
+/* =====================================================================
+   VŠTE Shop – vzhled „Vínový“ (27. 11. 2026, výchozí)
+   Inspirace: návrh e-shopu Konig Urban (video zenit_studio) – celý web v JEDNÉ barvě,
+   velké úzké verzálky, produkty jako 3D rendery, počítadlo při načtení. Místo šedomodré vínová VŠTE.
+   Staví na vzhledu Volný (bez dlaždic, rámečků a bublin): tady jen přebarvuje a mění písmo nadpisů.
+   Zapíná se přes ?vzhled=vino (js/app.js → html[data-svet="vino"]).
+   ===================================================================== */
+@font-face { font-family: "Anton"; font-style: normal; font-display: swap; font-weight: 400; src: url("pismo/anton-latin-ext-400-normal.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Anton"; font-style: normal; font-display: swap; font-weight: 400; src: url("pismo/anton-latin-400-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+
+html[data-svet="vino"] {
+  color-scheme: dark;
+  --vino-1: #4f0c11;      /* nejtmavší – hlavička, patička */
+  --vino-2: #5f1016;      /* základ stránky */
+  --vino-3: #74161c;      /* světlejší pás */
+  --vino-4: #8a1c22;      /* zvýraznění */
+  --noc: var(--vino-2); --platno: var(--vino-2);
+  --text: #f6ecea; --text-2: rgba(246, 236, 234, .72); --text-3: rgba(246, 236, 234, .46);
+  --cerna: #f6ecea; --bila: var(--vino-1);
+  --cervena: #ffc9c2; --koral: #ffc9c2; --lila: #f6ecea; --cervena-2: #ffb1a8; --jantar: #ffd9a0;
+  --linka: rgba(246, 236, 234, .18); --linka-silna: rgba(246, 236, 234, .7);
+  --sklo-jemne: rgba(255, 255, 255, .06); --sklo-silne: rgba(255, 255, 255, .1);
+  --font-nadpis: "Anton", "Outfit", "Segoe UI", sans-serif;
+  background: var(--vino-2);
+}
+html[data-svet="vino"] body { background: var(--vino-2); }
+html[data-svet="vino"] ::selection { background: #f6ecea; color: var(--vino-1); }
+html[data-svet="vino"] :focus-visible { outline-color: #f6ecea; }
+
+/* ---------- písmo: úzké verzálky v nadpisech, technické popisky ---------- */
+html[data-svet="vino"] :is(h1, h2, .scena h2, .b-hlava h2, .nakup-panel h1, .kat-hlava h1, .uvod-stranky h1, .plan-uvod h1, .tisk5-text h2) { font-family: var(--font-nadpis); font-weight: 400 !important; text-transform: uppercase; letter-spacing: .005em !important; line-height: 1.02; }
+html[data-svet="vino"] .scena h2 { font-size: clamp(54px, 9.4vw, 150px); line-height: .98; }
+html[data-svet="vino"] :is(.kat-hlava, .uvod-stranky, .plan-uvod) h1 { font-size: clamp(54px, 8vw, 128px); }
+html[data-svet="vino"] .nakup-panel h1 { font-size: clamp(40px, 4.6vw, 72px); }
+html[data-svet="vino"] .b-hlava h2, html[data-svet="vino"] .vse .b-hlava h2 { font-size: clamp(42px, 6vw, 92px); }
+html[data-svet="vino"] :is(.cena, .scena-cena, .detail-cena, .dlazdice b, .logo .logo-shop, .supl-hlava h3, .akordeony summary, .fset legend) { font-family: "Outfit", sans-serif; }
+html[data-svet="vino"] .nadpisek, html[data-svet="vino"] .popisek, html[data-svet="vino"] .karta-text .pod { font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; letter-spacing: .1em; font-size: 11.5px; }
+html[data-svet="vino"] .nadpisek::before { content: "[ "; } html[data-svet="vino"] .nadpisek::after { content: " ]"; }
+html[data-svet="vino"] .scena .nadpisek { opacity: .75; }
+
+/* ---------- hlavička a patička: nejtmavší vínová ---------- */
+html[data-svet="vino"] .hl-misto { background: rgba(79, 12, 17, .92); border-bottom: 1px solid var(--linka); }
+html[data-svet="vino"] .utilita { border-bottom-color: var(--linka); }
+html[data-svet="vino"] .logo img, html[data-svet="vino"] .hl-radek .logo img, html[data-svet="vino"] .pat-mrizka .logo img { content: url("../img/logo/vste-logo-bila.svg"); filter: none; }
+html[data-svet="vino"] .logo .logo-shop { color: #f6ecea; }
+html[data-svet="vino"] .nav > a, html[data-svet="vino"] .nav > button { color: #f6ecea; text-transform: uppercase; font-size: 13px; letter-spacing: .08em; }
+html[data-svet="vino"] .hledani-pole input { color: #f6ecea; }
+html[data-svet="vino"] :is(.mega, .naseptavac) { background: var(--vino-1); border-color: var(--linka); box-shadow: 0 30px 50px rgba(0, 0, 0, .35); }
+html[data-svet="vino"] .mega h4, html[data-svet="vino"] .pat-mrizka h4 { color: var(--text-2); }
+html[data-svet="vino"] .mega-tip { border: 0; }
+html[data-svet="vino"] .paticka { background: var(--vino-1); border-top-color: var(--linka); }
+html[data-svet="vino"] .zastinit { background: rgba(20, 2, 4, .6); }
+
+/* ---------- tlačítka ---------- */
+html[data-svet="vino"] :is(.tl-hlavni, .tl-cerne, .rychle-tl) { background: #f6ecea; color: var(--vino-1); text-transform: uppercase; letter-spacing: .08em; font-size: 14px; }
+html[data-svet="vino"] :is(.tl-hlavni, .tl-cerne, .rychle-tl):hover { background: #fff; }
+html[data-svet="vino"] :is(.tl-obrys, .tl-obrys-bile, .tl-bile, .b-hlava > a, .kosik-tl, .odkaz, .text-odkaz) { color: #f6ecea; }
+html[data-svet="vino"] :is(.tl-obrys, .tl-obrys-bile, .tl-bile, .b-hlava > a, .kosik-tl):hover { color: #ffc9c2; background: none; }
+html[data-svet="vino"] :is(.chip.aktivni, .chip[aria-pressed="true"], .vybery .chip[aria-pressed="true"]) { color: #fff; box-shadow: inset 0 -1.5px 0 #fff; }
+html[data-svet="vino"] .chip { color: var(--text-2); }
+html[data-svet="vino"] .pocet-odznak { background: #f6ecea; color: var(--vino-1); }
+html[data-svet="vino"] .kosik-tl .pocet-odznak { background: none; color: inherit; }
+
+/* ---------- produkty: rendery na vínové, světlo zespodu ---------- */
+html[data-svet="vino"] .karta-obr { background: radial-gradient(60% 50% at 50% 62%, rgba(255, 255, 255, .13), transparent 70%) !important; }
+html[data-svet="vino"] .karta-obr > img:not(.akce-foto) { filter: drop-shadow(0 22px 22px rgba(0, 0, 0, .42)); }
+html[data-svet="vino"] .karta:hover .karta-obr > img:not(.akce-foto) { filter: drop-shadow(0 34px 28px rgba(0, 0, 0, .5)); }
+html[data-svet="vino"] .karta-text { border-top-color: var(--linka); }
+html[data-svet="vino"] .karta-text h3, html[data-svet="vino"] .karta:hover .karta-text h3 { color: #f6ecea; text-transform: uppercase; font-size: 13.5px; letter-spacing: .06em; }
+html[data-svet="vino"] :is(.odznak, .odznak.top, .odznak.predobj, .odznak.novinka) { color: #ffc9c2; font-family: ui-monospace, Consolas, monospace; }
+html[data-svet="vino"] .poradi { color: var(--text-3); background: none; }
+html[data-svet="vino"] .oblibene-tl svg { stroke: #f6ecea; }
+html[data-svet="vino"] .oblibene-tl.ano svg { fill: #ffc9c2; stroke: #ffc9c2; }
+html[data-svet="vino"] .karta-obr .ilu { color: rgba(246, 236, 234, .5); }
+html[data-svet="vino"] .tecky-barev button::before { box-shadow: 0 0 0 1px rgba(246, 236, 234, .6); }
+html[data-svet="vino"] :is(.nas-obr, .polozka-obr, .balicek-obr span, .mega-tip img, .miniatury button img) { background: rgba(255, 255, 255, .08) !important; }
+html[data-svet="vino"] .hlavni-render { background: radial-gradient(58% 48% at 50% 60%, rgba(255, 255, 255, .15), transparent 72%) !important; }
+html[data-svet="vino"] .hlavni-render > img:not(.scena-render) { filter: drop-shadow(0 34px 34px rgba(0, 0, 0, .5)); }
+html[data-svet="vino"] .miniatury button[aria-pressed="true"] img { border-bottom-color: #f6ecea; }
+html[data-svet="vino"] .miniatury .mini-3d::after { background: #f6ecea; color: var(--vino-1); }
+html[data-svet="vino"] .napoveda-3d { background: #f6ecea; }
+
+/* ---------- scény úvodu: jeden vínový svět, střídají se odstíny ---------- */
+html[data-svet="vino"] .scena { --bg: var(--vino-2); --ink: #f6ecea; }
+html[data-svet="vino"] .scena.tmava { --bg: #2a070a; }
+html[data-svet="vino"] .s-skola { --bg: var(--vino-3); }
+html[data-svet="vino"] .s-elektro { --bg: var(--vino-1); }
+html[data-svet="vino"] .s-piti { --bg: var(--vino-3); }
+html[data-svet="vino"] .s-tisk { --bg: var(--vino-2); }
+html[data-svet="vino"] .s-obleceni[data-barva="Vínová"] { --bg: #7c161b; }
+html[data-svet="vino"] .s-obleceni[data-barva="Černá"] { --bg: #1d0507; }
+html[data-svet="vino"] .scena-lepiva::after { content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none; background: radial-gradient(52% 58% at 68% 54%, rgba(255, 255, 255, .13), transparent 70%), linear-gradient(180deg, rgba(0, 0, 0, 0) 60%, rgba(0, 0, 0, .22)); }
+html[data-svet="vino"] .scena-obsah.naopak ~ *, html[data-svet="vino"] .scena .naopak { }
+html[data-svet="vino"] .s-tymy .scena-lepiva::after, html[data-svet="vino"] .s-elektro .scena-lepiva::after { background: radial-gradient(52% 58% at 32% 54%, rgba(255, 255, 255, .12), transparent 70%), linear-gradient(180deg, rgba(0, 0, 0, 0) 60%, rgba(0, 0, 0, .25)); }
+html[data-svet="vino"] .s-obleceni[data-barva="Krémová"] .scena-lepiva::after { background: none; }
+html[data-svet="vino"] .procenta { color: #f6ecea; opacity: calc(.06 + var(--t) * .12); font-family: var(--font-nadpis); font-weight: 400; }
+html[data-svet="vino"] .dvojice a:hover span { color: #ffc9c2; }
+html[data-svet="vino"] .scena-produkt img { filter: drop-shadow(0 40px 40px rgba(0, 0, 0, .5)); }
+html[data-svet="vino"] .mikiny img:not(.akt) { filter: blur(8px); }
+html[data-svet="vino"] body::after { opacity: .09; mix-blend-mode: soft-light; }
+
+/* ---------- formuláře, panely, tabulky ---------- */
+html[data-svet="vino"] :is(.pole input, .pole select, .pole textarea, .newsletter input, .razeni select) { color: #f6ecea; background: none; }
+html[data-svet="vino"] .pole select option, html[data-svet="vino"] .razeni select option { background: var(--vino-1); color: #f6ecea; }
+html[data-svet="vino"] .volba input, html[data-svet="vino"] .volba-radek input { accent-color: #f6ecea; }
+html[data-svet="vino"] .supl, html[data-svet="vino"] #velikosti-dialog { background: var(--vino-1); color: #f6ecea; border-color: var(--linka); }
+html[data-svet="vino"] #velikosti-dialog::backdrop { background: rgba(20, 2, 4, .7); }
+html[data-svet="vino"] .mobil-nakup { background: var(--vino-1) !important; border-top-color: var(--linka) !important; }
+html[data-svet="vino"] .toast { background: #f6ecea; color: var(--vino-1); }
+html[data-svet="vino"] .tabulka-obal tbody tr:hover { background: rgba(255, 255, 255, .05); }
+html[data-svet="vino"] .tabulka-obal tr.vybrany { background: rgba(255, 255, 255, .14) !important; }
+html[data-svet="vino"] .tabulka-obal tr.vybrany th { color: #fff; }
+html[data-svet="vino"] code { background: rgba(255, 255, 255, .12); }
+html[data-svet="vino"] .zajem-detail { border-left-color: #ffc9c2 !important; color: var(--text) !important; }
+html[data-svet="vino"] .zajem-detail b { color: #ffc9c2; }
+html[data-svet="vino"] .vlastnosti li::before { background: #f6ecea !important; }
+html[data-svet="vino"] .kroky li::before { color: #f6ecea; border-bottom-color: #f6ecea; }
+html[data-svet="vino"] :is(.postup i, .marze-pruh div) { background: #f6ecea; }
+html[data-svet="vino"] :is(.postup, .marze-pruh) { background: rgba(255, 255, 255, .16); }
+html[data-svet="vino"] .demo-pruh { color: var(--text-2); }
+html[data-svet="vino"] .chyba { color: #ffc9c2; }
+html[data-svet="vino"] .dlazdice b { color: #f6ecea; }
+html[data-svet="vino"] .tym4 img, html[data-svet="vino"] .fan6 .panel .logo-tymu { background: #f6ecea !important; }
+html[data-svet="vino"] .foto5 .radek span, html[data-svet="vino"] .tisk5-odkazy a .ik { color: #f6ecea; }
+@media (max-width: 990px) { html[data-svet="vino"] .nav.mob-otevrene { background: var(--vino-1); border-color: var(--linka); } }
+
+/* ---------- počítadlo při načtení úvodu (0–100 %) ---------- */
+.nacitani { position: fixed; inset: 0; z-index: 200; background: #4f0c11; color: #f6ecea; display: grid; align-content: end; justify-items: end; padding: clamp(20px, 5vw, 64px); transition: transform .7s cubic-bezier(.7, 0, .2, 1); }
+.nacitani.pryc { transform: translateY(-101%); }
+.nacitani b { font: 400 clamp(90px, 20vw, 300px)/.9 "Anton", sans-serif; font-variant-numeric: tabular-nums; }
+.nacitani span { font: 12px ui-monospace, Consolas, monospace; letter-spacing: .14em; text-transform: uppercase; opacity: .7; margin-bottom: 10px; }
+.nacitani i { position: absolute; left: 0; bottom: 0; height: 3px; background: #f6ecea; width: calc(var(--p, 0) * 1%); }
+
+/* nadpis scény se musí vejít pod hlavičku i na čtyři řádky */
+html[data-svet="vino"] .scena h2 { font-size: clamp(48px, min(8vw, 15vh), 132px); }
+html[data-svet="vino"] .s-tymy h2 { font-size: clamp(44px, min(6.4vw, 11.5vh), 104px); }
+@media (max-width: 860px) { html[data-svet="vino"] .scena h2, html[data-svet="vino"] .s-tymy h2 { font-size: clamp(38px, 11vw, 64px); } }

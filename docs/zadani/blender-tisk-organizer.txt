@@ -1,0 +1,27 @@
+CÍL
+V Blenderu vyrenderuj novou animaci pro e-shop VŠTE (složka C:/Users/vojta/vste-eshop): 3D tiskárna vytiskne ORGANIZÉR NA STŮL (ne logo). Web ji přehrává podle posunu stránky jako sekvenci obrázků.
+
+CO UŽ EXISTUJE (přečti si to a použij)
+– tools/blender/tisk_sekvence.py – tvůj dřívější skript, který stejným způsobem tiskne nápis VŠTE (podložka, tisková hlava, růst po vrstvách, kamera, export WebP). Vezmi ho jako základ.
+– tools/blender/produkty.py a tools/blender/geometry.py – stavba modelu organizéru (modely/organizer.glb, náhled modely/nahled-organizer.png).
+Blender: C:/Program Files/Blender Foundation/Blender 5.2/blender.exe -b -P skript.py. Počítač má málo paměti – EEVEE nebo Workbench, nic těžkého.
+
+CO MÁ BÝT VIDĚT
+– snímek 1: prázdná tisková podložka a tisková hlava,
+– postupně po vrstvách zdola nahoru roste vínový organizér (základna, dvě přihrádky na propisky, opěrka na telefon) – BEZ propisek a BEZ telefonu, jen samotný výtisk,
+– tisková hlava jezdí těsně nad horní vrstvou zleva doprava,
+– posledních asi 12 snímků: hlava odjede nahoru a stranou, do hotového organizéru „dosednou“ shora propisky a telefon (plynule se zasunou), kamera lehce přiblíží.
+Kamera se během děje pomalu otočí asi o 30° kolem scény. Organizér ať zabírá většinu snímku (je to hlavní hvězda), podložka může být u okrajů oříznutá.
+Pozadí PRŮHLEDNÉ (film transparent), jemný stín na podložce.
+
+VÝSTUP
+– C:/Users/vojta/vste-eshop/img/tisk-organizer/f001.webp až f072.webp, 72 snímků, 1280 × 720 px, WebP s alfa kanálem, kvalita ~80, celek do 4 MB. Mezilehlé PNG smaž.
+– img/tisk-organizer/prehled.jpg – mřížka 6 × 2 se snímky 1, 7, 14, 20, 27, 33, 40, 46, 53, 59, 66, 72 na světlém pozadí #f7f4ef. Prohlédni si ho.
+– skript ulož jako tools/blender/tisk_organizer.py.
+Starou sekvenci img/tisk-sekvence NEMAŽ a neměň. Neměň žádné HTML, CSS ani JS.
+
+JAK OVĚŘIT
+PIL: 72 souborů, 1280 × 720, alfa kanál, celková velikost. Na přehledu zkontroluj, že organizér roste plynule zdola, že je poznat (přihrádky, opěrka) a že na konci jsou v něm propisky a telefon.
+
+NA KONEC NAPIŠ
+co je hotové, velikost sekvence, čím ověřeno a co je jen přibližné.

@@ -1,0 +1,22 @@
+CÍL: Vygeneruj funkcí image_generation produktové fotky pro e-shop VŠTE. Každý obrázek ZVLÁŠŤ, ulož PŘESNĚ do uvedené cesty
+(zkopíruj z ~/.codex/generated_images, existující soubor přepiš). Pracovní složka: C:/Users/vojta/vste-eshop. NEMĚŇ žádné HTML/CSS/JS ani jiné soubory.
+
+PŘEDLOHY: ve složce img/terka jsou schválené vizualizace produktů (t01–t15.jpg). Každý produkt musí vypadat PŘESNĚ jako na své předloze
+(tvar, barva, materiál, umístění a velikost loga, jemná vlnka). Před generováním si předlohu otevři a prohlédni.
+LOGO VŠTE: malé a decentní, přesně podle img/logo/vste-logo-ref.png (písmena VŠTE zaříznutá kruhem + oblouček vlevo nahoře). Nevymýšlej jiné logo.
+
+TYP A – FOTKA BEZ POZADÍ (img/raw/<id>.png): realistická studiová produktová fotografie, měkké světlo, PRŮHLEDNÉ POZADÍ (transparentní PNG, RGBA),
+bez stínu na zemi, bez podlahy, bez rekvizit. Čtverec 1024×1024, produkt celý, vycentrovaný, zabírá asi 80 %. Žádný text kolem.
+Oblečení foť zepředu naplocho / na neviditelné figuríně (ghost mannequin), ne složené.
+TYP B – FOTKA S POZADÍM (img/raw-akce/<id>.png): fotografie 1536×1024 ve stejném teplém stylu jako předlohy (dřevěný stůl, kampus, podzimní světlo).
+ŽÁDNÍ LIDÉ: žádný člověk, ruce, prsty, nohy, silueta ani odraz. Produkt hlavní a ostrý, přesně jako na předloze.
+
+Po uložení každý obrázek otevři a zkontroluj: typ A je RGBA s průhlednými rohy (ověř PIL), typ B nemá žádnou část člověka, logo je malé. Jinak vygeneruj znovu.
+NA KONEC NAPIŠ: seznam uložených souborů a výhrady.
+
+OBRÁZKY:
+1. TYP A → img/raw/ksiltovka.png – černá bavlněná kšiltovka podle img/terka/t07.jpg: malé vínové vyšité logo VŠTE vpředu, drobná vínová vlnka na boku; pohled 3/4 zepředu
+2. TYP A → img/raw/taska.png – plátěná taška z režné bavlny s dlouhými uchy podle img/terka/t08.jpg: malé vínové logo VŠTE a pod ním vlnka; zepředu, prázdná, visící
+3. TYP B → img/raw-akce/taska.png – plátěná taška podle t08.jpg opřená o lavičku na kampusu, vykukují z ní skripta, vínová láhev a jablko; BEZ LIDÍ
+4. TYP A → img/raw/powerbanka.png – tenká matně černá powerbanka podle img/terka/t13.jpg s malým vínovým logem VŠTE a vlnkou, USB-C port; pohled 3/4
+5. TYP A → img/raw/lahev.png – nerezová láhev 750 ml matně BÍLÁ s vínovým logem VŠTE a vlnkou, nerezový uzávěr, podle img/terka/t15.jpg; nastojato

@@ -18,22 +18,22 @@ f.onload = () => {
       krok = 1; w.localStorage.clear();
       const i = d.querySelector("#hledat-pole");
       const hledej = q => { i.value = q; i.dispatchEvent(new Event("input")); return [...d.querySelectorAll(".nas-produkt b")].map(b => b.textContent); };
-      ok(hledej("pero")[0]?.includes("Propiska"), "synonymum pero → propiska: " + hledej("pero")[0]);
-      ok(hledej("hrnicek").some(x => x.toLowerCase().includes("hrnek")), "hrníček → hrnek");
-      ok(hledej("black dogs").length >= 3, "black dogs: " + hledej("black dogs").join(" | "));
+      ok(hledej("nabijecka")[0]?.includes("Powerbanka"), "synonymum nabíječka → powerbanka: " + hledej("nabijecka")[0]);
+      ok(hledej("hrnek").some(x => x.toLowerCase().includes("termohrnek")), "hrnek → termohrnek");
+      ok(hledej("black dogs").length >= 1, "black dogs: " + hledej("black dogs").join(" | "));
       ok(hledej("xyzq").length === 0 && !!d.querySelector(".nas-prazdno"), "prázdné hledání má hlášku");
-      d.querySelector('.nav [data-kat="darky"]').click();
-      ok(d.querySelector("#mega").classList.contains("otevrene"), "mega menu Dárky se otevře");
-      d.querySelector('[data-pridat="tuzky"]').click();
-      ok(d.querySelector("#supl").classList.contains("otevrene") && kosik().length === 1, "rychlé přidání otevře košík");
+      d.querySelector('.nav [data-kat="obleceni"]').click();
+      ok(d.querySelector("#mega").classList.contains("otevrene"), "nabídka Oblečení se otevře");
+      d.querySelector('[data-pridat="starterpack"]').click();
+      ok(kosik().length === 1, "rychlé přidání vloží produkt do košíku (košík se vysune po doletu fotky)");
       ok(d.querySelector('[data-pridat="mikina"]').textContent.includes("velikost"), "mikina vyžaduje velikost");
-      ok(d.querySelectorAll("#oblibene .karta").length === 8, "oblíbené na kampusu: 8 nejžádanějších");
-      ok(d.querySelectorAll("#tymy .tym4").length === 7, "7 týmů VŠTE");
-      ok(d.querySelector(".logo img")?.getAttribute("src").includes("vste-logo.svg"), "oficiální logo v hlavičce");
+      ok(d.querySelectorAll("#oblibene .karta").length === 10, "celá kolekce: 10 produktů");
+      ok(d.querySelectorAll(".scena").length === 10 && d.querySelectorAll(".scena a.scena-odkaz").length === 10, "úvod: 10 scén, každá s odkazem na produkt");
+      ok(d.querySelector(".logo img")?.getAttribute("src").includes("vste-logo"), "oficiální logo v hlavičce");
       f.src = B + "katalog.html?kat=obleceni&vel=M";
     } else if (krok === 1) {
       krok = 2;
-      ok(+d.querySelector("#pocet").textContent.split(" ")[0] >= 3, "oblečení ve velikosti M: " + d.querySelector("#pocet").textContent);
+      ok(+d.querySelector("#pocet").textContent.split(" ")[0] >= 1, "oblečení ve velikosti M: " + d.querySelector("#pocet").textContent);
       d.querySelector('[data-zrusit="vse"]').click();
       ok(w.location.search === "?kat=obleceni", "zrušení filtrů → URL " + w.location.search);
       f.src = B + "produkt.html?id=dres-black-dogs";
@@ -47,16 +47,30 @@ f.onload = () => {
       ok(d.querySelectorAll(".vlastnosti li").length === 3, "3 body „co umí“");
       ok(!!d.querySelector(".parametry dt"), "tabulka parametrů");
       ok(!!d.querySelector(".zajem-detail"), "zájem z dotazníku na detailu");
-      f.src = B + "kosik.html";
+      ok(d.querySelectorAll("#velikosti-dialog tbody tr").length === 5, "tabulka velikostí dresu má 5 řádků");
+      ok(d.querySelectorAll(".miniatury button").length >= 2, "galerie: fotky bez pozadí i s pozadím (" + d.querySelectorAll(".miniatury button").length + ")");
+      f.src = B + "produkt.html?id=termohrnek";
     } else if (krok === 3) {
       krok = 4;
+      const cena = () => d.querySelector("#cena").textContent.replace(/\s/g, "");
+      ok(cena().startsWith("299"), "termohrnek S stojí 299 Kč: " + cena());
+      [...d.querySelectorAll("[data-volba]")].find(b => b.dataset.volba.startsWith("L")).click();
+      ok(cena().startsWith("399"), "termohrnek L stojí 399 Kč: " + cena());
+      ok(d.querySelectorAll("[data-v]").length === 8, "termohrnek má 8 barev");
+      d.querySelector("#potisk").click(); d.querySelector("#potisk-text").value = "Tereza"; d.querySelector("#potisk-text").dispatchEvent(new Event("input", { bubbles: true }));
+      ok(cena().startsWith("448"), "jméno na hrnek +49 Kč: " + cena());
+      d.querySelector("#hlavni-cta").click();
+      ok(kosik().some(x => x.id === "termohrnek" && x.volba.startsWith("L") && x.pozn === "Tereza"), "hrnek L se jménem v košíku");
+      f.src = B + "kosik.html";
+    } else if (krok === 4) {
+      krok = 5;
       const posta = d.querySelector('[name=doprava][value=posta]'); posta.click(); posta.dispatchEvent(new Event("change", { bubbles: true }));
       const o = [...d.querySelectorAll("#box option")].map(x => x.textContent);
       ok(o.some(x => x.includes("Balíkovna")), "Balíkovna nabízí výdejní místa");
       ok(!!d.querySelector("#box-pole") && !d.querySelector("#box-pole").hidden, "výběr výdejního místa je vidět");
       f.src = B + "plan.html";
     } else {
-      ok(d.querySelectorAll("#d-produkty tr").length >= 40, "plán: tabulka zájmu z dotazníku (" + d.querySelectorAll("#d-produkty tr").length + ")");
+      ok(d.querySelectorAll("#d-produkty tr").length >= 10, "plán: tabulka zájmu z dotazníku (" + d.querySelectorAll("#d-produkty tr").length + ")");
       r.push("JS chyby: " + (ch.length ? ch.join("; ") : "žádné"));
       o.textContent = r.join("\n");
     }

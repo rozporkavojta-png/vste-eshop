@@ -159,3 +159,102 @@
 .parametry{display:grid;grid-template-columns:minmax(110px,auto) 1fr;gap:8px 16px;margin:8px 0 0}
 .parametry dt{color:var(--text-2)}
 .parametry dd{margin:0;font-weight:500}
+
+/* =====================================================================
+   v6 „Sklo“ (26. 11. 2026) – tmavý skleněný vzhled pro detail, košík, služby a O e-shopu
+   ===================================================================== */
+.stranka { padding-top: 0 !important; padding-bottom: 56px; }
+.stranka h1 { font-size: clamp(32px, 4.4vw, 50px); }
+.stranka > .demo-pruh:first-child { margin-top: 26px; }
+.demo-pruh { background: linear-gradient(140deg, rgba(240, 170, 40, .18), rgba(240, 170, 40, .07)) !important; border: 1px solid rgba(255, 200, 100, .35); color: var(--jantar); border-radius: 16px !important; font-weight: 500; }
+.sekundarni { color: var(--text-2); }
+.chyba { color: #ffc4bd; }
+.chyba::before { background: #e04a43; }
+[aria-invalid="true"] { border-color: #ff8276 !important; box-shadow: inset 0 0 0 1px #ff8276; }
+.neplatne .chip, .neplatne .volba { border-color: #ff8276; }
+.vybery .chip { min-width: 50px; justify-content: center; border-radius: 12px; border: 1px solid var(--linka-silna); min-height: 44px; }
+.vybery .chip[aria-pressed="true"] { background: rgba(255, 255, 255, .94); color: #1a0709; border-color: #fff; }
+.stranka legend { font-weight: 600; display: flex; align-items: baseline; flex-wrap: wrap; }
+.stranka .pole input:focus-visible, .stranka .pole textarea:focus-visible, .stranka .pole select:focus-visible { outline: 2px solid var(--lila); }
+
+/* detail produktu */
+.detail-layout { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 22px; }
+.galerie { position: relative; border-radius: 28px; padding: 12px; background: var(--sklo); -webkit-backdrop-filter: var(--rozmazani); backdrop-filter: var(--rozmazani); box-shadow: var(--stin); border: 1px solid var(--linka); }
+.hlavni-render { border-radius: 18px !important; background: var(--foto); aspect-ratio: 1; }
+.hlavni-render > img { width: 86%; height: 86%; object-fit: contain; }
+.hlavni-render > img.scena-render { width: 100%; height: 100%; object-fit: cover; }
+.hlavni-render > .ilu { color: #3a1218; width: 46%; height: 46%; }
+.miniatury { display: grid; grid-template-columns: repeat(auto-fill, minmax(86px, 1fr)); gap: 8px; margin-top: 10px; }
+.miniatury button { flex: none; width: auto; height: auto; display: grid; gap: 5px; padding: 0; border: 0; background: none; border-radius: 0 !important; text-align: center; overflow: visible; }
+.miniatury button img { width: 100%; height: auto; aspect-ratio: 1; object-fit: contain; padding: 8%; background: var(--foto); border-radius: 12px; border: 2px solid transparent; transition: border-color .15s, transform .15s; }
+.miniatury .scena-mini img { object-fit: cover; padding: 0; }
+.miniatury button:hover img { transform: translateY(-2px); }
+.miniatury button[aria-pressed="true"] img { border-color: var(--lila); }
+.miniatury button span { font-size: 11.5px; color: var(--text-2); line-height: 1.25; }
+.miniatury button[aria-pressed="true"] span { color: var(--text); }
+.galerie-pozn { margin: 10px 4px 2px; font-size: 12.5px; color: var(--text-3); }
+.nakup-panel { position: sticky; top: calc(var(--hl-v) + 20px) !important; grid-column: 2; grid-row: 1; border-radius: 28px; padding: clamp(20px, 2.6vw, 32px); background: var(--sklo); -webkit-backdrop-filter: var(--rozmazani); backdrop-filter: var(--rozmazani); box-shadow: var(--stin); border: 1px solid var(--linka); }
+.nakup-panel h1 { font-size: clamp(30px, 3.4vw, 42px); margin: 6px 0 12px; }
+.nakup-panel .predobj { color: var(--lila); }
+.detail-cena { font-family: var(--font-nadpis); font-size: 32px; font-weight: 600; }
+.detail-cena span { font-family: var(--font); font-size: 14.5px; color: var(--text-2); font-weight: 400; }
+.dostupnost { padding: 10px 0 14px; border-bottom: 1px solid var(--linka); color: var(--text-2); font-size: 14.5px; }
+.zajem-detail { background: rgba(255, 255, 255, .06) !important; border: 1px solid var(--linka); color: var(--text) !important; margin-top: 14px; }
+.zajem-detail b { color: var(--koral); }
+.vlastnosti li::before { background-color: var(--fialova) !important; border-radius: 8px; }
+.nakup-info { color: var(--text-2); }
+.akordeony details { border-top: 1px solid var(--linka); }
+.akordeony summary { font-family: var(--font-nadpis); font-weight: 600; font-size: 17px; }
+.akordeony .tabulka-obal { margin-top: 6px; }
+.parametry dt { color: var(--text-2); }
+.souvisejici h2 { margin-bottom: 20px; padding-left: 6px; }
+#velikosti-dialog { border: 1px solid var(--linka-silna); border-radius: 26px; background: linear-gradient(140deg, rgba(58, 18, 24, .98), rgba(22, 7, 11, .98)); color: var(--text); box-shadow: 0 30px 80px rgba(0, 0, 0, .6); width: min(680px, calc(100% - 24px)); }
+#velikosti-dialog::backdrop { background: rgba(8, 2, 4, .7); opacity: 1; }
+#velikosti-dialog .radek-mezi { align-items: center; margin-bottom: 16px; }
+.mobil-nakup { background: linear-gradient(140deg, rgba(58, 18, 24, .97), rgba(22, 7, 11, .97)) !important; border-top: 1px solid var(--linka-silna) !important; }
+
+/* pokladna, služby, o e-shopu */
+.cislo { border-color: var(--linka-silna); border-radius: 11px; font-family: var(--font-nadpis); }
+.tabulka-obal .cislo { border: 0; border-radius: 0; width: auto; height: auto; display: table-cell; font-size: inherit; font-family: inherit; }
+.obj-souhrn, .rekapitulace, .sluzba-karta { background: var(--sklo); border: 1px solid var(--linka); border-radius: 24px; }
+.obj-souhrn { top: calc(var(--hl-v) + 20px); }
+.obj-souhrn > *, .rekapitulace > *, .sluzba-karta > * { position: relative; z-index: 3; }
+.sluzba-karta h2 { font-size: 23px; }
+.sluzba-ikona { color: var(--koral); width: 52px; height: 52px; }
+.obsah-navigace { top: calc(var(--hl-v) + 20px); border-top-color: var(--linka); }
+.obsah-navigace a { border-bottom-color: var(--linka); color: var(--text-2); }
+.obsah-navigace a:hover { color: var(--text); }
+.stranka thead { background: rgba(255, 255, 255, .06); }
+.stranka th, .stranka td { border-bottom-color: var(--linka); }
+.uvod-stranky { max-width: none; }
+.uvod-stranky p { font-size: 17px; margin-top: 4px; }
+.informace section, .stranka :is(input, select, textarea, button, summary) { scroll-margin-top: calc(var(--hl-v) + 20px); }
+@media (max-width: 860px) {
+  .nakup-panel { position: static !important; }
+  .scena-mini { display: grid !important; }
+}
+
+/* 3D model k otáčení (model-viewer) */
+.hlavni-render { position: relative; }
+.hlavni-render model-viewer { width: 100%; height: 100%; --poster-color: transparent; background: transparent; }
+.napoveda-3d { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); font-size: 13px; font-weight: 500; color: #1a0709; background: rgba(255, 255, 255, .86); border-radius: 999px; padding: 5px 14px; pointer-events: none; white-space: nowrap; }
+.miniatury .mini-3d { position: relative; }
+.miniatury .mini-3d::after { content: "3D"; position: absolute; top: 6px; left: 6px; font: 600 11px/1 var(--font-nadpis); color: #fff; background: var(--fialova); border-radius: 6px; padding: 4px 6px; }
+html[data-vzhled="svetly"] .miniatury .mini-3d::after { background: #1f1e21; }
+
+/* Galerie produktu – dotykové listování a lupa pod kurzorem myši. */
+.hlavni-render > img { touch-action: pan-y pinch-zoom; }
+@media (hover: hover) and (pointer: fine) {
+  .hlavni-render > img.zvetsena { transform: scale(2); cursor: zoom-in; }
+}
+
+
+/* ---------- v10: volby s cenou, barvy jako tečky, otáčení tažením ---------- */
+.volby-cena .chip { display: inline-grid; justify-items: start; gap: 1px; padding: 6px 4px 8px; line-height: 1.25; height: auto; text-align: left; }
+.volby-cena .chip small { font-size: 13px; opacity: .7; font-weight: 400; }
+.hlavni-render .otocka-detail { width: 100%; height: 100%; object-fit: cover; display: block; user-select: none; }
+.miniatury .mini-360 { position: relative; }
+.miniatury .mini-360::after { content: "360°"; position: absolute; top: 0; left: 0; font: 600 11px/1 "Outfit", sans-serif; color: #1a0709; background: #f6ecea; padding: 4px 6px; }
+
+/* v11: otáčení na detailu – čtverec, nikdy větší než 720 px (ostré) */
+.hlavni-render .otocka-detail { width: min(100%, 720px); height: auto; aspect-ratio: 1; object-fit: contain; margin: auto; }

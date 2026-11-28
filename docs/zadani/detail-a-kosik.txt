@@ -1,0 +1,21 @@
+CÍL
+Doplň do e-shopu VŠTE (statický web, čisté HTML/CSS/vanilla JS bez sestavování, složka C:/Users/vojta/vste-eshop) čtyři drobné funkce na detailu produktu a v pokladně. Web má výchozí vzhled Volný (css/volny.css): bez dlaždic, rámečků a zaoblených bublin, tenké linky, málo textu. Tomu se musí nové prvky přizpůsobit.
+
+SOUBORY, KTERÉ SMÍŠ MĚNIT
+produkt.html, kosik.html, css/stranky.css (nová pravidla na konec s komentářem). Nic jiného. Neměň js/app.js, index.html, css/sceny.css, css/styl.css, css/volny.css, data ani obrázky.
+
+FUNKCE
+1. LUPA NA FOTCE (produkt.html): když je v hlavní fotce (prvek #render) fotka typu produkt nebo foto (ne 3D model), při najetí myší se fotka v místě kurzoru zvětší asi 2× (transform scale s transform-origin podle polohy kurzoru, nebo podobně jednoduše). Po odjetí se vrátí. Na dotykových zařízeních lupu nezapínej (použij media hover: hover a pointer: fine). Nesmí rozbít přepínání fotek ani atribut view-transition-name na obrázku.
+2. OVLÁDÁNÍ GALERIE KLÁVESNICÍ (produkt.html): když je fokus v galerii (na miniaturách nebo hlavní fotce), šipky vlevo/vpravo přepnou na předchozí/další fotku (funkce ukazFoto a pole fotky už ve skriptu jsou). Na mobilu přidej přejetí prstem vlevo/vpravo po hlavní fotce (jednoduše přes pointerdown/pointerup, práh 40 px), ale ne když je zobrazen 3D model.
+3. 3D MODEL (produkt.html): knihovnu model-viewer načítej z místního souboru js/vendor/model-viewer.min.js (už existuje) místo z CDN, aby web fungoval i bez internetu. Elementu model-viewer přidej atributy ar a ar-modes s hodnotou webxr scene-viewer quick-look, aby se na telefonu nabídlo zobrazení v prostoru. Ověř, že se model načte (viz níže).
+4. KONFETY PO OBJEDNÁVCE (kosik.html): po úspěšném dokončení ukázkové objednávky (krok s potvrzením) spusť jednou konfety z místního souboru js/vendor/confetti.min.js (už existuje; globální funkce confetti). Barvy vínová #9e1b19, uhlová #1f1e21, krémová #e6dac6. Jen jednou, střídmě (asi 80 částic), a vůbec ne při prefers-reduced-motion.
+
+JAK OVĚŘIT
+Spusť dočasný server: python -m http.server 5333 --bind 127.0.0.1 ve složce webu, po skončení ho ukonči.
+– Regresní test: msedge.exe (Program Files x86 / Microsoft / Edge / Application) s parametry --headless=new --disable-gpu --virtual-time-budget=30000 --dump-dom a adresou http://127.0.0.1:5333/docs/testy/regrese.html; výsledek je v prvku pre. Musí projít všech 22 kontrol a žádné chyby JavaScriptu.
+– Kontrola odkazů stejně: http://127.0.0.1:5333/docs/testy/odkazy.html, musí vyjít VŠE V POŘÁDKU.
+– Vlastní zkouškou v headless prohlížeči (pomocná stránka s iframe v docs/audit/qa/) ověř: stisk šipky vpravo přepne fotku na produkt.html?id=mikina; na produkt.html?id=organizer po kliknutí na miniaturu 3D existuje prvek model-viewer se src modely/organizer.glb a skript se načetl z js/vendor; dokončení objednávky v kosik.html zavolá confetti (stačí ověřit, že existuje canvas konfet nebo že funkce byla volána).
+– Snímky produkt.html?id=mikina na šířce 1280 a v iframe 375 px ulož do docs/audit/qa/po/ a prohlédni si je.
+
+NA KONEC NAPIŠ
+co je hotové, co se nepodařilo ověřit, výsledky obou testů a seznam změněných souborů.

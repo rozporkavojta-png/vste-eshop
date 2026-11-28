@@ -1,0 +1,54 @@
+Codex pracuje v Auroře na pozadí: úkol „Codex: kolekce 3“ (id 9cfaad6ad5), složka C:\Users\vojta\vste-eshop
+
+===== Codex: závěrečná zpráva =====
+Všech osm termohrnků jsem vygeneroval samostatně pomocí ImageGen a uložil do `img/raw`. Po uložení jsem každý soubor otevřel. PIL u všech potvrdil **1024 × 1024 px, režim RGBA a plně průhledné všechny čtyři rohy**.
+
+| Varianta | Uložený soubor |
+|---|---|
+| Vínová | [termohrnek.png](C:/Users/vojta/vste-eshop/img/raw/termohrnek.png) |
+| Černá | [termohrnek-cerna.png](C:/Users/vojta/vste-eshop/img/raw/termohrnek-cerna.png) |
+| Šedý melír | [termohrnek-seda.png](C:/Users/vojta/vste-eshop/img/raw/termohrnek-seda.png) |
+| Šalvějová | [termohrnek-salvejova.png](C:/Users/vojta/vste-eshop/img/raw/termohrnek-salvejova.png) |
+| Petrolejová | [termohrnek-petrolejova.png](C:/Users/vojta/vste-eshop/img/raw/termohrnek-petrolejova.png) |
+| Okrová | [termohrnek-okrova.png](C:/Users/vojta/vste-eshop/img/raw/termohrnek-okrova.png) |
+| Pudrová růžová | [termohrnek-ruzova.png](C:/Users/vojta/vste-eshop/img/raw/termohrnek-ruzova.png) |
+| Lahvově zelená | [termohrnek-zelena.png](C:/Users/vojta/vste-eshop/img/raw/termohrnek-zelena.png) |
+
+Pro všechny barvy jsem zvolil proporce velikosti M z předlohy `u18.jpg`. Kelímky zabírají přibližně 82 % výšky obrazu. Při vizuální kontrole je každý celý, bez lidí, rekvizit a stínu na zemi. Vlna tvoří hranici barev, má vrchol vlevo a minimum vpravo. Od malého vínového loga ji odděluje krémová plocha.
+
+**Výhrady:** Krajní body siluety se mezi variantami liší nejvýše o 2 px. Tvar loga jsem porovnal s předlohou vizuálně. Přesnou tiskovou šířku 3 cm nelze z renderu bez fyzického měřítka potvrdit.
+
+Nové obrázky (31):
+C:\Users\vojta\.codex\generated_images\01a21c3b-b28d-79a1-8c24-03dd97191f90\exec-a56d3c21-bcd5-4d4a-ac08-79b362873ed9.png
+C:\Users\vojta\.codex\generated_images\01a21c3c-12b3-7f22-aff6-d97686029a45\exec-df7763ef-37cd-4b3a-82f1-0f5002c0fce8.png
+C:\Users\vojta\.codex\generated_images\01a21c3b-fc95-77a3-af51-0d22fd6ee869\exec-0d38a8e1-fc07-435b-9843-e0fe872ab818.png
+C:\Users\vojta\.codex\generated_images\01a21c3b-b28d-79a1-8c24-03dd97191f90\exec-27a3988e-e74a-4c72-9495-8f4874d4db98.png
+C:\Users\vojta\.codex\generated_images\01a21c3c-12b3-7f22-aff6-d97686029a45\exec-01d85ef4-91e7-49d0-82c9-bf79a68ed7a6.png
+C:\Users\vojta\.codex\generated_images\01a21c3b-b28d-79a1-8c24-03dd97191f90\exec-7d401510-47e5-4e16-a4f2-2c179568e574.png
+C:\Users\vojta\.codex\generated_images\01a21c3b-fc95-77a3-af51-0d22fd6ee869\exec-ac993161-3df0-4851-8331-8fb219866cda.png
+C:\Users\vojta\.codex\generated_images\01a21c3c-12b3-7f22-aff6-d97686029a45\exec-2e16c0e6-a7e0-4d7b-bc19-e8b19563922e.png
+C:\Users\vojta\.codex\generated_images\01a21c3b-b28d-79a1-8c24-03dd97191f90\exec-f5e879a2-9f63-4aa6-a764-1dc514d44926.png
+C:\Users\vojta\.codex\generated_images\01a21c3b-fc95-77a3-af51-0d22fd6ee869\exec-ee0f9c70-4019-45f7-8134-9f56641b489b.png
+C:\Users\vojta\.codex\generated_images\01a21c3c-12b3-7f22-aff6-d97686029a45\exec-88cf47a1-dbaf-4e9b-8a5a-2c98ef18eeb2.png
+C:\Users\vojta\.codex\generated_images\01a21c3b-fc95-77a3-af51-0d22fd6ee869\exec-19c05ab6-172f-4a92-871f-d9b7d995871e.png
+C:\Users\vojta\.codex\generated_images\01a21c3c-12b3-7f22-aff6-d97686029a45\exec-442b98e6-8b6e-4aff-b7e7-5933c13d1e23.png
+C:\Users\vojta\.codex\generated_images\01a21c3b-b28d-79a1-8c24-03dd97191f90\exec-a88dd529-1bbf-4b8f-91e6-c3697204d467.png
+C:\Users\vojta\.codex\generated_images\01a21c3c-12b3-7f22-aff6-d97686029a45\exec-328569ee-bac9-41b1-943c-2a27a09806c1.png
+C:\Users\vojta\.codex\generated_images\01a21c3b-b28d-79a1-8c24-03dd97191f90\exec-7ee6dd2f-d82b-4b1c-8bcc-2a65a13aa7ff.png
+C:\Users\vojta\.codex\generated_images\01a21c3b-fc95-77a3-af51-0d22fd6ee869\exec-8c3fb587-0f33-422c-ac2d-cee431989b45.png
+C:\Users\vojta\.codex\generated_images\01a21c3c-12b3-7f22-aff6-d97686029a45\exec-62cca027-2a9d-42c0-8dc1-5a135b092b5b.png
+C:\Users\vojta\.codex\generated_images\01a21c3b-b28d-79a1-8c24-03dd97191f90\exec-9e623b97-873a-497f-90db-b0db7bd552d2.png
+C:\Users\vojta\.codex\generated_images\01a21c3b-fc95-77a3-af51-0d22fd6ee869\exec-f4d78c32-e894-43cc-a561-9fbd0df5ad31.png
+C:\Users\vojta\.codex\generated_images\01a21c3c-12b3-7f22-aff6-d97686029a45\exec-507c2608-ff51-46ce-8e89-8ea637d35a32.png
+C:\Users\vojta\.codex\generated_images\01a21c3b-b28d-79a1-8c24-03dd97191f90\exec-fc6337e3-cb81-4019-9412-4e8ef4f877fc.png
+C:\Users\vojta\.codex\generated_images\01a21c3b-fc95-77a3-af51-0d22fd6ee869\exec-edbaafe7-9897-4733-a400-56ffaa7fe86b.png
+C:\Users\vojta\.codex\generated_images\01a21c3c-12b3-7f22-aff6-d97686029a45\termohrnek.png
+C:\Users\vojta\.codex\generated_images\01a21c3c-12b3-7f22-aff6-d97686029a45\termohrnek-cerna.png
+C:\Users\vojta\.codex\generated_images\01a21c3c-12b3-7f22-aff6-d97686029a45\termohrnek-seda.png
+C:\Users\vojta\.codex\generated_images\01a21c3c-12b3-7f22-aff6-d97686029a45\termohrnek-salvejova.png
+C:\Users\vojta\.codex\generated_images\01a21c3c-12b3-7f22-aff6-d97686029a45\termohrnek-petrolejova.png
+C:\Users\vojta\.codex\generated_images\01a21c3c-12b3-7f22-aff6-d97686029a45\termohrnek-okrova.png
+C:\Users\vojta\.codex\generated_images\01a21c3c-12b3-7f22-aff6-d97686029a45\termohrnek-ruzova.png
+C:\Users\vojta\.codex\generated_images\01a21c3c-12b3-7f22-aff6-d97686029a45\termohrnek-zelena.png
+
+Okno Codexu zavřeno (konverzace zůstává v Auroře v Chatu u projektu).

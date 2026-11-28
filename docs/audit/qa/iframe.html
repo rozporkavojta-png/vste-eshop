@@ -1,0 +1,10 @@
+﻿<!doctype html><html lang="cs"><meta charset="utf-8"><title>Responzivní kontrola VŠTE</title>
+<style>*{box-sizing:border-box}body{margin:0}iframe{display:block;border:0}</style>
+<iframe title="Kontrolovaná stránka"></iframe>
+<script>
+const params=new URLSearchParams(location.search), frame=document.querySelector("iframe");
+frame.width=Number(params.get("w"))||375;
+frame.height=Number(params.get("h"))||812;
+const url=new URL(params.get("page")||"index.html",new URL("../../../",location.href));
+if(url.origin===location.origin){url.searchParams.set("vzhled","volny");frame.src=url;}
+</script></html>

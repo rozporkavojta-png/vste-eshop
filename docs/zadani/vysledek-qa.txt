@@ -1,0 +1,23 @@
+
+===== Codex: závěrečná zpráva =====
+Vzhled **Volný** jsem opravil a ověřil ve **135 stavech** při šířkách 375, 768, 1280 a 1920 px. Ve všech případech platilo `document.documentElement.scrollWidth === innerWidth`. Kontrola zahrnula všech šest scén na začátku, uprostřed a na konci posunu, obě spodní mřížky, požadované stránky i otevřené ovládací prvky. Dočasný server jsem ukončil. [Výsledné snímky](C:/Users/vojta/vste-eshop/docs/audit/qa/po/) · [Měření po opravě](C:/Users/vojta/vste-eshop/docs/audit/qa/po-mereni.json)
+
+| Stránka | Šířka | Problém | Oprava |
+|---|---:|---|---|
+| Úvod – dres, škola, nápoje | 375–1920 px | Dres byl uprostřed otočky vidět téměř jen hranou, školní výrobky se překrývaly a nápoje začínaly mimo obraz. | Upravil jsem otočku, výměnu výrobků a dráhu nápojů. I prostřední poloha ukazuje čitelný produkt. |
+| Úvod – mobilní rozložení | 375 a 768 px | Fotografie, text a navigace mezi scénami soupeřily o prostor. | Produkt, popisek a navigace mají vlastní místo pod hlavičkou. Poslední scéna končí před spodními mřížkami. |
+| Hlavička a nabídky | 375 px | Mobilní menu se ořízlo na výšku hlavičky. Ikony a vymazání hledání měly malé dotykové plochy. | Menu využívá výšku okna. Ovládací prvky mají alespoň 44 × 44 px. |
+| Katalog, obě kategorie a spodní mřížky | 375 px | Drobné štítky se tlačily k ikoně oblíbených. Řazení mělo zaoblený rámeček. | Zvětšil jsem popisky a oddělil je od ovládání. Řazení má jednoduchou spodní linku. |
+| Detaily produktů | 375 px | Popisky galerie a odkaz na velikosti byly drobné. V dialogu mikiny byl poslední sloupec mimo záběr. | Zvětšil jsem písmo a dotykové plochy. Všechny čtyři sloupce velikostí se vejdou současně. [Snímek dialogu](C:/Users/vojta/vste-eshop/docs/audit/qa/po/velikosti-375.png) |
+| Košík, služby, O e-shopu a plán | 375 px | Některé odkazy a ovladače byly nižší než 44 px. Číselné pole v plánu mělo vlastní zaoblený rámeček. | Zvětšil jsem aktivní plochy a sjednotil pole se zbytkem formulářů. U zaškrtávacích a přepínacích polí se započítává celý klikací popisek. |
+
+**Zbývají dvě omezení.** Na mobilu 375 × 812 px některé široké výrobky, zejména tisková podložka, nedosahují požadovaných 406 px výšky. Zachoval jsem celý výrobek a jeho proporce. Kliknutí na kategorii při šířce 375 px otevírá přímo katalog. Toto chování určuje `js/app.js`, takže jsem na mobilu ověřil přechod do kategorie a při 1280 px rozbalenou nabídku.
+
+**Výsledky testů**
+
+- `regrese.html` — **22 z 22 kontrol prošlo**, žádné chyby JavaScriptu. [Úplný výpis](C:/Users/vojta/vste-eshop/docs/audit/qa/regrese-vysledek.txt)
+- `odkazy.html` — **93 odkazů, 40 produktů, VŠE V POŘÁDKU**. [Úplný výpis](C:/Users/vojta/vste-eshop/docs/audit/qa/odkazy-vysledek.txt)
+
+**Změněné soubory webu:** [css/volny.css](C:/Users/vojta/vste-eshop/css/volny.css) a [css/sceny.css](C:/Users/vojta/vste-eshop/css/sceny.css). Pomocné stránky, skripty, měření a snímky jsou v [docs/audit/qa/](C:/Users/vojta/vste-eshop/docs/audit/qa/). V pracovním stromu se během auditu objevily také souběžné změny `js/app.js` a `produkt.html` odjinud.
+
+Okno Codexu zavřeno (konverzace zůstává v Auroře v Chatu u projektu).

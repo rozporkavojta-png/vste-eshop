@@ -3,147 +3,114 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>VŠTE Shop – věci, které na VŠTE opravdu používáš</title>
-<meta name="description" content="Studentský návrh e-shopu VŠTE České Budějovice. Oblečení s decentním logem, věci do školy, 30 výrobků ze školních 3D tiskáren, vtipná kolekce a fanshop týmů – podle dotazníku mezi 282 studenty.">
+<title>VŠTE Shop – Kolekce VŠTE</title>
+<meta name="description" content="Kolekce VŠTE: mikina, kšiltovka, taška, šála, dres Black Dogs, startovací balíček, hra Zkouškové, powerbanka, termohrnek a lahev. Studentský návrh e-shopu VŠTE České Budějovice.">
 <link rel="icon" href="img/logo/vste-logo.svg">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/styl.css">
-<script src="js/data.js"></script><script src="js/fotky.js"></script><script src="js/ikony.js"></script><script src="js/app.js"></script>
+<link rel="stylesheet" href="css/sceny.css">
+<script src="js/data.js"></script><script src="js/faze1.js"></script><script src="js/otocky.js"></script><script src="js/kolekce.js"></script><script src="js/fotky.js"></script><script src="js/ikony.js"></script><script src="js/app.js"></script>
 </head>
-<body>
+<body class="uvod">
 <div id="hlavicka"></div>
 
-<main id="obsah" class="obal">
-  <!-- hlavní pruh: červeno-vínový přechod jako na vstecb.cz -->
-  <section class="hero5" aria-labelledby="t-hero">
-    <div class="hero5-text">
-      <span class="nadpisek">VŠTE Shop · studentský projekt</span>
-      <h1 id="t-hero">Věci, které na VŠTE opravdu používáš.</h1>
-      <p id="hero-perex">Oblečení s decentním logem, věci do školy a výrobky ze školních 3D tiskáren.</p>
-      <div class="tlacitka">
-        <a class="tl tl-bile tl-velke" href="katalog.html">Najdi si svoje <svg class="ik" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-        <a class="tl tl-obrys-bile tl-velke" href="katalog.html?kat=tisk3d">3D tisk ze školy</a>
-      </div>
-    </div>
-    <div class="hero5-scena" id="hero-scena"></div>
-  </section>
+<!-- Úvod = deset scén přes celou obrazovku, jedna pro každý produkt kolekce.
+     Produkt se posunem otáčí (48 snímků z videa, img/otocky/<id>), vedle je jen název, cena a odkaz.
+     Scény staví skript dole z js/kolekce.js; dres má navíc psaní jména a čísla. -->
+<main id="obsah">
+  <h1 class="sr">VŠTE Shop – Kolekce VŠTE</h1>
+  <div id="sceny"></div>
 
-  <!-- tři rozcestníky v tmavě červeném pásu -->
-  <section class="tri-pruh" aria-label="Rozcestník">
-    <div><h2>Oblečení s decentním logem</h2><p id="tri-obleceni"></p>
-      <a class="tl tl-obrys-bile" href="katalog.html?kat=obleceni">Oblečení <svg class="ik" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
-    <div><h2>3D tisk ze školy</h2><p id="tri-3d"></p>
-      <a class="tl tl-obrys-bile" href="katalog.html?kat=tisk3d">Výrobky z tiskárny <svg class="ik" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
-    <div><h2>Odběr ve škole zdarma</h2><p id="tri-odber"></p>
-      <a class="tl tl-obrys-bile" href="o-nas.html#vydej">Doprava a výdej <svg class="ik" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
-  </section>
-
-  <section class="sekce" aria-labelledby="t-kat">
-    <div class="b-hlava"><div><span class="nadpisek">Kategorie</span><h2 id="t-kat">Co dnes potřebuješ?</h2></div>
-      <a href="katalog.html">Celý sortiment <svg class="ik" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
-    <div class="kat5" id="kategorie"></div>
-  </section>
-
-  <section class="sekce seda" aria-labelledby="t-obl">
-    <div class="b-hlava"><div><span class="nadpisek">Podle dotazníku</span><h2 id="t-obl">Oblíbené na kampusu</h2><p id="obl-perex"></p></div>
-      <a href="katalog.html?stitek=klicovy">Zobrazit vše <svg class="ik" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
-    <div class="mrizka" id="oblibene"></div>
-  </section>
-
-  <section class="sekce" aria-labelledby="t-3d">
-    <div class="tisk5">
-      <div class="tisk5-text">
-        <span class="nadpisek">3D tisk ze školy</span>
-        <h2 id="t-3d">Vytištěno ve VŠTE.</h2>
-        <p id="tisk-perex">Navrhují studenti v CADu a tisknou školní 3D tiskárny. Na objednávku, v barvách školy a často s tvým jménem.</p>
-        <div class="tisk5-odkazy" id="tisk-odkazy"></div>
-      </div>
-      <div class="tisk5-sloupec" id="tisk-foto-1"></div>
-      <div class="tisk5-sloupec" id="tisk-foto-2"></div>
-    </div>
-    <div class="mrizka mrizka-6" id="tisk-novinky" aria-label="Novinky z tiskárny"></div>
-  </section>
-
-  <section class="sekce seda" aria-labelledby="t-vtip">
-    <div class="b-hlava"><div><span class="nadpisek">Vtipná kolekce</span><h2 id="t-vtip">Vtipně, ale slušně.</h2><p>Kreslené postavičky a hlášky pro ekonomy, stavaře, logistiky i strojaře. Hlášky chtělo v dotazníku 44 % studentů.</p></div>
-      <a href="katalog.html?kat=vtipne">Celá kolekce <svg class="ik" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
-    <div class="vtip5">
-      <a class="vtip5-panel" id="vtip-panel" href="katalog.html?kat=vtipne"></a>
-      <div class="vtip5-seznam" id="vtip-seznam"></div>
-    </div>
-  </section>
-
-  <section class="sekce" aria-labelledby="t-tymy">
-    <div class="b-hlava"><div><span class="nadpisek">Fanshop</span><h2 id="t-tymy">Fandi svým</h2><p>Black Dogs Budweis a merch týmů a spolků VŠTE.</p></div>
-      <a href="katalog.html?kat=tymy">Fanshop <svg class="ik" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
-    <div class="tymy4" id="tymy"></div>
+  <section class="obal sekce vse" aria-labelledby="t-top" id="top">
+    <div class="b-hlava"><h2 id="t-top">Celá kolekce.</h2><a href="katalog.html">Do obchodu <svg class="ik" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+    <div class="top-mrizka" id="oblibene"></div>
   </section>
 </main>
 
+<nav class="tecky" aria-label="Scény" id="tecky"></nav>
 <div id="paticka"></div>
 
 <script>
 document.addEventListener("DOMContentLoaded", () => {
   const sipka = '<svg class="ik" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
-  const P = produkt;
-  const ve = k => PRODUKTY.filter(p => p.kat === k);
-  const tisk = ve("tisk3d");
-  /* fotka v akci (zátiší bez lidí), jinak produktová fotka */
-  const foto = (id, jenProdukt) => maAkci(P(id)) && !jenProdukt
-    ? `<img src="img/sceny/${SCENY[id]}.jpg" alt="" loading="lazy">`
-    : `<img class="packshot" src="img/produkty/${id}.webp" alt="" loading="lazy" onerror="this.remove()">`;
+  const mene = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  /* krátká hesla – jinak se použije název produktu */
+  const HESLA = { mikina: "Teplo<br>do lavic.", "dres-black-dogs": "Tvoje jméno.<br>Tvoje číslo.", powerbanka: "Celý den<br>výuky.", starterpack: "Přežij první<br>semestr.", zkouskove: "Trénink na<br>zkouškové.",
+    ksiltovka: "Stín na<br>přednášky.", taska: "Uveze<br>i skripta.", sala: "Zahřeje<br>na zastávce.", termohrnek: "Káva<br>do lavice.", lahev: "Voda<br>na cvika." };   // návrhy nadpisů: Gemini (docs/zadani/gemini-nadpisy.json)
+  const barvaHex = b => (typeof BARVY_KOLEKCE !== "undefined" && BARVY_KOLEKCE[b]) || "#999";
 
-  /* hlavní pruh */
-  const mik = P("mikina"), mas = P("maskot-3d"), pro = P("propiska");
-  $("#hero-perex").textContent = `Oblečení s decentním logem, věci do školy a ${tisk.length} výrobků ze školních 3D tiskáren. Sortiment podle dotazníku mezi ${DOTAZNIK.respondentu} studenty.`;
-  $("#hero-scena").innerHTML = `<a class="h-mikina" href="produkt.html?id=mikina" aria-label="${esc(mik.nazev)} – ${kc(mik.cena)}">${obrazek(mik, "", false)}</a>
-    <a class="h-maskot" href="produkt.html?id=maskot-3d" aria-label="${esc(mas.nazev)} – ${kc(mas.cena)}">${obrazek(mas, "", false)}</a>
-    <a class="h-propiska" href="produkt.html?id=propiska" aria-label="${esc(pro.nazev)} – ${kc(pro.cena)}">${obrazek(pro, "", false)}</a>
-    <a class="nalepka" href="katalog.html?kat=tisk3d">Nově: ${tisk.length} výrobků z 3D tisku!</a>`;
-
-  /* tři rozcestníky */
-  $("#tri-obleceni").textContent = `Malé vyšité logo – přesně jak chtělo ${DOTAZNIK.logo.decentni} % studentů. Mikiny, trička, kšiltovky.`;
-  $("#tri-3d").textContent = `${tisk.length} výrobků navržených a vytištěných ve škole – na stůl, pro obory, na hraní i se jménem.`;
-  $("#tri-odber").textContent = `Vyzvedneš si na recepci VŠTE. Nebo Zásilkovna a Balíkovna, nad ${kc(DOPRAVA_ZDARMA_OD)} zdarma.`;
-
-  /* kategorie */
-  const nahled = { obleceni: ["mikina", 1], skola: ["propiska", 1], elektro: ["powerbanka", 1], piti: ["kelimek"], tisk3d: ["organizer"],
-    vtipne: ["hrnek-statika"], tymy: ["dres-black-dogs"], darky: ["zkouskove", 1], jih: ["med", 1] };
-  $("#kategorie").innerHTML = KATEGORIE.map(k => {
-    const [id, jen] = nahled[k.id] || [k.hlavni, 1];
-    return `<a href="katalog.html?kat=${k.id}"><span class="obr" style="background:var(--k-${k.id})">${foto(id, jen)}</span>
-      <span class="radek"><b>${esc(k.nazev)}</b><span>${ve(k.id).length} produktů ${sipka}</span></span><small>${esc(k.popis || "")}</small></a>`;
+  /* ---- postavit scény ---- */
+  $("#sceny").innerHTML = PRODUKTY.map((p, i) => {
+    const dres = p.id === "dres-black-dogs", klic0 = fotoId(p) || p.id, video = OTOCKY.has(klic0) && !dres, od = (p.volby || []).length > 1 ? "od " : "";
+    const barvy = p.varianty.length > 1 ? `<div class="barvy" role="group" aria-label="Barva"><span class="barva-nazev">${esc(p.varianty[0])}</span>${p.varianty.map((b, k) =>
+      `<button type="button" data-barva="${esc(b)}" style="--b:${barvaHex(b)}" aria-pressed="${k === 0}" aria-label="${esc(b)}"></button>`).join("")}</div>` : "";
+    const pole = dres ? `<div class="dres-pole"><label>Jméno<input id="dres-jmeno" maxlength="10" value="Novák" autocomplete="off" spellcheck="false"></label>
+        <label>Číslo<input id="dres-cislo" inputmode="numeric" maxlength="2" value="17" autocomplete="off"></label></div>` : "";
+    const produkt = dres
+      ? `<div class="scena-produkt otocka"><div class="otocka-vnitrek"><img src="img/produkty/dres-black-dogs.webp" alt="Dres Black Dogs zepředu" width="900" height="900">
+          <div class="zada"><img src="img/produkty/dres-black-dogs-zada-cisty.webp" alt="Dres Black Dogs zezadu" width="900" height="900">
+          <span class="dres-napis" id="dres-napis-jmeno" aria-hidden="true">NOVÁK</span><span class="dres-cislo" id="dres-napis-cislo" aria-hidden="true">17</span></div></div></div>`
+      : `<div class="scena-produkt">${video ? `<video class="otocka-platno" muted playsinline preload="auto" tabindex="-1" aria-hidden="true"></video>` : ""}<img class="scena-foto" src="img/produkty/${fotoId(p) || p.id}.webp" alt="${esc(p.nazev)}" width="900" height="900"></div>`;
+    return `<section class="scena s-prod${dres ? " s-tymy tmava" : ""}${video ? " ma-video" : ""}" data-id="${p.id}" data-klic="${klic0}" id="scena-${p.id}" style="${typeof OTOCKY_BG !== "undefined" && OTOCKY_BG[p.id] && !dres ? "--video-bg:" + OTOCKY_BG[p.id] + ";--video-sv:" + OTOCKY_SV[p.id] : ""}" aria-labelledby="s${i + 1}">
+      <div class="scena-lepiva">
+        <div class="obal scena-obsah${i % 2 ? " naopak" : ""}">
+        <div class="scena-text"><span class="nadpisek">${String(i + 1).padStart(2, "0")} / ${String(PRODUKTY.length).padStart(2, "0")} · ${esc(kategorie(p.kat).nazev)}</span>
+          <h2 id="s${i + 1}">${HESLA[p.id] || esc(p.nazev)}</h2>${barvy}${pole}
+          <p class="scena-cena">${od}${kc(p.cena)}</p>
+          <a class="scena-odkaz" href="produkt.html?id=${p.id}">${esc(p.nazev)} ${sipka}</a></div>
+        ${produkt}</div>
+        ${i === 0 ? '<span class="posun-napoveda" aria-hidden="true">posouvej</span>' : ""}</div></section>`;
   }).join("");
+  const sceny = $$(".scena");
 
-  /* oblíbené – podle dotazníku */
-  const top = PRODUKTY.filter(p => p.zajem).sort((a, b) => b.zajem - a.zajem).slice(0, 8);
-  $("#obl-perex").textContent = `Nejžádanější věci podle dotazníku mezi ${DOTAZNIK.respondentu} studenty.`;
-  $("#oblibene").innerHTML = top.map(kartaProduktu).join("");
+  /* ---- otáčení: čtvercové video se převíjí podle posunu; čas se k cíli dotahuje plynule (žádné skoky po snímcích) ---- */
+  const stav = new Map();
+  const nastavVideo = (s, k) => { const v = s.querySelector(".otocka-platno"); if (!v || v.dataset.klic === k) return; v.dataset.klic = k; s.classList.remove("bezi");
+    if (OTOCKY_BG[k]) { s.style.setProperty("--video-bg", OTOCKY_BG[k]); s.style.setProperty("--video-sv", OTOCKY_SV[k]); } v.src = `img/otocky/${k}.mp4`; v.load(); };
+  const nacti = s => { if (stav.has(s) || !s.classList.contains("ma-video")) return; const v = s.querySelector(".otocka-platno"), o = { v, cil: 0, akt: 0 }; stav.set(s, o);
+    v.addEventListener("seeked", () => s.classList.add("bezi")); v.addEventListener("loadeddata", () => { v.currentTime = Math.max(.001, o.akt); });
+    nastavVideo(s, s.dataset.klic); };
+  const smycka = () => { for (const [, o] of stav) { const v = o.v; if (!v.duration || v.readyState < 2) continue;
+      const cil = o.cil * (v.duration - .07); o.akt += (cil - o.akt) * .22; if (Math.abs(cil - o.akt) < .004) o.akt = cil;
+      if (!v.seeking && Math.abs(v.currentTime - o.akt) > .004) v.currentTime = o.akt; }
+    requestAnimationFrame(smycka); };
+  requestAnimationFrame(smycka);
 
-  /* 3D tisk */
-  const k3 = kategorie("tisk3d");
-  $("#tisk-odkazy").innerHTML = k3.podkat.map(([id, naz]) =>
-    `<a href="katalog.html?kat=tisk3d&pod=${id}">${esc(naz)} <span>${tisk.filter(p => p.podkat === id).length}</span> ${sipka}</a>`).join("");
-  const fotka = (id, trida) => { const p = P(id); return `<a class="foto5 ${trida}" href="produkt.html?id=${id}">
-      <span class="obr">${foto(id)}</span><span class="radek"><b>${esc(p.nazev)} · ${kc(p.cena)}</b><span>Detail ${sipka}</span></span></a>`; };
-  $("#tisk-foto-1").innerHTML = fotka("maskot-3d", "vysoka");
-  $("#tisk-foto-2").innerHTML = fotka("organizer", "nizka") + fotka("cepicka", "nizka");
-  const nove = tisk.filter(p => p.stitky.includes("novinka") && !["maskot-3d", "organizer", "cepicka"].includes(p.id)).slice(0, 6);
-  $("#tisk-novinky").innerHTML = nove.map(kartaProduktu).join("");
+  function krok() {
+    let akt = 0;
+    sceny.forEach((s, i) => { const r = s.getBoundingClientRect(), d = r.height - innerHeight;
+      if (r.top < innerHeight * 2.2 && r.bottom > -innerHeight) nacti(s);
+      const t = mene ? 0 : Math.min(1, Math.max(0, -r.top / (d || 1)));
+      s.style.setProperty("--t", t.toFixed(4)); { const o = stav.get(s); if (o) o.cil = t; }
+      if (r.top <= innerHeight / 2) akt = i; });
+    $$("#tecky a").forEach((a, i) => a.classList.toggle("akt", i === akt));
+    $("#tecky").classList.toggle("skryt", sceny[sceny.length - 1].getBoundingClientRect().bottom < innerHeight * 0.6);
+  }
 
-  /* vtipná kolekce */
-  const vt = ve("vtipne"), hlavni = P("hrnek-kava-plan");
-  $("#vtip-panel").innerHTML = `<span class="obr">${obrazek(hlavni, "", false)}</span><span class="stitek">Nejoblíbenější hláška</span>
-    <span class="text"><span class="meta">${esc(podkategorie(hlavni.kat, hlavni.podkat))} · ${kc(hlavni.cena)}</span><b>${esc(hlavni.nazev)}</b><span class="mali">${esc(hlavni.popis)}</span></span>`;
-  $("#vtip-seznam").innerHTML = vt.filter(p => p.id !== hlavni.id).slice(0, 4).map(p => `<a href="produkt.html?id=${p.id}">
-      <span class="mini">${obrazek(p, "", false)}</span>
-      <span><span class="meta">${esc(podkategorie(p.kat, p.podkat))} · ${kc(p.cena)}</span><b>${esc(p.nazev)}</b><p>${esc(p.slogan)}</p></span></a>`).join("");
+  /* ---- barvy: barva s vlastním videem se otáčí dál, jinak se ukáže její fotka ---- */
+  $("#sceny").addEventListener("click", e => { const b = e.target.closest("[data-barva]"); if (!b) return;
+    const s = b.closest(".scena"), p = produkt(s.dataset.id), barva = b.dataset.barva, k = fotoId(p, barva) || p.id, maVideo = s.classList.contains("ma-video") && OTOCKY.has(k);
+    s.querySelectorAll("[data-barva]").forEach(x => x.setAttribute("aria-pressed", x === b)); s.querySelector(".barva-nazev").textContent = barva;
+    s.querySelector(".scena-foto").src = `img/produkty/${k}.webp`;
+    s.classList.toggle("jina-barva", !maVideo); if (maVideo) { nacti(s); nastavVideo(s, k); }
+    s.querySelector(".scena-odkaz").href = `produkt.html?id=${p.id}&v=${encodeURIComponent(barva)}`; });
 
-  /* týmy */
-  $("#tymy").innerHTML = TYMY.map(t => `<a class="tym4" href="katalog.html?kat=tymy">
-      ${t.logo ? `<img src="${t.logo}" alt="Logo ${esc(t.nazev)}" loading="lazy">` : `<span class="bez-loga">logo doplníme</span>`}
-      <b>${esc(t.nazev)}</b><span>${esc(t.sport)}</span></a>`).join("");
+  /* ---- dres: vlastní jméno a číslo ---- */
+  const s2 = $(".s-tymy");
+  if (s2) { const pis = () => { const j = $("#dres-jmeno").value.trim().toUpperCase() || "TVOJE JMÉNO", c = $("#dres-cislo").value.replace(/\D/g, "").slice(0, 2) || "00";
+      $("#dres-napis-jmeno").textContent = j; $("#dres-napis-jmeno").style.setProperty("--zn", Math.max(5, j.length)); $("#dres-napis-cislo").textContent = c; };
+    ["dres-jmeno", "dres-cislo"].forEach(id => { $("#" + id).addEventListener("input", pis);
+      $("#" + id).addEventListener("focus", () => { const r = s2.getBoundingClientRect(), d = r.height - innerHeight; if (-r.top / d < .82) scrollTo({ top: scrollY + r.top + d * .9, behavior: mene ? "auto" : "smooth" }); }); });
+    pis(); }
+
+  /* ---- tečky vpravo ---- */
+  $("#tecky").innerHTML = sceny.map(s => `<a href="#${s.id}" aria-label="${esc(produkt(s.dataset.id).nazev)}"></a>`).join("");
+  $("#tecky").addEventListener("click", e => { const a = e.target.closest("a"); if (!a) return; e.preventDefault();
+    const s = sceny[[...$("#tecky").children].indexOf(a)]; scrollTo({ top: scrollY + s.getBoundingClientRect().top + 2, behavior: mene ? "auto" : "smooth" }); });
+  let ceka = false;
+  addEventListener("scroll", () => { if (!ceka) { ceka = true; requestAnimationFrame(() => { ceka = false; krok(); }); } }, { passive: true });
+  addEventListener("resize", krok); krok();
+
+  $("#oblibene").innerHTML = PRODUKTY.map(kartaProduktu).join("");
 });
 </script>
 </body>

@@ -6,19 +6,18 @@
   <meta content="width=device-width, initial-scale=1" name="viewport"/>
   <title>Košík a pokladna – VŠTE Shop</title>
   <meta content="Studentský návrh e-shopu VŠTE. Merch a výbava z jižních Čech." name="description"/>
-  <link href="https://fonts.googleapis.com" rel="preconnect"/>
-  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
-  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
   <link href="css/styl.css" rel="stylesheet"/>
   <link href="css/stranky.css" rel="stylesheet"/>
   <script src="js/data.js">
   </script>
+  <script src="js/faze1.js"></script><script src="js/kolekce.js"></script>
   <script src="js/fotky.js">
   </script>
   <script src="js/ikony.js">
   </script>
   <script src="js/app.js">
   </script>
+  <script src="js/vendor/confetti.min.js"></script>
  </head>
  <body>
   <div id="hlavicka">
@@ -44,7 +43,11 @@ $('#polozky').addEventListener('click',e=>{const tl=e.target.closest('[data-ks],
 $('#objednavka').addEventListener('change',()=>{dor=$('[name=doprava]:checked').value;if(dor!=='osobne'&&$('[name=platba]:checked').value==='hotove')$('[name=platba][value=kartou]').checked=true;platba=$('[name=platba]:checked').value;$('#vydej-info').hidden=dor!=='osobne';$('#box-pole').hidden=dor==='osobne';$('#adresa').hidden=true;nastavMista();$('#hotove-volba').hidden=dor!=='osobne';souhrn();});
 $('#objednavka').addEventListener('submit',e=>{e.preventDefault();const ids=['jmeno','email','telefon',...(dor!=='osobne'?['box']:[])];let prvni=null;ids.forEach(id=>{const el=$('#'+id),val=el.value.trim();let chyba=!val?'Vyplň toto pole.':'';if(val&&id==='email'&&!el.validity.valid)chyba='Zadej platný e-mail.';if(val&&id==='telefon'&&(!/^\+?[\d\s()-]+$/.test(val)||!/^\d{9,15}$/.test(val.replace(/\D/g,''))))chyba='Zadej platné telefonní číslo.';if(val&&id==='psc'&&!/^\d{3}\s?\d{2}$/.test(val))chyba='Zadej PSČ ve tvaru 370 01.';$('#'+id+'-chyba').textContent=chyba;el.setAttribute('aria-invalid',!!chyba);if(chyba)prvni ||= el;});if(prvni){prvni.focus();return;}
 const k=nactiKosik(),s=mezisoucet(k),d=dopravaCena(),kontakt=ids.slice(0,3).map(id=>esc($('#'+id).value.trim())).join(' · '),misto=dor==='osobne'?'Ukázkové místo: Recepce VŠTE, Okružní 517/10, po–pá 8–16 h':$('#box').value;
-hotovo=true;$('#pokladna').innerHTML=`<section class="potvrzeni" tabindex="-1"><h2>Ukázková objednávka dokončena</h2><p><strong>Nic jsme neodeslali, nic se neplatí.</strong></p><p>Košík byl vyprázdněn. Toto je pouze souhrn ukázkového nákupu.</p><div>${k.map(x=>`<div class="radek-mezi"><span>${x.ks} × ${esc(x.typ==='b'?BALICKY.find(b=>b.id===x.id).nazev:produkt(x.id).nazev)}<small class="sekundarni"> ${esc(infoPolozky(x).pod)}</small></span><b>${kc(cenaPolozky(x)*x.ks)}</b></div>`).join('')}</div><p>${esc(misto)}</p><p>Platba: ${platba==='kartou'?'kartou':platba==='prevodem'?'převodem':'hotově'} (ukázka)</p><p>${kontakt}</p><div class="radek-mezi"><span>Doprava</span><b>${kc(d)}</b></div><div class="radek-mezi soucet"><strong>Celkem v ukázce</strong><strong>${kc(s+d)}</strong></div><a href="katalog.html" class="tl tl-cerne">Zpět do katalogu</a></section>`;ulozKosik([]);$('.potvrzeni').focus();});$('#objednavka').dispatchEvent(new Event('change'));}
+hotovo=true;$('#pokladna').innerHTML=`<section class="potvrzeni" tabindex="-1"><h2>Ukázková objednávka dokončena</h2><p><strong>Nic jsme neodeslali, nic se neplatí.</strong></p><p>Košík byl vyprázdněn. Toto je pouze souhrn ukázkového nákupu.</p><div>${k.map(x=>`<div class="radek-mezi"><span>${x.ks} × ${esc(x.typ==='b'?BALICKY.find(b=>b.id===x.id).nazev:produkt(x.id).nazev)}<small class="sekundarni"> ${esc(infoPolozky(x).pod)}</small></span><b>${kc(cenaPolozky(x)*x.ks)}</b></div>`).join('')}</div><p>${esc(misto)}</p><p>Platba: ${platba==='kartou'?'kartou':platba==='prevodem'?'převodem':'hotově'} (ukázka)</p><p>${kontakt}</p><div class="radek-mezi"><span>Doprava</span><b>${kc(d)}</b></div><div class="radek-mezi soucet"><strong>Celkem v ukázce</strong><strong>${kc(s+d)}</strong></div><a href="katalog.html" class="tl tl-cerne">Zpět do katalogu</a></section>`;ulozKosik([]);$('.potvrzeni').focus();
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  window.confetti?.({ particleCount: 80, colors: ['#9e1b19', '#1f1e21', '#e6dac6'], disableForReducedMotion: true });
+}
+});$('#objednavka').dispatchEvent(new Event('change'));}
 document.addEventListener('kosik-zmena',vykresliPokladnu);vykresliPokladnu();
   </script>
  </body>

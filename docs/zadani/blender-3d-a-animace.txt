@@ -1,0 +1,42 @@
+CÍL
+Pro e-shop VŠTE (statický web, složka C:/Users/vojta/vste-eshop) vyrob v Blenderu dvě věci:
+A) tři 3D modely výrobků z 3D tisku ve formátu GLB, které půjdou na webu otáčet myší,
+B) krátkou animaci „3D tiskárna tiskne logo VŠTE“ jako sekvenci obrázků, kterou web přehraje podle posunu stránky.
+
+NÁSTROJE
+Blender 5.2 bez okna: C:/Program Files/Blender Foundation/Blender 5.2/blender.exe -b -P skript.py
+Python 3.12 s PIL a numpy je k dispozici. Počítač má málo paměti (cca 1,5 GB volné) a slabší grafiku – renderuj enginem EEVEE nebo Workbench, žádné Cycles s vysokými vzorky.
+Vzor skriptu, který tu už funguje (stavba meshe, materiály, export, render): C:/Users/vojta/OneDrive/Plocha/3d tisk/podklady/postav_model.py (jen si ho přečti, neměň ho).
+
+CO NESMÍŠ MĚNIT
+Žádné HTML, CSS ani JS soubory webu. Nic mimo složky vypsané níže. Zapojení do webu udělá Claude.
+
+A) TŘI MODELY GLB  →  C:/Users/vojta/vste-eshop/modely/<id>.glb
+Skripty ulož do C:/Users/vojta/vste-eshop/tools/blender/ (jeden skript na model nebo jeden společný).
+Jednotky: 1 Blender jednotka = 1 metr, modely ve skutečné velikosti, střed dole na počátku, osa Y nahoru v GLB (výchozí export).
+Vzhled jako skutečný výtisk z 3D tiskárny: matný plast (Principled BSDF, roughness ~0,6), barvy vínová #9e1b19, tmavě šedá #2b2b2e, bílá #f2efe9. Zaoblené/zkosené hrany (bevel), žádné ostré „počítačové“ hrany. Každý soubor nejvýš 1,5 MB (použij rozumný počet polygonů, případně Draco kompresi vypni – web používá model-viewer bez dekodéru).
+Logo VŠTE: text „VŠTE“ tučným bezpatkovým písmem jako malý reliéf nebo gravír; nedělej velký nápis.
+1. klicenka-jmeno.glb – klíčenka se jménem: zaoblený obdélník 70 × 22 × 4 mm vínový, vystouplý bílý nápis „Anna“ (výška reliéfu 1 mm), vlevo otvor s kovovým kroužkem (šedý torus), vpravo malý reliéf „VŠTE“.
+2. stojanek-mobil.glb – stojánek na telefon: tmavě šedá základna 80 × 90 mm, šikmá opěrka pod úhlem cca 65°, přední zarážka s výřezem na kabel, v něm zjednodušený telefon (černý zaoblený kvádr 72 × 150 × 8 mm s tmavou obrazovkou), malý reliéf „VŠTE“ na základně.
+3. organizer.glb – organizér na stůl: vínový, dvě přihrádky na propisky (vyšší a nižší, duté), žlábek na kabel, zadní opěrka s telefonem jako výše, 3–4 jednoduché propisky v přihrádce (šedé a bílé válce se špičkou), malý reliéf „VŠTE“ vpředu. Rozměr celku asi 160 × 100 × 110 mm. Předloha vzhledu: C:/Users/vojta/vste-eshop/img/produkty/organizer.webp (prohlédni si ji).
+Ke každému modelu vyrenderuj kontrolní náhled 800 × 800 px (průhledné pozadí) do C:/Users/vojta/vste-eshop/modely/nahled-<id>.png a prohlédni si ho. Když model vypadá špatně (díry, špatné měřítko, chybějící text), oprav skript a vyrob znovu.
+
+B) ANIMACE PRO POSUN STRÁNKY  →  C:/Users/vojta/vste-eshop/img/tisk-sekvence/
+Děj (jeden plynulý záběr, kamera se pomalu otáčí asi o 25° kolem scény a mírně přibližuje):
+– snímek 1: prázdná tisková podložka (tmavá deska s jemnou mřížkou), nad ní tisková hlava s tryskou (jednoduchý kvádr s kuželem, vínový kryt),
+– postupně po vrstvách zdola nahoru roste vínový 3D nápis VŠTE s obloučkem nad V (oblouček = část mezikruží vlevo nahoře jako v logu školy; předloha loga: C:/Users/vojta/vste-eshop/img/logo/vste-logo-ref.png – prohlédni si ji), tisková hlava jezdí těsně nad horní vrstvou zleva doprava,
+– poslední snímky: hotový nápis, hlava odjede nahoru a stranou, nápis je jemně nasvícený.
+Technika: růst po vrstvách udělej oříznutím (boolean s kvádrem, jehož výška se animuje, nebo modifikátor / clipping) – nemusí být fyzikálně přesné, musí vypadat přesvědčivě.
+Pozadí: PRŮHLEDNÉ (film transparent), aby šla sekvence položit na světlé i tmavé pozadí webu. Jemný stín na podložce stačí.
+Výstup: 72 snímků, 1280 × 720 px, soubory f001.webp až f072.webp (WebP s alfa kanálem, kvalita ~80; převod z PNG udělej přes PIL), každý nejvýš ~60 kB, celek do 4 MB. PNG po převodu smaž.
+K tomu kontrolní přehled: C:/Users/vojta/vste-eshop/img/tisk-sekvence/prehled.jpg – mřížka 6 × 2 se snímky 1, 7, 14, 20, 27, 33, 40, 46, 53, 59, 66, 72 na šedém pozadí. Prohlédni si ho a ověř, že nápis je čitelný „VŠTE“ (s háčkem nad S) a že roste plynule.
+Skript: C:/Users/vojta/vste-eshop/tools/blender/tisk_sekvence.py.
+
+JAK OVĚŘIT
+– GLB: po exportu je znovu naimportuj do prázdné scény v Blenderu a vypiš počet objektů, vrcholů a rozměry (ověření, že soubor jde načíst). Vypiš velikosti souborů.
+– Sekvence: vypiš počet souborů a celkovou velikost; ověř PIL, že f001.webp má alfa kanál a rozměr 1280 × 720.
+– Všechny náhledy si otevři a prohlédni.
+
+NA KONEC NAPIŠ
+– co je hotové, seznam souborů s velikostmi, čím ověřeno,
+– co se nepovedlo nebo co je jen přibližné (například tvar loga).

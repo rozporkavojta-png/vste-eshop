@@ -1,0 +1,148 @@
+/* =====================================================================
+   VŠTE Shop – vzhled „Světlý minimalistický“ (26. 11. 2026, návrh k porovnání se sklem)
+   Podle videí: porcelánově bílá + uhlově šedá, hodně volného místa, tenké linky mezi sekcemi,
+   žádné stíny ani sklo, vínová VŠTE jen jako akcent. Zapíná se přes ?vzhled=svetly (js/app.js).
+   ===================================================================== */
+html[data-vzhled="svetly"] {
+  color-scheme: light;
+  --noc: #fbfaf8; --platno: #fbfaf8;
+  --text: #1f1e21; --text-2: rgba(31, 30, 33, .66); --text-3: rgba(31, 30, 33, .42);
+  --cerna: #1f1e21; --bila: #ffffff;
+  --cervena: #9e1b19; --koral: #9e1b19; --cervena-2: #b3261e; --lila: #1f1e21; --jantar: #6b4e00; --zelena: #2f7a4f;
+  --sklo: #ffffff; --sklo-tmave: rgba(251, 250, 248, .94); --sklo-jemne: #f4f2ef; --sklo-silne: #eceae6;
+  --hrana: none; --rozmazani: none; --stin: none;
+  --linka: #e5e2dd; --linka-silna: #cfcbc5;
+  --plocha: #f4f2ef; --plocha-2: #e9e6e1; --karta: #f4f2ef;
+  --foto: #f3f1ee;
+  --r-l: 20px; --r-velky: 20px; --r-tl: 999px;
+  background: var(--noc);
+}
+html[data-vzhled="svetly"] .pozadi { display: none; }
+html[data-vzhled="svetly"] ::selection { background: #1f1e21; color: #fff; }
+html[data-vzhled="svetly"] :focus-visible { outline-color: #1f1e21; }
+
+/* žádné sklo: plochy bez stínu, hrana = tenká linka */
+html[data-vzhled="svetly"] :is(.sklo, .hl-karta, .karta, .panel, .kat5 a, .tym4, .balicek, .box, .dlazdice div, .tri-pruh > div, .foto5, .obj-souhrn, .sluzba-karta, .rekapitulace, .tabulka-obal, .kat-hlava, .uvod-stranky, .plan-uvod, .hero6, .supl, .mega, .naseptavac, .galerie, .nakup-panel) {
+  -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: none; }
+html[data-vzhled="svetly"] :is(.sklo, .hl-karta, .karta, .panel, .kat5 a, .tym4, .balicek, .box, .dlazdice div, .tri-pruh > div, .foto5, .obj-souhrn, .sluzba-karta, .rekapitulace, .kat-hlava, .uvod-stranky, .plan-uvod, .hero6, .supl, .mega)::before { display: none; }
+
+/* hlavička: lepivá bílá lišta přes celou šířku s linkou dole */
+html[data-vzhled="svetly"] .utilita { color: var(--text-2); }
+html[data-vzhled="svetly"] .hl-misto { top: 0; padding: 0; background: rgba(251, 250, 248, .94); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border-bottom: 1px solid var(--linka); border-top: 1px solid var(--linka); }
+html[data-vzhled="svetly"] .hl-karta { background: none; border-radius: 0; max-width: var(--sirka); }
+html[data-vzhled="svetly"] .hl-radek { padding: 12px var(--okraj); }
+html[data-vzhled="svetly"] .logo img { filter: none; }
+html[data-vzhled="svetly"] .logo .logo-shop { color: var(--text); }
+html[data-vzhled="svetly"] .nav > .aktivni, html[data-vzhled="svetly"] .nav > button[aria-expanded="true"] { background: none; border-color: transparent; color: var(--text); box-shadow: inset 0 -2px 0 var(--text); border-radius: 0; }
+html[data-vzhled="svetly"] .nav > a:hover, html[data-vzhled="svetly"] .nav > button:hover { background: none; }
+html[data-vzhled="svetly"] .hledani-pole { background: #fff; border-color: var(--linka-silna); border-radius: 999px; }
+html[data-vzhled="svetly"] .hledani-pole:focus-within { border-color: var(--text); background: #fff; }
+html[data-vzhled="svetly"] .kosik-tl { background: var(--text); border: 0; box-shadow: none; border-radius: 999px; }
+html[data-vzhled="svetly"] .kosik-tl:hover { background: #3a383d; }
+html[data-vzhled="svetly"] :is(.mega, .naseptavac) { background: #fff; border: 1px solid var(--linka); box-shadow: 0 18px 40px rgba(31, 30, 33, .08); }
+html[data-vzhled="svetly"] .mega-tip { background: var(--plocha); border: 0; }
+html[data-vzhled="svetly"] .zastinit { background: rgba(31, 30, 33, .28); }
+html[data-vzhled="svetly"] .ikona-tl:hover { background: var(--plocha); border-color: transparent; }
+html[data-vzhled="svetly"] .pocet-odznak { background: var(--cervena); }
+
+/* tlačítka: uhlové plné, obrysové, kulaté */
+html[data-vzhled="svetly"] :is(.tl-hlavni, .tl-cerne, .rychle-tl) { background: var(--text); border-color: var(--text); color: #fff; box-shadow: none; }
+html[data-vzhled="svetly"] :is(.tl-hlavni, .tl-cerne, .rychle-tl):hover { background: #3a383d; box-shadow: none; }
+html[data-vzhled="svetly"] :is(.tl-obrys, .tl-obrys-bile, .b-hlava > a) { background: transparent; color: var(--text); border-color: var(--text); }
+html[data-vzhled="svetly"] :is(.tl-obrys, .tl-obrys-bile, .b-hlava > a):hover { background: var(--text); color: #fff; }
+html[data-vzhled="svetly"] .tl-bile { background: var(--text); color: #fff; }
+html[data-vzhled="svetly"] .tl-velke { border-radius: 999px; }
+html[data-vzhled="svetly"] .chip { background: #fff; border-color: var(--linka-silna); color: var(--text); border-radius: 999px; }
+html[data-vzhled="svetly"] .chip:hover { background: var(--plocha); border-color: var(--text); }
+html[data-vzhled="svetly"] :is(.chip.aktivni, .chip[aria-pressed="true"], .vybery .chip[aria-pressed="true"]) { background: var(--text); border-color: var(--text); color: #fff; }
+html[data-vzhled="svetly"] .odkaz, html[data-vzhled="svetly"] .text-odkaz { color: var(--text); text-decoration-color: var(--linka-silna); }
+html[data-vzhled="svetly"] .odkaz:hover, html[data-vzhled="svetly"] .text-odkaz:hover { color: var(--cervena); text-decoration-color: var(--cervena); }
+
+/* sekce: linka nahoře, více místa; nadpisy bez rohových závorek */
+html[data-vzhled="svetly"] .sekce { padding-block: clamp(48px, 6vw, 88px); border-top: 1px solid var(--linka); }
+html[data-vzhled="svetly"] .hero7 + .sekce { border-top: 0; }
+html[data-vzhled="svetly"] .b-hlava h2::before, html[data-vzhled="svetly"] .b-hlava h2::after { display: none; }
+html[data-vzhled="svetly"] .nadpisek, html[data-vzhled="svetly"] .popisek { color: var(--text-2); letter-spacing: .12em; }
+html[data-vzhled="svetly"] h1, html[data-vzhled="svetly"] h2 { font-weight: 500; }
+
+/* produktová karta: jen fotka na světlé ploše a text */
+html[data-vzhled="svetly"] .karta { background: none; padding: 0; border-radius: 0; }
+html[data-vzhled="svetly"] .karta:hover { transform: none; background: none; }
+html[data-vzhled="svetly"] .karta-obr { border-radius: 14px; }
+html[data-vzhled="svetly"] .karta-text { padding: 12px 2px 0; }
+html[data-vzhled="svetly"] .karta-text h3, html[data-vzhled="svetly"] .karta:hover .karta-text h3 { color: var(--text); font-weight: 500; }
+html[data-vzhled="svetly"] .karta:hover .karta-text h3 { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+html[data-vzhled="svetly"] .karta-text .zajem { color: var(--text-2); }
+html[data-vzhled="svetly"] .cena { font-weight: 500; }
+html[data-vzhled="svetly"] .odznak { background: #fff; color: var(--text); border-color: var(--linka); border-radius: 999px; }
+html[data-vzhled="svetly"] .odznak.top { background: var(--text); color: #fff; border-color: var(--text); }
+html[data-vzhled="svetly"] .odznak.predobj { background: var(--cervena); color: #fff; border-color: var(--cervena); }
+html[data-vzhled="svetly"] .odznak.novinka { background: #fff; color: var(--cervena); border-color: var(--cervena); }
+html[data-vzhled="svetly"] .poradi { background: #fff; }
+html[data-vzhled="svetly"] .oblibene-tl { background: #fff; border-radius: 50%; }
+html[data-vzhled="svetly"] .top-mrizka, html[data-vzhled="svetly"] .mrizka { gap: 36px 20px; }
+html[data-vzhled="svetly"] .mrizka-6 { gap: 28px 16px; }
+html[data-vzhled="svetly"] .mrizka-6 .karta, html[data-vzhled="svetly"] .top-mrizka .karta { padding: 0; }
+
+/* panely a dlaždice */
+html[data-vzhled="svetly"] :is(.panel, .tym4, .balicek, .box, .dlazdice div, .foto5, .sluzba-karta, .obj-souhrn, .rekapitulace) { background: var(--plocha); border: 0; }
+html[data-vzhled="svetly"] .foto5 { background: none; padding: 0; }
+html[data-vzhled="svetly"] .foto5 .radek { padding: 12px 2px 0; }
+html[data-vzhled="svetly"] .foto5 .radek span { color: var(--text); }
+html[data-vzhled="svetly"] .tisk5-text { background: none; padding: 0 20px 0 0; }
+html[data-vzhled="svetly"] .tisk5-odkazy a { background: none; border: 0; border-bottom: 1px solid var(--linka); border-radius: 0; padding: 12px 2px; }
+html[data-vzhled="svetly"] .tisk5-odkazy a:hover { background: none; border-color: var(--text); }
+html[data-vzhled="svetly"] .tisk5-odkazy a .ik { color: var(--text); }
+html[data-vzhled="svetly"] .tym4 img, html[data-vzhled="svetly"] .fan6 .panel .logo-tymu { background: #fff; }
+html[data-vzhled="svetly"] .tym4:hover { background: var(--plocha-2); }
+html[data-vzhled="svetly"] :is(.kat-hlava, .uvod-stranky, .plan-uvod) { background: none; border-radius: 0; padding-inline: 4px !important; border-bottom: 1px solid var(--linka); margin-bottom: 28px !important; }
+html[data-vzhled="svetly"] .tabulka-obal { background: #fff; border-color: var(--linka); }
+html[data-vzhled="svetly"] .tabulka-obal thead th, html[data-vzhled="svetly"] .stranka thead { background: var(--plocha); }
+html[data-vzhled="svetly"] .tabulka-obal tbody tr:hover { background: var(--plocha); }
+html[data-vzhled="svetly"] .tabulka-obal tr.vybrany { background: #f6e9e8 !important; }
+html[data-vzhled="svetly"] .tabulka-obal tr.vybrany th { color: var(--cervena); }
+html[data-vzhled="svetly"] code { background: var(--plocha-2); }
+html[data-vzhled="svetly"] .kroky li::before { background: var(--text); color: #fff; border: 0; }
+html[data-vzhled="svetly"] :is(.postup i, .marze-pruh div) { background: var(--text); }
+
+/* formuláře */
+html[data-vzhled="svetly"] :is(.pole input, .pole select, .pole textarea, .razeni select, .newsletter input) { background: #fff; border-color: var(--linka-silna); color: var(--text); }
+html[data-vzhled="svetly"] .pole select option, html[data-vzhled="svetly"] .razeni select option { background: #fff; color: var(--text); }
+html[data-vzhled="svetly"] :is(.pole input, .pole select, .pole textarea):focus { border-color: var(--text); background: #fff; }
+html[data-vzhled="svetly"] .volba { background: #fff; border-color: var(--linka-silna); }
+html[data-vzhled="svetly"] .volba:has(input:checked) { border-color: var(--text); background: var(--plocha); }
+html[data-vzhled="svetly"] .volba input, html[data-vzhled="svetly"] .volba-radek input { accent-color: #1f1e21; }
+html[data-vzhled="svetly"] .pocet-ovl { background: #fff; border-color: var(--linka-silna); }
+html[data-vzhled="svetly"] .toast { background: var(--text); color: #fff; box-shadow: none; }
+html[data-vzhled="svetly"] .ilu .a { fill: #fff; }
+
+/* košík, detail, dialog */
+html[data-vzhled="svetly"] .supl { background: #fff; border-left: 1px solid var(--linka); top: 0; right: 0; bottom: 0; border-radius: 0; box-shadow: -20px 0 50px rgba(31, 30, 33, .08); }
+html[data-vzhled="svetly"] .galerie, html[data-vzhled="svetly"] .nakup-panel { background: none; border: 0; padding: 0; }
+html[data-vzhled="svetly"] .nakup-panel { padding-left: 12px; }
+html[data-vzhled="svetly"] .miniatury button[aria-pressed="true"] img { border-color: var(--text); }
+html[data-vzhled="svetly"] .zajem-detail { background: var(--plocha) !important; border: 0; }
+html[data-vzhled="svetly"] .zajem-detail b { color: var(--cervena); }
+html[data-vzhled="svetly"] .vlastnosti li::before { background-color: #1f1e21 !important; border-radius: 50%; }
+html[data-vzhled="svetly"] .nakup-panel .predobj { color: var(--cervena); }
+html[data-vzhled="svetly"] .chyba { color: #b3261e; }
+html[data-vzhled="svetly"] .demo-pruh { background: var(--plocha) !important; border: 0; color: var(--text-2); }
+html[data-vzhled="svetly"] #velikosti-dialog { background: #fff; border-color: var(--linka); box-shadow: 0 30px 80px rgba(31, 30, 33, .18); }
+html[data-vzhled="svetly"] #velikosti-dialog::backdrop { background: rgba(31, 30, 33, .4); }
+html[data-vzhled="svetly"] .mobil-nakup { background: #fff !important; border-top: 1px solid var(--linka) !important; }
+html[data-vzhled="svetly"] .cislo { border-color: var(--text); }
+html[data-vzhled="svetly"] .obsah-navigace a { color: var(--text-2); }
+
+/* patička: světlá, oddělená linkou */
+html[data-vzhled="svetly"] .paticka { margin-top: 40px; border-top: 1px solid var(--linka); padding-bottom: 20px; }
+html[data-vzhled="svetly"] .paticka > .obal { background: none; border: 0; -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: none; border-radius: 0; padding-inline: 4px; }
+html[data-vzhled="svetly"] .pat-mrizka h4 { color: var(--text); }
+html[data-vzhled="svetly"] .pat-mrizka a:hover { color: var(--text); }
+html[data-vzhled="svetly"] .pat-mrizka .logo img { content: url("../img/logo/vste-logo.svg"); }
+html[data-vzhled="svetly"] .hl-radek .logo img { content: url("../img/logo/vste-logo.svg"); }
+
+@media (max-width: 990px) {
+  html[data-vzhled="svetly"] .nav.mob-otevrene { background: #fff; border-color: var(--linka); inset: 0 16% 0 0; border-radius: 0; }
+}
+html[data-vzhled="svetly"] .hero7 .nadpisek { color: inherit; }
+html[data-vzhled="svetly"] .tisk-scroll { border-top: 1px solid var(--linka); }

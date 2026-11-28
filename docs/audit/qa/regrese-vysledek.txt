@@ -1,0 +1,23 @@
+OK    synonymum nabíječka → powerbanka: Powerbanka 10 000 mAh
+OK    hrnek → termohrnek
+OK    black dogs: Kloubový pes Black Dogs | Figurka psa Black Dogs | Šála Black Dogs | Dres Black Dogs | Přívěsek ve tvaru dresu s číslem
+OK    prázdné hledání má hlášku
+OK    mega menu 3D tisk se otevře
+OK    rychlé přidání otevře košík
+OK    mikina vyžaduje velikost
+OK    Top 10 produktů první fáze
+OK    úvod: 6 scén s odkazy na produkty
+OK    oficiální logo v hlavičce
+OK    oblečení ve velikosti M: 1 produkt
+OK    zrušení filtrů → URL ?kat=obleceni
+OK    dres bez velikosti nejde do košíku
+OK    dres L v košíku
+OK    3 body „co umí“
+OK    tabulka parametrů
+OK    zájem z dotazníku na detailu
+OK    tabulka velikostí dresu má 5 řádků
+OK    galerie: fotky bez pozadí i s pozadím (3)
+OK    Balíkovna nabízí výdejní místa
+OK    výběr výdejního místa je vidět
+OK    plán: tabulka zájmu z dotazníku (13)
+JS chyby: žádné

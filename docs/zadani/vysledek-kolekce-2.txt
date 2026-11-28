@@ -1,0 +1,43 @@
+Codex pracuje v Auroře na pozadí: úkol „Codex: kolekce 2“ (id 7e17d6fc31), složka C:\Users\vojta\vste-eshop
+
+===== Codex: závěrečná zpráva =====
+Uložil jsem všech sedm renderů. U každého souboru jsem pomocí PIL ověřil formát **PNG RGBA**, rozměry **1024 × 1024 px** a plnou průhlednost všech čtyř rohů. Výrobky jsou celé, vycentrované a zabírají přibližně 82 % delšího rozměru plátna.
+
+| Výrobek | Uložený soubor |
+|---|---|
+| Černá kšiltovka | [img/raw/ksiltovka.png](C:/Users/vojta/vste-eshop/img/raw/ksiltovka.png) |
+| Vínová kšiltovka | [img/raw/ksiltovka-vinova.png](C:/Users/vojta/vste-eshop/img/raw/ksiltovka-vinova.png) |
+| Krémová kšiltovka | [img/raw/ksiltovka-kremova.png](C:/Users/vojta/vste-eshop/img/raw/ksiltovka-kremova.png) |
+| Režná taška | [img/raw/taska.png](C:/Users/vojta/vste-eshop/img/raw/taska.png) |
+| Černá taška | [img/raw/taska-cerna.png](C:/Users/vojta/vste-eshop/img/raw/taska-cerna.png) |
+| Startovací balíček | [img/raw/starterpack.png](C:/Users/vojta/vste-eshop/img/raw/starterpack.png) |
+| Černá powerbanka | [img/raw/powerbanka.png](C:/Users/vojta/vste-eshop/img/raw/powerbanka.png) |
+
+Při vizuální kontrole jsou loga oddělená od vln a jejich umístění odpovídá předlohám. Na kšiltovkách vede vlna od kšiltu k zadnímu pásku, na taškách prochází spodní třetinou od švu ke švu. Kartička v balíčku má čitelný nápis „Vítej na VŠTE“. V záběrech nejsou lidé ani části postavy.
+
+**Výhrady:** Barevné varianty drží stejný pohled. Naměřené krajní souřadnice jejich siluet se oproti hlavní barvě liší nejvýše o 2 px. Velikost log jsem posuzoval podle proporcí schválených předloh.
+
+Nové obrázky (21):
+C:\Users\vojta\.codex\generated_images\01a21c37-4eab-7140-ad4e-69e237ed0d65\exec-40c6d0b8-364a-4bad-9a7e-d3681fb5cd24.png
+C:\Users\vojta\.codex\generated_images\01a21c37-4d56-7083-a72a-8554a22b7911\exec-1894f83b-ab86-4446-91b7-9107264c2f93.png
+C:\Users\vojta\.codex\generated_images\01a21c37-4eab-7140-ad4e-69e237ed0d65\exec-f2605106-661d-4a81-a145-961216cad810.png
+C:\Users\vojta\.codex\generated_images\01a21c37-4d56-7083-a72a-8554a22b7911\exec-c17edb19-7928-44e6-a573-22f2233624b9.png
+C:\Users\vojta\.codex\generated_images\01a21c37-4eab-7140-ad4e-69e237ed0d65\exec-f8b561fb-ba07-48ab-8e89-ec7c96425151.png
+C:\Users\vojta\.codex\generated_images\01a21c37-4d56-7083-a72a-8554a22b7911\exec-4841985a-895c-419e-8f35-de2bc21e262f.png
+C:\Users\vojta\.codex\generated_images\01a21c37-4eab-7140-ad4e-69e237ed0d65\exec-7eca65e0-a927-4343-9156-35627588ed5d.png
+C:\Users\vojta\.codex\generated_images\01a21c37-4d56-7083-a72a-8554a22b7911\exec-952c75c0-ed17-42aa-94bb-155e09e0aafd.png
+C:\Users\vojta\.codex\generated_images\01a21c37-4eab-7140-ad4e-69e237ed0d65\exec-8b369363-8550-4187-ac82-17f86dfed21c.png
+C:\Users\vojta\.codex\generated_images\01a21c37-4d56-7083-a72a-8554a22b7911\exec-50a3e51f-4a29-4fbc-bcb6-8677af4dd199.png
+C:\Users\vojta\.codex\generated_images\01a21c37-4eab-7140-ad4e-69e237ed0d65\exec-4703aa78-0833-4e79-b574-62baff076993.png
+C:\Users\vojta\.codex\generated_images\01a21c37-4d56-7083-a72a-8554a22b7911\exec-40588c4b-069d-4ec9-8ae1-477be2793a3b.png
+C:\Users\vojta\.codex\generated_images\01a21c37-4eab-7140-ad4e-69e237ed0d65\exec-460a81c7-669f-4600-a868-e89898e0f63a.png
+C:\Users\vojta\.codex\generated_images\01a21c37-4d56-7083-a72a-8554a22b7911\exec-7859c4f8-12ba-47ca-b6bf-f974e446bbcf.png
+C:\Users\vojta\.codex\generated_images\01a21c37-4eab-7140-ad4e-69e237ed0d65\ksiltovka.png
+C:\Users\vojta\.codex\generated_images\01a21c37-4eab-7140-ad4e-69e237ed0d65\ksiltovka-vinova.png
+C:\Users\vojta\.codex\generated_images\01a21c37-4eab-7140-ad4e-69e237ed0d65\ksiltovka-kremova.png
+C:\Users\vojta\.codex\generated_images\01a21c37-4eab-7140-ad4e-69e237ed0d65\taska.png
+C:\Users\vojta\.codex\generated_images\01a21c37-4eab-7140-ad4e-69e237ed0d65\taska-cerna.png
+C:\Users\vojta\.codex\generated_images\01a21c37-4eab-7140-ad4e-69e237ed0d65\starterpack.png
+C:\Users\vojta\.codex\generated_images\01a21c37-4eab-7140-ad4e-69e237ed0d65\powerbanka.png
+
+Okno Codexu zavřeno (konverzace zůstává v Auroře v Chatu u projektu).

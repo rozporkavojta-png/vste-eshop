@@ -1,0 +1,4517 @@
+[
+ {
+  "name": "index-1-zacatek",
+  "w": 375,
+  "sw": 375,
+  "header": [
+   0,
+   0,
+   375,
+   117
+  ],
+  "outside": [
+   "IMG.akt",
+   "IMG.po",
+   "DIV.scena-text",
+   "DIV.scena-produkt otocka",
+   "DIV.otocka-vnitrek",
+   "IMG.",
+   "IMG.zada",
+   "A.zprava",
+   "SPAN."
+  ],
+  "small": [
+   "SPAN.nadpisek",
+   "SPAN.odznak top",
+   "SPAN.pod",
+   "SPAN.odznak predobj",
+   "SPAN.odznak novinka",
+   "H4."
+  ],
+  "touch": [
+   "A.logo",
+   "INPUT.",
+   "A.ikona-tl",
+   "BUTTON.kosik-tl",
+   "BUTTON.ikona-tl menu-tl",
+   "BUTTON.",
+   "A.",
+   "BUTTON.oblibene-tl",
+   "A.akt"
+  ]
+ },
+ {
+  "name": "index-1-stred",
+  "w": 375,
+  "sw": 375,
+  "header": [
+   0,
+   0,
+   375,
+   117
+  ],
+  "outside": [
+   "IMG.akt",
+   "IMG.po",
+   "DIV.scena-text",
+   "DIV.scena-produkt otocka",
+   "DIV.otocka-vnitrek",
+   "IMG.",
+   "IMG.zada",
+   "A.zprava",
+   "SPAN."
+  ],
+  "small": [
+   "SPAN.nadpisek",
+   "SPAN.odznak top",
+   "SPAN.pod",
+   "SPAN.odznak predobj",
+   "SPAN.odznak novinka",
+   "H4."
+  ],
+  "touch": [
+   "A.logo",
+   "INPUT.",
+   "A.ikona-tl",
+   "BUTTON.kosik-tl",
+   "BUTTON.ikona-tl menu-tl",
+   "BUTTON.",
+   "A.",
+   "BUTTON.oblibene-tl",
+   "A.akt"
+  ]
+ },
+ {
+  "name": "index-1-konec",
+  "w": 375,
+  "sw": 375,
+  "header": [
+   0,
+   0,
+   375,
+   117
+  ],
+  "outside": [
+   "IMG.po",
+   "IMG.akt",
+   "DIV.scena-text",
+   "DIV.scena-produkt otocka",
+   "DIV.otocka-vnitrek",
+   "IMG.",
+   "IMG.zada",
+   "A.zprava",
+   "SPAN."
+  ],
+  "small": [
+   "SPAN.nadpisek",
+   "SPAN.odznak top",
+   "SPAN.pod",
+   "SPAN.odznak predobj",
+   "SPAN.odznak novinka",
+   "H4."
+  ],
+  "touch": [
+   "A.logo",
+   "INPUT.",
+   "A.ikona-tl",
+   "BUTTON.kosik-tl",
+   "BUTTON.ikona-tl menu-tl",
+   "BUTTON.",
+   "A.",
+   "BUTTON.oblibene-tl",
+   "A.akt"
+  ]
+ },
+ {
+  "name": "index-2-zacatek",
+  "w": 375,
+  "sw": 375,
+  "header": [
+   0,
+   0,
+   375,
+   117
+  ],
+  "outside": [
+   "IMG.po",
+   "IMG.akt",
+   "DIV.scena-text",
+   "DIV.scena-produkt otocka",
+   "DIV.otocka-vnitrek",
+   "IMG.",
+   "IMG.zada",
+   "A.zprava",
+   "SPAN."
+  ],
+  "small": [
+   "SPAN.nadpisek",
+   "SPAN.odznak top",
+   "SPAN.pod",
+   "SPAN.odznak predobj",
+   "SPAN.odznak novinka",
+   "H4."
+  ],
+  "touch": [
+   "A.logo",
+   "INPUT.",
+   "A.ikona-tl",
+   "BUTTON.kosik-tl",
+   "BUTTON.ikona-tl menu-tl",
+   "BUTTON.",
+   "A.",
+   "BUTTON.oblibene-tl",
+   "A.akt"
+  ]
+ },
+ {
+  "name": "index-2-stred",
+  "w": 375,
+  "sw": 375,
+  "header": [
+   0,
+   0,
+   375,
+   117
+  ],
+  "outside": [
+   "IMG.po",
+   "IMG.akt",
+   "DIV.scena-text",
+   "DIV.scena-produkt otocka",
+   "IMG.",
+   "A.zprava",
+   "SPAN."
+  ],
+  "small": [
+   "SPAN.nadpisek",
+   "SPAN.odznak top",
+   "SPAN.pod",
+   "SPAN.odznak predobj",
+   "SPAN.odznak novinka",
+   "H4."
+  ],
+  "touch": [
+   "A.logo",
+   "INPUT.",
+   "A.ikona-tl",
+   "BUTTON.kosik-tl",
+   "BUTTON.ikona-tl menu-tl",
+   "BUTTON.",
+   "A.",
+   "BUTTON.oblibene-tl",
+   "A.akt"
+  ]
+ },
+ {
+  "name": "index-2-konec",
+  "w": 375,
+  "sw": 375,
+  "header": [
+   0,
+   0,
+   375,
+   117
+  ],
+  "outside": [
+   "IMG.po",
+   "IMG.akt",
+   "DIV.scena-text",
+   "DIV.scena-produkt otocka",
+   "DIV.otocka-vnitrek",
+   "IMG.",
+   "IMG.zada",
+   "A.zprava",
+   "SPAN."
+  ],
+  "small": [
+   "SPAN.nadpisek",
+   "SPAN.odznak top",
+   "SPAN.pod",
+   "SPAN.odznak predobj",
+   "SPAN.odznak novinka",
+   "H4."
+  ],
+  "touch": [
+   "A.logo",
+   "INPUT.",
+   "A.ikona-tl",
+   "BUTTON.kosik-tl",
+   "BUTTON.ikona-tl menu-tl",
+   "BUTTON.",
+   "A.",
+   "BUTTON.oblibene-tl",
+   "A.akt"
+  ]
+ },
+ {
+  "name": "index-3-zacatek",
+  "w": 375,
+  "sw": 375,
+  "header": [
+   0,
+   0,
+   375,
+   117
+  ],
+  "outside": [
+   "IMG.po",
+   "IMG.akt",
+   "DIV.scena-text",
+   "DIV.scena-produkt otocka",
+   "DIV.otocka-vnitrek",
+   "IMG.",
+   "IMG.zada",
+   "A.zprava",
+   "SPAN."
+  ],
+  "small": [
+   "SPAN.nadpisek",
+   "SPAN.odznak top",
+   "SPAN.pod",
+   "SPAN.odznak predobj",
+   "SPAN.odznak novinka",
+   "H4."
+  ],
+  "touch": [
+   "A.logo",
+   "INPUT.",
+   "A.ikona-tl",
+   "BUTTON.kosik-tl",
+   "BUTTON.ikona-tl menu-tl",
+   "BUTTON.",
+   "A.",
+   "BUTTON.oblibene-tl",
+   "A.akt"
+  ]
+ },
+ {
+  "name": "index-3-stred",
+  "w": 375,
+  "sw": 375,
+  "header": [
+   0,
+   0,
+   375,
+   117
+  ],
+  "outside": [
+   "IMG.po",
+   "IMG.akt",
+   "DIV.scena-text",
+   "DIV.scena-produkt otocka",
+   "DIV.otocka-vnitrek",
+   "IMG.",
+   "IMG.zada",
+   "IMG.druhy",
+   "A.zprava",
+   "SPAN."
+  ],
+  "small": [
+   "SPAN.nadpisek",
+   "SPAN.odznak top",
+   "SPAN.pod",
+   "SPAN.odznak predobj",
+   "SPAN.odznak novinka",
+   "H4."
+  ],
+  "touch": [
+   "A.logo",
+   "INPUT.",
+   "A.ikona-tl",
+   "BUTTON.kosik-tl",
+   "BUTTON.ikona-tl menu-tl",
+   "BUTTON.",
+   "A.",
+   "BUTTON.oblibene-tl",
+   "A.akt"
+  ]
+ },
+ {
+  "name": "index-3-konec",
+  "w": 375,
+  "sw": 375,
+  "header": [
+   0,
+   0,
+   375,
+   117
+  ],
+  "outside": [
+   "IMG.po",
+   "IMG.akt",
+   "DIV.scena-text",
+   "DIV.scena-produkt otocka",
+   "DIV.otocka-vnitrek",
+   "IMG.",
+   "IMG.zada",
+   "A.zprava",
+   "SPAN."
+  ],
+  "small": [
+   "SPAN.nadpisek",
+   "SPAN.odznak top",
+   "SPAN.pod",
+   "SPAN.odznak predobj",
+   "SPAN.odznak novinka",
+   "H4."
+  ],
+  "touch": [
+   "A.logo",
+   "INPUT.",
+   "A.ikona-tl",
+   "BUTTON.kosik-tl",
+   "BUTTON.ikona-tl menu-tl",
+   "BUTTON.",
+   "A.",
+   "BUTTON.oblibene-tl",
+   "A.akt"
+  ]
+ },
+ {
+  "name": "index-4-zacatek",
+  "w": 375,
+  "sw": 375,
+  "header": [
+   0,
+   0,
+   375,
+   117
+  ],
+  "outside": [
+   "IMG.po",
+   "IMG.akt",
+   "DIV.scena-text",
+   "DIV.scena-produkt otocka",
+   "DIV.otocka-vnitrek",
+   "IMG.",
+   "IMG.zada",
+   "A.zprava",
+   "SPAN."
+  ],
+  "small": [
+   "SPAN.nadpisek",
+   "SPAN.odznak top",
+   "SPAN.pod",
+   "SPAN.odznak predobj",
+   "SPAN.odznak novinka",
+   "H4."
+  ],
+  "touch": [
+   "A.logo",
+   "INPUT.",
+   "A.ikona-tl",
+   "BUTTON.kosik-tl",
+   "BUTTON.ikona-tl menu-tl",
+   "BUTTON.",
+   "A.",
+   "BUTTON.oblibene-tl",
+   "A.akt"
+  ]
+ },
+ {
+  "name": "index-4-stred",
+  "w": 375,
+  "sw": 375,
+  "header": [
+   0,
+   0,
+   375,
+   117
+  ],
+  "outside": [
+   "IMG.po",
+   "IMG.akt",
+   "DIV.scena-text",
+   "DIV.scena-produkt otocka",
+   "DIV.otocka-vnitrek",
+   "IMG.",
+   "IMG.zada",
+   "A.zprava",
+   "SPAN."
+  ],
+  "small": [
+   "SPAN.nadpisek",
+   "SPAN.odznak top",
+   "SPAN.pod",
+   "SPAN.odznak predobj",
+   "SPAN.odznak novinka",
+   "H4."
+  ],
+  "touch": [
+   "A.logo",
+   "INPUT.",
+   "A.ikona-tl",
+   "BUTTON.kosik-tl",
+   "BUTTON.ikona-tl menu-tl",
+   "BUTTON.",
+   "A.",
+   "BUTTON.oblibene-tl",
+   "A.akt"
+  ]
+ },
+ {
+  "name": "index-4-konec",
+  "w": 375,
+  "sw": 375,
+  "header": [
+   0,
+   0,
+   375,
+   117
+  ],
+  "outside": [
+   "IMG.po",
+   "IMG.akt",
+   "DIV.scena-text",
+   "DIV.scena-produkt otocka",
+   "DIV.otocka-vnitrek",
+   "IMG.",
+   "IMG.zada",
+   "A.zprava",
+   "SPAN."
+  ],
+  "small": [
+   "SPAN.nadpisek",
+   "SPAN.odznak top",
+   "SPAN.pod",
+   "SPAN.odznak predobj",
+   "SPAN.odznak novinka",
+   "H4."
+  ],
+  "touch": [
+   "A.logo",
+   "INPUT.",
+   "A.ikona-tl",
+   "BUTTON.kosik-tl",
+   "BUTTON.ikona-tl menu-tl",
+   "BUTTON.",
+   "A.",
+   "BUTTON.oblibene-tl",
+   "A.akt"
+  ]
+ },
+ {
+  "name": "index-5-zacatek",
+  "w": 375,
+  "sw": 375,
+  "header": [
+   0,
+   0,
+   375,
+   117
+  ],
+  "outside": [
+   "IMG.po",
+   "IMG.akt",
+   "DIV.scena-text",
+   "DIV.scena-produkt otocka",
+   "DIV.otocka-vnitrek",
+   "IMG.",
+   "IMG.zada",
+   "A.zprava",
+   "SPAN."
+  ],
+  "small": [
+   "SPAN.nadpisek",
+   "SPAN.odznak top",
+   "SPAN.pod",
+   "SPAN.odznak predobj",
+   "SPAN.odznak novinka",
+   "H4."
+  ],
+  "touch": [
+   "A.logo",
+   "INPUT.",
+   "A.ikona-tl",
+   "BUTTON.kosik-tl",
+   "BUTTON.ikona-tl menu-tl",
+   "BUTTON.",
+   "A.",
+   "BUTTON.oblibene-tl",
+   "A.akt"
+  ]
+ },
+ {
+  "name": "index-5-stred",
+  "w": 375,
+  "sw": 375,
+  "header": [
+   0,
+   0,
+   375,
+   117
+  ],
+  "outside": [
+   "IMG.po",
+   "IMG.akt",
+   "DIV.scena-text",
+   "DIV.scena-produkt otocka",
+   "DIV.otocka-vnitrek",
+   "IMG.",
+   "IMG.zada",
+   "A.zprava"
+  ],
+  "small": [
+   "SPAN.nadpisek",
+   "SPAN.odznak top",
+   "SPAN.pod",
+   "SPAN.odznak predobj",
+   "SPAN.odznak novinka",
+   "H4."
+  ],
+  "touch": [
+   "A.logo",
+   "INPUT.",
+   "A.ikona-tl",
+   "BUTTON.kosik-tl",
+   "BUTTON.ikona-tl menu-tl",
+   "BUTTON.",
+   "A.",
+   "BUTTON.oblibene-tl",
+   "A.akt"
+  ]
+ },
+ {
+  "name": "index-5-konec",
+  "w": 375,
+  "sw": 375,
+  "header": [
+   0,
+   0,
+   375,
+   117
+  ],
+  "outside": [
+   "IMG.po",
+   "IMG.akt",
+   "DIV.scena-text",
+   "DIV.scena-produkt otocka",
+   "DIV.otocka-vnitrek",
+   "IMG.",
+   "IMG.zada"
+  ],
+  "small": [
+   "SPAN.nadpisek",
+   "SPAN.odznak top",
+   "SPAN.pod",
+   "SPAN.odznak predobj",
+   "SPAN.odznak novinka",
+   "H4."
+  ],
+  "touch": [
+   "A.logo",
+   "INPUT.",
+   "A.ikona-tl",
+   "BUTTON.kosik-tl",
+   "BUTTON.ikona-tl menu-tl",
+   "BUTTON.",
+   "A.",
+   "BUTTON.oblibene-tl",
+   "A.akt"
+  ]
+ },
+ {
+  "name": "index-6-zacatek",
+  "w": 375,
+  "sw": 375,
+  "header": [
+   0,
+   0,
+   375,
+   117
+  ],
+  "outside": [
+   "IMG.po",
+   "IMG.akt",
+   "DIV.scena-text",
+   "DIV.scena-produkt otocka",
+   "DIV.otocka-vnitrek",
+   "IMG.",
+   "IMG.zada"
+  ],
+  "small": [
+   "SPAN.nadpisek",
+   "SPAN.odznak top",
+   "SPAN.pod",
+   "SPAN.odznak predobj",
+   "SPAN.odznak novinka",
+   "H4."
+  ],
+  "touch": [
+   "A.logo",
+   "INPUT.",
+   "A.ikona-tl",
+   "BUTTON.kosik-tl",
+   "BUTTON.ikona-tl menu-tl",
+   "BUTTON.",
+   "A.",
+   "BUTTON.oblibene-tl",
+   "A.akt"
+  ]
+ },
+ {
+  "name": "index-6-stred",
+  "w": 375,
+  "sw": 375,
+  "header": [
+   0,
+   0,
+   375,
+   117
+  ],
+  "outside": [
+   "IMG.po",
+   "IMG.akt",
+   "DIV.scena-text",
+   "DIV.scena-produkt otocka",
+   "DIV.otocka-vnitrek",
+   "IMG.",
+   "IMG.zada"
+  ],
+  "small": [
+   "SPAN.nadpisek",
+   "SPAN.odznak top",
+   "SPAN.pod",
+   "SPAN.odznak predobj",
+   "SPAN.odznak novinka",
+   "H4."
+  ],
+  "touch": [
+   "A.logo",
+   "INPUT.",
+   "A.ikona-tl",
+   "BUTTON.kosik-tl",
+   "BUTTON.ikona-tl menu-tl",
+   "BUTTON.",
+   "A.",
+   "BUTTON.oblibene-tl",
+   "A.akt"
+  ]
+ },
+ {
+  "name": "index-6-konec",
+  "w": 375,
+  "sw": 375,
+  "header": [
+   0,
+   0,
+   375,
+   117
+  ],
+  "outside": [
+   "IMG.po",
+   "IMG.akt",
+   "DIV.scena-text",
+   "DIV.scena-produkt otocka",
+   "DIV.otocka-vnitrek",
+   "IMG.",
+   "IMG.zada"
+  ],
+  "small": [
+   "SPAN.nadpisek",
+   "SPAN.odznak top",
+   "SPAN.pod",
+   "SPAN.odznak predobj",
+   "SPAN.odznak novinka",
+   "H4."
+  ],
+  "touch": [
+   "A.logo",
+   "INPUT.",
+   "A.ikona-tl",
+   "BUTTON.kosik-tl",
+   "BUTTON.ikona-tl menu-tl",
+   "BUTTON.",
+   "A.",
+   "BUTTON.oblibene-tl",
+   "A.akt"
+  ]
+ },
+ {
+  "name": "index-mrizka-1",
+  "w": 375,
+  "sw": 375,
+  "header": [
+   0,
+   0,
+   375,
+   117
+  ],
+  "outside": [
+   "IMG.po",
+   "IMG.akt",
+   "DIV.scena-text",
+   "DIV.scena-produkt otocka",
+   "DIV.otocka-vnitrek",
+   "IMG.",
+   "IMG.zada"
+  ],
+  "small": [
+   "SPAN.nadpisek",
+   "SPAN.odznak top",
+   "SPAN.pod",
+   "SPAN.odznak predobj",
+   "SPAN.odznak novinka",
+   "H4."
+  ],
+  "touch": [
+   "A.logo",
+   "INPUT.",
+   "A.ikona-tl",
+   "BUTTON.kosik-tl",
+   "BUTTON.ikona-tl menu-tl",
+   "BUTTON.",
+   "A.",
+   "BUTTON.oblibene-tl"
+  ]
+ },
+ {
+  "name": "index-mrizka-2",
+  "w": 375,
+  "sw": 375,
+  "header": [
+   0,
+   0,
+   375,
+   117
+  ],
+  "outside": [
+   "IMG.po",
+   "IMG.akt",
+   "DIV.scena-text",
+   "DIV.scena-produkt otocka",
+   "DIV.otocka-vnitrek",
+   "IMG.",
+   "IMG.zada"
+  ],
+  "small": [
+   "SPAN.nadpisek",
+   "SPAN.odznak top",
+   "SPAN.pod",
+   "SPAN.odznak predobj",
+   "SPAN.odznak novinka",
+   "H4."
+  ],
+  "touch": [
+   "A.logo",
+   "INPUT.",
+   "A.ikona-tl",
+   "BUTTON.kosik-tl",
+   "BUTTON.ikona-tl menu-tl",
+   "BUTTON.",
+   "A.",
+   "BUTTON.oblibene-tl"
+  ]
+ },
+ {
+  "name": "katalog",
+  "w": 375,
+  "sw": 375,
+  "header": [
+   0,
+   60,
+   375,
+   117
+  ],
+  "outside": [],
+  "small": [
+   "SPAN.",
+   "SPAN.odznak top",
+   "SPAN.pod",
+   "SPAN.odznak predobj",
+   "SPAN.odznak",
+   "SPAN.odznak novinka",
+   "H4."
+  ],
+  "touch": [
+   "A.logo",
+   "INPUT.",
+   "A.ikona-tl",
+   "BUTTON.kosik-tl",
+   "BUTTON.ikona-tl menu-tl",
+   "A.",
+   "A.chip",
+   "BUTTON.tl tl-obrys",
+   "BUTTON.chip",
+   "SELECT.",
+   "BUTTON.oblibene-tl"
+  ]
+ },
+ {
+  "name": "filtry",
+  "w": 375,
+  "sw": 375,
+  "header": [
+   0,
+   60,
+   375,
+   117
+  ],
+  "outside": [
+   "FIELDSET.fset",
+   "LEGEND.",
+   "DIV.nas-chipy",
+   "DIV.cena-pole",
+   "LABEL.pole",
+   "INPUT."
+  ],
+  "small": [
+   "SPAN.",
+   "SPAN.odznak top",
+   "SPAN.pod",
+   "SPAN.odznak predobj",
+   "SPAN.odznak",
+   "SPAN.odznak novinka",
+   "H4."
+  ],
+  "touch": [
+   "A.logo",
+   "INPUT.",
+   "A.ikona-tl",
+   "BUTTON.kosik-tl",
+   "BUTTON.ikona-tl menu-tl",
+   "A.",
+   "A.chip",
+   "BUTTON.tl tl-obrys",
+   "BUTTON.chip",
+   "SELECT.",
+   "BUTTON.oblibene-tl",
+   "BUTTON.ikona-tl",
+   "A.volba-radek"
+  ]
+ },
+ {
+  "name": "supl",
+  "w": 375,
+  "sw": 375,
+  "header": [
+   0,
+   60,
+   375,
+   117
+  ],
+  "outside": [],
+  "small": [
+   "SPAN.",
+   "SPAN.odznak top",
+   "SPAN.pod",
+   "SPAN.odznak predobj",
+   "SPAN.odznak",
+   "SPAN.odznak novinka",
+   "H4."
+  ],
+  "touch": [
+   "A.logo",
+   "INPUT.",
+   "A.ikona-tl",
+   "BUTTON.kosik-tl",
+   "BUTTON.ikona-tl menu-tl",
+   "BUTTON.ikona-tl",
+   "A.",
+   "A.chip",
+   "BUTTON.tl tl-obrys",
+   "BUTTON.chip",
+   "SELECT.",
+   "BUTTON.oblibene-tl"
+  ]
+ },
+ {
+  "name": "hledani",
+  "w": 375,
+  "sw": 375,
+  "header": [
+   0,
+   60,
+   375,
+   117
+  ],
+  "outside": [],
+  "small": [
+   "SPAN.",
+   "SPAN.popisek",
+   "SPAN.odznak top",
+   "SPAN.pod",
+   "SPAN.odznak predobj",
+   "SPAN.odznak",
+   "SPAN.odznak novinka",
+   "H4."
+  ],
+  "touch": [
+   "A.logo",
+   "INPUT.",
+   "BUTTON.smazat",
+   "A.chip",
+   "A.ikona-tl",
+   "BUTTON.kosik-tl",
+   "BUTTON.ikona-tl menu-tl",
+   "A.",
+   "BUTTON.tl tl-obrys",
+   "BUTTON.chip",
+   "SELECT.",
+   "BUTTON.oblibene-tl"
+  ]
+ },
+ {
+  "name": "menu",
+  "w": 375,
+  "sw": 375,
+  "header": [
+   0,
+   60,
+   375,
+   117
+  ],
+  "outside": [],
+  "small": [
+   "SPAN.",
+   "SPAN.odznak top",
+   "SPAN.pod",
+   "SPAN.odznak predobj",
+   "SPAN.odznak",
+   "SPAN.odznak novinka",
+   "H4."
+  ],
+  "touch": [
+   "A.logo",
+   "INPUT.",
+   "BUTTON.smazat",
+   "A.ikona-tl",
+   "BUTTON.kosik-tl",
+   "BUTTON.ikona-tl menu-tl",
+   "A.",
+   "A.chip",
+   "BUTTON.tl tl-obrys",
+   "BUTTON.chip",
+   "SELECT.",
+   "BUTTON.oblibene-tl"
+  ]
+ },
+ {
+  "name": "kategorie",
+  "w": 375,
+  "sw": 375,
+  "header": [
+   0,
+   60,
+   375,
+   117
+  ],
+  "outside": [],
+  "small": [
+   "SPAN.",
+   "SPAN.odznak top",
+   "SPAN.pod",
+   "H4."
+  ],
+  "touch": [
+   "A.logo",
+   "INPUT.",
+   "A.ikona-tl",
+   "BUTTON.kosik-tl",
+   "BUTTON.ikona-tl menu-tl",
+   "A.",
+   "BUTTON.chip aktivni",
+   "BUTTON.chip",
+   "BUTTON.tl tl-obrys",
+   "SELECT.",
+   "BUTTON.oblibene-tl"
+  ]
+ },
+ {
+  "name": "katalog-tisk3d",
+  "w": 375,
+  "sw": 375,
+  "header": [
+   0,
+   60,
+   375,
+   117
+  ],
+  "outside": [],
+  "small": [
+   "SPAN.",
+   "SPAN.odznak",
+   "SPAN.pod",
+   "SPAN.odznak novinka",
+   "H4."
+  ],
+  "touch": [
+   "A.logo",
+   "INPUT.",
+   "A.ikona-tl",
+   "BUTTON.kosik-tl",
+   "BUTTON.ikona-tl menu-tl",
+   "A.",
+   "BUTTON.chip aktivni",
+   "BUTTON.chip",
+   "BUTTON.tl tl-obrys",
+   "SELECT.",
+   "BUTTON.oblibene-tl"
+  ]
+ },
+ {
+  "name": "katalog-obleceni",
+  "w": 375,
+  "sw": 375,
+  "header": [
+   0,
+   60,
+   375,
+   117
+  ],
+  "outside": [],
+  "small": [
+   "SPAN.",
+   "SPAN.odznak top",
+   "SPAN.pod",
+   "H4."
+  ],
+  "touch": [
+   "A.logo",
+   "INPUT.",
+   "A.ikona-tl",
+   "BUTTON.kosik-tl",
+   "BUTTON.ikona-tl menu-tl",
+   "A.",
+   "BUTTON.chip aktivni",
+   "BUTTON.chip",
+   "BUTTON.tl tl-obrys",
+   "SELECT.",
+   "BUTTON.oblibene-tl"
+  ]
+ },
+ {
+  "name": "mikina",
+  "w": 375,
+  "sw": 375,
+  "header": [
+   0,
+   60,
+   375,
+   117
+  ],
+  "outside": [],
+  "small": [
+   "SPAN.",
+   "A.",
+   "P.galerie-pozn",
+   "BUTTON.text-odkaz maly",
+   "SPAN.pod",
+   "SPAN.odznak top",
+   "H4."
+  ],
+  "touch": [
+   "A.logo",
+   "INPUT.",
+   "A.ikona-tl",
+   "BUTTON.kosik-tl",
+   "BUTTON.ikona-tl menu-tl",
+   "A.",
+   "BUTTON.chip",
+   "BUTTON.text-odkaz maly",
+   "BUTTON.oblibene-tl"
+  ]
+ },
+ {
+  "name": "velikosti",
+  "w": 375,
+  "sw": 375,
+  "header": [
+   0,
+   0,
+   375,
+   117
+  ],
+  "outside": [
+   "TABLE.",
+   "THEAD.",
+   "TR.",
+   "TH.",
+   "TBODY.",
+   "TD.cislo"
+  ],
+  "small": [
+   "SPAN.",
+   "A.",
+   "P.galerie-pozn",
+   "BUTTON.text-odkaz maly",
+   "SPAN.pod",
+   "SPAN.odznak top",
+   "TH.",
+   "H4."
+  ],
+  "touch": [
+   "A.logo",
+   "INPUT.",
+   "A.ikona-tl",
+   "BUTTON.kosik-tl",
+   "BUTTON.ikona-tl menu-tl",
+   "A.",
+   "BUTTON.chip",
+   "BUTTON.text-odkaz maly",
+   "BUTTON.oblibene-tl"
+  ]
+ },
+ {
+  "name": "dres-black-dogs",
+  "w": 375,
+  "sw": 375,
+  "header": [
+   0,
+   60,
+   375,
+   117
+  ],
+  "outside": [],
+  "small": [
+   "SPAN.",
+   "A.",
+   "P.galerie-pozn",
+   "BUTTON.text-odkaz maly",
+   "SPAN.odznak predobj",
+   "SPAN.pod",
+   "SPAN.odznak novinka",
+   "SPAN.odznak top",
+   "H4."
+  ],
+  "touch": [
+   "A.logo",
+   "INPUT.",
+   "A.ikona-tl",
+   "BUTTON.kosik-tl",
+   "BUTTON.ikona-tl menu-tl",
+   "A.",
+   "BUTTON.text-odkaz maly",
+   "BUTTON.chip",
+   "BUTTON.oblibene-tl"
+  ]
+ },
+ {
+  "name": "organizer",
+  "w": 375,
+  "sw": 375,
+  "header": [
+   0,
+   60,
+   375,
+   117
+  ],
+  "outside": [],
+  "small": [
+   "SPAN.",
+   "A.",
+   "P.galerie-pozn",
+   "SPAN.odznak",
+   "SPAN.pod",
+   "H4."
+  ],
+  "touch": [
+   "A.logo",
+   "INPUT.",
+   "A.ikona-tl",
+   "BUTTON.kosik-tl",
+   "BUTTON.ikona-tl menu-tl",
+   "A.",
+   "BUTTON.chip",
+   "BUTTON.oblibene-tl"
+  ]
+ },
+ {
+  "name": "kosik-prazdny",
+  "w": 375,
+  "sw": 375,
+  "header": [
+   0,
+   60,
+   375,
+   117
+  ],
+  "outside": [],
+  "small": [
+   "SPAN.",
+   "H4."
+  ],
+  "touch": [
+   "A.logo",
+   "INPUT.",
+   "A.ikona-tl",
+   "BUTTON.kosik-tl",
+   "BUTTON.ikona-tl menu-tl",
+   "A."
+  ]
+ },
+ {
+  "name": "kosik-plny",
+  "w": 375,
+  "sw": 375,
+  "header": [
+   0,
+   60,
+   375,
+   117
+  ],
+  "outside": [],
+  "small": [
+   "SPAN.",
+   "H4."
+  ],
+  "touch": [
+   "A.logo",
+   "INPUT.",
+   "A.ikona-tl",
+   "BUTTON.kosik-tl",
+   "BUTTON.ikona-tl menu-tl",
+   "A."
+  ]
+ },
+ {
+  "name": "sluzby",
+  "w": 375,
+  "sw": 375,
+  "header": [
+   0,
+   60,
+   375,
+   117
+  ],
+  "outside": [],
+  "small": [
+   "SPAN.",
+   "SPAN.odznak",
+   "H4."
+  ],
+  "touch": [
+   "A.logo",
+   "INPUT.",
+   "A.ikona-tl",
+   "BUTTON.kosik-tl",
+   "BUTTON.ikona-tl menu-tl",
+   "A."
+  ]
+ },
+ {
+  "name": "o-nas",
+  "w": 375,
+  "sw": 375,
+  "header": [
+   0,
+   60,
+   375,
+   117
+  ],
+  "outside": [
+   "TABLE.dodavatele",
+   "THEAD.",
+   "TR.",
+   "TH.",
+   "TBODY.",
+   "TD.",
+   "SPAN.odznak"
+  ],
+  "small": [
+   "SPAN.",
+   "SPAN.odznak",
+   "H4."
+  ],
+  "touch": [
+   "A.logo",
+   "INPUT.",
+   "A.ikona-tl",
+   "BUTTON.kosik-tl",
+   "BUTTON.ikona-tl menu-tl",
+   "A."
+  ]
+ },
+ {
+  "name": "plan",
+  "w": 375,
+  "sw": 375,
+  "header": [
+   0,
+   60,
+   375,
+   117
+  ],
+  "outside": [
+   "TABLE.",
+   "THEAD.",
+   "TR.",
+   "TH.cislo",
+   "TBODY.",
+   "TD.cislo",
+   "DIV.marze-pruh",
+   "DIV."
+  ],
+  "small": [
+   "SPAN.",
+   "SPAN.popisek",
+   "TH.",
+   "TH.cislo",
+   "H4."
+  ],
+  "touch": [
+   "A.logo",
+   "INPUT.",
+   "A.ikona-tl",
+   "BUTTON.kosik-tl",
+   "BUTTON.ikona-tl menu-tl",
+   "A."
+  ]
+ },
+ {
+  "name": "index-1-zacatek",
+  "w": 768,
+  "sw": 768,
+  "header": [
+   0,
+   0,
+   768,
+   117
+  ],
+  "outside": [
+   "IMG.po",
+   "A.zprava",
+   "IMG.",
+   "SPAN."
+  ],
+  "small": [
+   "SPAN.nadpisek",
+   "SPAN.odznak top",
+   "SPAN.pod",
+   "SPAN.odznak predobj",
+   "SPAN.odznak novinka",
+   "H4."
+  ],
+  "touch": [
+   "A.logo",
+   "INPUT.",
+   "A.ikona-tl",
+   "BUTTON.kosik-tl",
+   "BUTTON.ikona-tl menu-tl",
+   "BUTTON.",
+   "A.",
+   "BUTTON.oblibene-tl",
+   "A.akt"
+  ]
+ },
+ {
+  "name": "index-1-stred",
+  "w": 768,
+  "sw": 768,
+  "header": [
+   0,
+   0,
+   768,
+   117
+  ],
+  "outside": [
+   "A.zprava",
+   "IMG.",
+   "SPAN."
+  ],
+  "small": [
+   "SPAN.nadpisek",
+   "SPAN.odznak top",
+   "SPAN.pod",
+   "SPAN.odznak predobj",
+   "SPAN.odznak novinka",
+   "H4."
+  ],
+  "touch": [
+   "A.logo",
+   "INPUT.",
+   "A.ikona-tl",
+   "BUTTON.kosik-tl",
+   "BUTTON.ikona-tl menu-tl",
+   "BUTTON.",
+   "A.",
+   "BUTTON.oblibene-tl",
+   "A.akt"
+  ]
+ },
+ {
+  "name": "index-1-konec",
+  "w": 768,
+  "sw": 768,
+  "header": [
+   0,
+   0,
+   768,
+   117
+  ],
+  "outside": [
+   "A.zprava",
+   "IMG.",
+   "SPAN."
+  ],
+  "small": [
+   "SPAN.nadpisek",
+   "SPAN.odznak top",
+   "SPAN.pod",
+   "SPAN.odznak predobj",
+   "SPAN.odznak novinka",
+   "H4."
+  ],
+  "touch": [
+   "A.logo",
+   "INPUT.",
+   "A.ikona-tl",
+   "BUTTON.kosik-tl",
+   "BUTTON.ikona-tl menu-tl",
+   "BUTTON.",
+   "A.",
+   "BUTTON.oblibene-tl",
+   "A.akt"
+  ]
+ },
+ {
+  "name": "index-2-zacatek",
+  "w": 768,
+  "sw": 768,
+  "header": [
+   0,
+   0,
+   768,
+   117
+  ],
+  "outside": [
+   "IMG.po",
+   "A.zprava",
+   "IMG.",
+   "SPAN."
+  ],
+  "small": [
+   "SPAN.nadpisek",
+   "SPAN.odznak top",
+   "SPAN.pod",
+   "SPAN.odznak predobj",
+   "SPAN.odznak novinka",
+   "H4."
+  ],
+  "touch": [
+   "A.logo",
+   "INPUT.",
+   "A.ikona-tl",
+   "BUTTON.kosik-tl",
+   "BUTTON.ikona-tl menu-tl",
+   "BUTTON.",
+   "A.",
+   "BUTTON.oblibene-tl",
+   "A.akt"
+  ]
+ },
+ {
+  "name": "index-2-stred",
+  "w": 768,
+  "sw": 768,
+  "header": [
+   0,
+   0,
+   768,
+   117
+  ],
+  "outside": [
+   "IMG.po",
+   "A.zprava",
+   "IMG.",
+   "SPAN."
+  ],
+  "small": [
+   "SPAN.nadpisek",
+   "SPAN.odznak top",
+   "SPAN.pod",
+   "SPAN.odznak predobj",
+   "SPAN.odznak novinka",
+   "H4."
+  ],
+  "touch": [
+   "A.logo",
+   "INPUT.",
+   "A.ikona-tl",
+   "BUTTON.kosik-tl",
+   "BUTTON.ikona-tl menu-tl",
+   "BUTTON.",
+   "A.",
+   "BUTTON.oblibene-tl",
+   "A.akt"
+  ]
+ },
+ {
+  "name": "index-2-konec",
+  "w": 768,
+  "sw": 768,
+  "header": [
+   0,
+   0,
+   768,
+   117
+  ],
+  "outside": [
+   "IMG.po",
+   "A.zprava",
+   "IMG.",
+   "SPAN."
+  ],
+  "small": [
+   "SPAN.nadpisek",
+   "SPAN.odznak top",
+   "SPAN.pod",
+   "SPAN.odznak predobj",
+   "SPAN.odznak novinka",
+   "H4."
+  ],
+  "touch": [
+   "A.logo",
+   "INPUT.",
+   "A.ikona-tl",
+   "BUTTON.kosik-tl",
+   "BUTTON.ikona-tl menu-tl",
+   "BUTTON.",
+   "A.",
+   "BUTTON.oblibene-tl",
+   "A.akt"
+  ]
+ },
+ {
+  "name": "index-3-zacatek",
+  "w": 768,
+  "sw": 768,
+  "header": [
+   0,
+   0,
+   768,
+   117
+  ],
+  "outside": [
+   "IMG.po",
+   "A.zprava",
+   "IMG.",
+   "SPAN."
+  ],
+  "small": [
+   "SPAN.nadpisek",
+   "SPAN.odznak top",
+   "SPAN.pod",
+   "SPAN.odznak predobj",
+   "SPAN.odznak novinka",
+   "H4."
+  ],
+  "touch": [
+   "A.logo",
+   "INPUT.",
+   "A.ikona-tl",
+   "BUTTON.kosik-tl",
+   "BUTTON.ikona-tl menu-tl",
+   "BUTTON.",
+   "A.",
+   "BUTTON.oblibene-tl",
+   "A.akt"
+  ]
+ },
+ {
+  "name": "index-3-stred",
+  "w": 768,
+  "sw": 768,
+  "header": [
+   0,
+   0,
+   768,
+   117
+  ],
+  "outside": [
+   "IMG.po",
+   "IMG.druhy",
+   "A.zprava",
+   "IMG.",
+   "SPAN."
+  ],
+  "small": [
+   "SPAN.nadpisek",
+   "SPAN.odznak top",
+   "SPAN.pod",
+   "SPAN.odznak predobj",
+   "SPAN.odznak novinka",
+   "H4."
+  ],
+  "touch": [
+   "A.logo",
+   "INPUT.",
+   "A.ikona-tl",
+   "BUTTON.kosik-tl",
+   "BUTTON.ikona-tl menu-tl",
+   "BUTTON.",
+   "A.",
+   "BUTTON.oblibene-tl",
+   "A.akt"
+  ]
+ },
+ {
+  "name": "index-3-konec",
+  "w": 768,
+  "sw": 768,
+  "header": [
+   0,
+   0,
+   768,
+   117
+  ],
+  "outside": [
+   "IMG.po",
+   "A.zprava",
+   "IMG.",
+   "SPAN."
+  ],
+  "small": [
+   "SPAN.nadpisek",
+   "SPAN.odznak top",
+   "SPAN.pod",
+   "SPAN.odznak predobj",
+   "SPAN.odznak novinka",
+   "H4."
+  ],
+  "touch": [
+   "A.logo",
+   "INPUT.",
+   "A.ikona-tl",
+   "BUTTON.kosik-tl",
+   "BUTTON.ikona-tl menu-tl",
+   "BUTTON.",
+   "A.",
+   "BUTTON.oblibene-tl",
+   "A.akt"
+  ]
+ },
+ {
+  "name": "index-4-zacatek",
+  "w": 768,
+  "sw": 768,
+  "header": [
+   0,
+   0,
+   768,
+   117
+  ],
+  "outside": [
+   "IMG.po",
+   "A.zprava",
+   "IMG.",
+   "SPAN."
+  ],
+  "small": [
+   "SPAN.nadpisek",
+   "SPAN.odznak top",
+   "SPAN.pod",
+   "SPAN.odznak predobj",
+   "SPAN.odznak novinka",
+   "H4."
+  ],
+  "touch": [
+   "A.logo",
+   "INPUT.",
+   "A.ikona-tl",
+   "BUTTON.kosik-tl",
+   "BUTTON.ikona-tl menu-tl",
+   "BUTTON.",
+   "A.",
+   "BUTTON.oblibene-tl",
+   "A.akt"
+  ]
+ },
+ {
+  "name": "index-4-stred",
+  "w": 768,
+  "sw": 768,
+  "header": [
+   0,
+   0,
+   768,
+   117
+  ],
+  "outside": [
+   "IMG.po",
+   "A.zprava",
+   "IMG.",
+   "SPAN."
+  ],
+  "small": [
+   "SPAN.nadpisek",
+   "SPAN.odznak top",
+   "SPAN.pod",
+   "SPAN.odznak predobj",
+   "SPAN.odznak novinka",
+   "H4."
+  ],
+  "touch": [
+   "A.logo",
+   "INPUT.",
+   "A.ikona-tl",
+   "BUTTON.kosik-tl",
+   "BUTTON.ikona-tl menu-tl",
+   "BUTTON.",
+   "A.",
+   "BUTTON.oblibene-tl",
+   "A.akt"
+  ]
+ },
+ {
+  "name": "index-4-konec",
+  "w": 768,
+  "sw": 768,
+  "header": [
+   0,
+   0,
+   768,
+   117
+  ],
+  "outside": [
+   "IMG.po",
+   "A.zprava",
+   "IMG.",
+   "SPAN."
+  ],
+  "small": [
+   "SPAN.nadpisek",
+   "SPAN.odznak top",
+   "SPAN.pod",
+   "SPAN.odznak predobj",
+   "SPAN.odznak novinka",
+   "H4."
+  ],
+  "touch": [
+   "A.logo",
+   "INPUT.",
+   "A.ikona-tl",
+   "BUTTON.kosik-tl",
+   "BUTTON.ikona-tl menu-tl",
+   "BUTTON.",
+   "A.",
+   "BUTTON.oblibene-tl",
+   "A.akt"
+  ]
+ },
+ {
+  "name": "index-5-zacatek",
+  "w": 768,
+  "sw": 768,
+  "header": [
+   0,
+   0,
+   768,
+   117
+  ],
+  "outside": [
+   "IMG.po",
+   "A.zprava",
+   "IMG.",
+   "SPAN."
+  ],
+  "small": [
+   "SPAN.nadpisek",
+   "SPAN.odznak top",
+   "SPAN.pod",
+   "SPAN.odznak predobj",
+   "SPAN.odznak novinka",
+   "H4."
+  ],
+  "touch": [
+   "A.logo",
+   "INPUT.",
+   "A.ikona-tl",
+   "BUTTON.kosik-tl",
+   "BUTTON.ikona-tl menu-tl",
+   "BUTTON.",
+   "A.",
+   "BUTTON.oblibene-tl",
+   "A.akt"
+  ]
+ },
+ {
+  "name": "index-5-stred",
+  "w": 768,
+  "sw": 768,
+  "header": [
+   0,
+   0,
+   768,
+   117
+  ],
+  "outside": [
+   "IMG.po",
+   "A.zprava",
+   "IMG."
+  ],
+  "small": [
+   "SPAN.nadpisek",
+   "SPAN.odznak top",
+   "SPAN.pod",
+   "SPAN.odznak predobj",
+   "SPAN.odznak novinka",
+   "H4."
+  ],
+  "touch": [
+   "A.logo",
+   "INPUT.",
+   "A.ikona-tl",
+   "BUTTON.kosik-tl",
+   "BUTTON.ikona-tl menu-tl",
+   "BUTTON.",
+   "A.",
+   "BUTTON.oblibene-tl",
+   "A.akt"
+  ]
+ },
+ {
+  "name": "index-5-konec",
+  "w": 768,
+  "sw": 768,
+  "header": [
+   0,
+   0,
+   768,
+   117
+  ],
+  "outside": [
+   "IMG.po"
+  ],
+  "small": [
+   "SPAN.nadpisek",
+   "SPAN.odznak top",
+   "SPAN.pod",
+   "SPAN.odznak predobj",
+   "SPAN.odznak novinka",
+   "H4."
+  ],
+  "touch": [
+   "A.logo",
+   "INPUT.",
+   "A.ikona-tl",
+   "BUTTON.kosik-tl",
+   "BUTTON.ikona-tl menu-tl",
+   "BUTTON.",
+   "A.",
+   "BUTTON.oblibene-tl",
+   "A.akt"
+  ]
+ },
+ {
+  "name": "index-6-zacatek",
+  "w": 768,
+  "sw": 768,
+  "header": [
+   0,
+   0,
+   768,
+   117
+  ],
+  "outside": [
+   "IMG.po"
+  ],
+  "small": [
+   "SPAN.nadpisek",
+   "SPAN.odznak top",
+   "SPAN.pod",
+   "SPAN.odznak predobj",
+   "SPAN.odznak novinka",
+   "H4."
+  ],
+  "touch": [
+   "A.logo",
+   "INPUT.",
+   "A.ikona-tl",
+   "BUTTON.kosik-tl",
+   "BUTTON.ikona-tl menu-tl",
+   "BUTTON.",
+   "A.",
+   "BUTTON.oblibene-tl",
+   "A.akt"
+  ]
+ },
+ {
+  "name": "index-6-stred",
+  "w": 768,
+  "sw": 768,
+  "header": [
+   0,
+   0,
+   768,
+   117
+  ],
+  "outside": [
+   "IMG.po"
+  ],
+  "small": [
+   "SPAN.nadpisek",
+   "SPAN.odznak top",
+   "SPAN.pod",
+   "SPAN.odznak predobj",
+   "SPAN.odznak novinka",
+   "H4."
+  ],
+  "touch": [
+   "A.logo",
+   "INPUT.",
+   "A.ikona-tl",
+   "BUTTON.kosik-tl",
+   "BUTTON.ikona-tl menu-tl",
+   "BUTTON.",
+   "A.",
+   "BUTTON.oblibene-tl",
+   "A.akt"
+  ]
+ },
+ {
+  "name": "index-6-konec",
+  "w": 768,
+  "sw": 768,
+  "header": [
+   0,
+   0,
+   768,
+   117
+  ],
+  "outside": [
+   "IMG.po"
+  ],
+  "small": [
+   "SPAN.nadpisek",
+   "SPAN.odznak top",
+   "SPAN.pod",
+   "SPAN.odznak predobj",
+   "SPAN.odznak novinka",
+   "H4."
+  ],
+  "touch": [
+   "A.logo",
+   "INPUT.",
+   "A.ikona-tl",
+   "BUTTON.kosik-tl",
+   "BUTTON.ikona-tl menu-tl",
+   "BUTTON.",
+   "A.",
+   "BUTTON.oblibene-tl",
+   "A.akt"
+  ]
+ },
+ {
+  "name": "index-mrizka-1",
+  "w": 768,
+  "sw": 768,
+  "header": [
+   0,
+   0,
+   768,
+   117
+  ],
+  "outside": [
+   "IMG.po"
+  ],
+  "small": [
+   "SPAN.nadpisek",
+   "SPAN.odznak top",
+   "SPAN.pod",
+   "SPAN.odznak predobj",
+   "SPAN.odznak novinka",
+   "H4."
+  ],
+  "touch": [
+   "A.logo",
+   "INPUT.",
+   "A.ikona-tl",
+   "BUTTON.kosik-tl",
+   "BUTTON.ikona-tl menu-tl",
+   "BUTTON.",
+   "A.",
+   "BUTTON.oblibene-tl"
+  ]
+ },
+ {
+  "name": "index-mrizka-2",
+  "w": 768,
+  "sw": 768,
+  "header": [
+   0,
+   0,
+   768,
+   117
+  ],
+  "outside": [
+   "IMG.po"
+  ],
+  "small": [
+   "SPAN.nadpisek",
+   "SPAN.odznak top",
+   "SPAN.pod",
+   "SPAN.odznak predobj",
+   "SPAN.odznak novinka",
+   "H4."
+  ],
+  "touch": [
+   "A.logo",
+   "INPUT.",
+   "A.ikona-tl",
+   "BUTTON.kosik-tl",
+   "BUTTON.ikona-tl menu-tl",
+   "BUTTON.",
+   "A.",
+   "BUTTON.oblibene-tl"
+  ]
+ },
+ {
+  "name": "katalog",
+  "w": 768,
+  "sw": 768,
+  "header": [
+   0,
+   40,
+   768,
+   117
+  ],
+  "outside": [],
+  "small": [
+   "SPAN.",
+   "SPAN.odznak top",
+   "SPAN.pod",
+   "SPAN.odznak predobj",
+   "SPAN.odznak",
+   "SPAN.odznak novinka",
+   "H4."
+  ],
+  "touch": [
+   "A.logo",
+   "INPUT.",
+   "A.ikona-tl",
+   "BUTTON.kosik-tl",
+   "BUTTON.ikona-tl menu-tl",
+   "A.",
+   "A.chip",
+   "BUTTON.tl tl-obrys",
+   "BUTTON.chip",
+   "SELECT.",
+   "BUTTON.oblibene-tl"
+  ]
+ },
+ {
+  "name": "katalog-tisk3d",
+  "w": 768,
+  "sw": 768,
+  "header": [
+   0,
+   40,
+   768,
+   117
+  ],
+  "outside": [],
+  "small": [
+   "SPAN.",
+   "SPAN.odznak",
+   "SPAN.pod",
+   "SPAN.odznak novinka",
+   "H4."
+  ],
+  "touch": [
+   "A.logo",
+   "INPUT.",
+   "A.ikona-tl",
+   "BUTTON.kosik-tl",
+   "BUTTON.ikona-tl menu-tl",
+   "A.",
+   "BUTTON.chip aktivni",
+   "BUTTON.chip",
+   "BUTTON.tl tl-obrys",
+   "SELECT.",
+   "BUTTON.oblibene-tl"
+  ]
+ },
+ {
+  "name": "katalog-obleceni",
+  "w": 768,
+  "sw": 768,
+  "header": [
+   0,
+   40,
+   768,
+   117
+  ],
+  "outside": [],
+  "small": [
+   "SPAN.",
+   "SPAN.odznak top",
+   "SPAN.pod",
+   "H4."
+  ],
+  "touch": [
+   "A.logo",
+   "INPUT.",
+   "A.ikona-tl",
+   "BUTTON.kosik-tl",
+   "BUTTON.ikona-tl menu-tl",
+   "A.",
+   "BUTTON.chip aktivni",
+   "BUTTON.chip",
+   "BUTTON.tl tl-obrys",
+   "SELECT.",
+   "BUTTON.oblibene-tl"
+  ]
+ },
+ {
+  "name": "mikina",
+  "w": 768,
+  "sw": 768,
+  "header": [
+   0,
+   40,
+   768,
+   117
+  ],
+  "outside": [],
+  "small": [
+   "SPAN.",
+   "P.galerie-pozn",
+   "BUTTON.text-odkaz maly",
+   "SPAN.pod",
+   "SPAN.odznak top",
+   "H4."
+  ],
+  "touch": [
+   "A.logo",
+   "INPUT.",
+   "A.ikona-tl",
+   "BUTTON.kosik-tl",
+   "BUTTON.ikona-tl menu-tl",
+   "A.",
+   "BUTTON.chip",
+   "BUTTON.text-odkaz maly",
+   "BUTTON.oblibene-tl"
+  ]
+ },
+ {
+  "name": "dres-black-dogs",
+  "w": 768,
+  "sw": 768,
+  "header": [
+   0,
+   40,
+   768,
+   117
+  ],
+  "outside": [],
+  "small": [
+   "SPAN.",
+   "P.galerie-pozn",
+   "BUTTON.text-odkaz maly",
+   "SPAN.odznak predobj",
+   "SPAN.pod",
+   "SPAN.odznak novinka",
+   "SPAN.odznak top",
+   "H4."
+  ],
+  "touch": [
+   "A.logo",
+   "INPUT.",
+   "A.ikona-tl",
+   "BUTTON.kosik-tl",
+   "BUTTON.ikona-tl menu-tl",
+   "A.",
+   "BUTTON.text-odkaz maly",
+   "BUTTON.chip",
+   "BUTTON.oblibene-tl"
+  ]
+ },
+ {
+  "name": "organizer",
+  "w": 768,
+  "sw": 768,
+  "header": [
+   0,
+   40,
+   768,
+   117
+  ],
+  "outside": [],
+  "small": [
+   "SPAN.",
+   "P.galerie-pozn",
+   "SPAN.odznak",
+   "SPAN.pod",
+   "H4."
+  ],
+  "touch": [
+   "A.logo",
+   "INPUT.",
+   "A.ikona-tl",
+   "BUTTON.kosik-tl",
+   "BUTTON.ikona-tl menu-tl",
+   "A.",
+   "BUTTON.chip",
+   "BUTTON.oblibene-tl"
+  ]
+ },
+ {
+  "name": "kosik-prazdny",
+  "w": 768,
+  "sw": 768,
+  "header": [
+   0,
+   40,
+   768,
+   117
+  ],
+  "outside": [],
+  "small": [
+   "SPAN.",
+   "H4."
+  ],
+  "touch": [
+   "A.logo",
+   "INPUT.",
+   "A.ikona-tl",
+   "BUTTON.kosik-tl",
+   "BUTTON.ikona-tl menu-tl",
+   "A."
+  ]
+ },
+ {
+  "name": "kosik-plny",
+  "w": 768,
+  "sw": 768,
+  "header": [
+   0,
+   40,
+   768,
+   117
+  ],
+  "outside": [],
+  "small": [
+   "SPAN.",
+   "H4."
+  ],
+  "touch": [
+   "A.logo",
+   "INPUT.",
+   "A.ikona-tl",
+   "BUTTON.kosik-tl",
+   "BUTTON.ikona-tl menu-tl",
+   "A."
+  ]
+ },
+ {
+  "name": "sluzby",
+  "w": 768,
+  "sw": 768,
+  "header": [
+   0,
+   40,
+   768,
+   117
+  ],
+  "outside": [],
+  "small": [
+   "SPAN.",
+   "SPAN.odznak",
+   "H4."
+  ],
+  "touch": [
+   "A.logo",
+   "INPUT.",
+   "A.ikona-tl",
+   "BUTTON.kosik-tl",
+   "BUTTON.ikona-tl menu-tl",
+   "A."
+  ]
+ },
+ {
+  "name": "o-nas",
+  "w": 768,
+  "sw": 768,
+  "header": [
+   0,
+   40,
+   768,
+   117
+  ],
+  "outside": [],
+  "small": [
+   "SPAN.",
+   "SPAN.odznak",
+   "H4."
+  ],
+  "touch": [
+   "A.logo",
+   "INPUT.",
+   "A.ikona-tl",
+   "BUTTON.kosik-tl",
+   "BUTTON.ikona-tl menu-tl",
+   "A."
+  ]
+ },
+ {
+  "name": "plan",
+  "w": 768,
+  "sw": 768,
+  "header": [
+   0,
+   40,
+   768,
+   117
+  ],
+  "outside": [
+   "TABLE.",
+   "THEAD.",
+   "TR.",
+   "TH.cislo",
+   "TBODY.",
+   "TD.cislo"
+  ],
+  "small": [
+   "SPAN.",
+   "SPAN.popisek",
+   "TH.",
+   "TH.cislo",
+   "H4."
+  ],
+  "touch": [
+   "A.logo",
+   "INPUT.",
+   "A.ikona-tl",
+   "BUTTON.kosik-tl",
+   "BUTTON.ikona-tl menu-tl",
+   "A."
+  ]
+ },
+ {
+  "name": "index-1-zacatek",
+  "w": 1280,
+  "sw": 1280,
+  "header": [
+   0,
+   0,
+   1280,
+   67
+  ],
+  "outside": [
+   "A.zprava",
+   "IMG.",
+   "SPAN."
+  ],
+  "small": [
+   "SPAN.nadpisek",
+   "SPAN.odznak top",
+   "SPAN.pod",
+   "SPAN.odznak predobj",
+   "SPAN.odznak novinka",
+   "H4."
+  ],
+  "touch": [
+   "A.logo",
+   "BUTTON.",
+   "INPUT.",
+   "A.ikona-tl",
+   "BUTTON.kosik-tl",
+   "A.",
+   "BUTTON.oblibene-tl",
+   "A.akt"
+  ]
+ },
+ {
+  "name": "index-1-stred",
+  "w": 1280,
+  "sw": 1280,
+  "header": [
+   0,
+   0,
+   1280,
+   67
+  ],
+  "outside": [
+   "A.zprava",
+   "IMG.",
+   "SPAN."
+  ],
+  "small": [
+   "SPAN.nadpisek",
+   "SPAN.odznak top",
+   "SPAN.pod",
+   "SPAN.odznak predobj",
+   "SPAN.odznak novinka",
+   "H4."
+  ],
+  "touch": [
+   "A.logo",
+   "BUTTON.",
+   "INPUT.",
+   "A.ikona-tl",
+   "BUTTON.kosik-tl",
+   "A.",
+   "BUTTON.oblibene-tl",
+   "A.akt"
+  ]
+ },
+ {
+  "name": "index-1-konec",
+  "w": 1280,
+  "sw": 1280,
+  "header": [
+   0,
+   0,
+   1280,
+   67
+  ],
+  "outside": [
+   "A.zprava",
+   "IMG.",
+   "SPAN."
+  ],
+  "small": [
+   "SPAN.nadpisek",
+   "SPAN.odznak top",
+   "SPAN.pod",
+   "SPAN.odznak predobj",
+   "SPAN.odznak novinka",
+   "H4."
+  ],
+  "touch": [
+   "A.logo",
+   "BUTTON.",
+   "INPUT.",
+   "A.ikona-tl",
+   "BUTTON.kosik-tl",
+   "A.",
+   "BUTTON.oblibene-tl",
+   "A.akt"
+  ]
+ },
+ {
+  "name": "index-2-zacatek",
+  "w": 1280,
+  "sw": 1280,
+  "header": [
+   0,
+   0,
+   1280,
+   67
+  ],
+  "outside": [
+   "A.zprava",
+   "IMG.",
+   "SPAN."
+  ],
+  "small": [
+   "SPAN.nadpisek",
+   "SPAN.odznak top",
+   "SPAN.pod",
+   "SPAN.odznak predobj",
+   "SPAN.odznak novinka",
+   "H4."
+  ],
+  "touch": [
+   "A.logo",
+   "BUTTON.",
+   "INPUT.",
+   "A.ikona-tl",
+   "BUTTON.kosik-tl",
+   "A.",
+   "BUTTON.oblibene-tl",
+   "A.akt"
+  ]
+ },
+ {
+  "name": "index-2-stred",
+  "w": 1280,
+  "sw": 1280,
+  "header": [
+   0,
+   0,
+   1280,
+   67
+  ],
+  "outside": [
+   "A.zprava",
+   "IMG.",
+   "SPAN."
+  ],
+  "small": [
+   "SPAN.nadpisek",
+   "SPAN.odznak top",
+   "SPAN.pod",
+   "SPAN.odznak predobj",
+   "SPAN.odznak novinka",
+   "H4."
+  ],
+  "touch": [
+   "A.logo",
+   "BUTTON.",
+   "INPUT.",
+   "A.ikona-tl",
+   "BUTTON.kosik-tl",
+   "A.",
+   "BUTTON.oblibene-tl",
+   "A.akt"
+  ]
+ },
+ {
+  "name": "index-2-konec",
+  "w": 1280,
+  "sw": 1280,
+  "header": [
+   0,
+   0,
+   1280,
+   67
+  ],
+  "outside": [
+   "A.zprava",
+   "IMG.",
+   "SPAN."
+  ],
+  "small": [
+   "SPAN.nadpisek",
+   "SPAN.odznak top",
+   "SPAN.pod",
+   "SPAN.odznak predobj",
+   "SPAN.odznak novinka",
+   "H4."
+  ],
+  "touch": [
+   "A.logo",
+   "BUTTON.",
+   "INPUT.",
+   "A.ikona-tl",
+   "BUTTON.kosik-tl",
+   "A.",
+   "BUTTON.oblibene-tl",
+   "A.akt"
+  ]
+ },
+ {
+  "name": "index-3-zacatek",
+  "w": 1280,
+  "sw": 1280,
+  "header": [
+   0,
+   0,
+   1280,
+   67
+  ],
+  "outside": [
+   "A.zprava",
+   "IMG.",
+   "SPAN."
+  ],
+  "small": [
+   "SPAN.nadpisek",
+   "SPAN.odznak top",
+   "SPAN.pod",
+   "SPAN.odznak predobj",
+   "SPAN.odznak novinka",
+   "H4."
+  ],
+  "touch": [
+   "A.logo",
+   "BUTTON.",
+   "INPUT.",
+   "A.ikona-tl",
+   "BUTTON.kosik-tl",
+   "A.",
+   "BUTTON.oblibene-tl",
+   "A.akt"
+  ]
+ },
+ {
+  "name": "index-3-stred",
+  "w": 1280,
+  "sw": 1280,
+  "header": [
+   0,
+   0,
+   1280,
+   67
+  ],
+  "outside": [
+   "IMG.druhy",
+   "A.zprava",
+   "IMG.",
+   "SPAN."
+  ],
+  "small": [
+   "SPAN.nadpisek",
+   "SPAN.odznak top",
+   "SPAN.pod",
+   "SPAN.odznak predobj",
+   "SPAN.odznak novinka",
+   "H4."
+  ],
+  "touch": [
+   "A.logo",
+   "BUTTON.",
+   "INPUT.",
+   "A.ikona-tl",
+   "BUTTON.kosik-tl",
+   "A.",
+   "BUTTON.oblibene-tl",
+   "A.akt"
+  ]
+ },
+ {
+  "name": "index-3-konec",
+  "w": 1280,
+  "sw": 1280,
+  "header": [
+   0,
+   0,
+   1280,
+   67
+  ],
+  "outside": [
+   "A.zprava",
+   "IMG.",
+   "SPAN."
+  ],
+  "small": [
+   "SPAN.nadpisek",
+   "SPAN.odznak top",
+   "SPAN.pod",
+   "SPAN.odznak predobj",
+   "SPAN.odznak novinka",
+   "H4."
+  ],
+  "touch": [
+   "A.logo",
+   "BUTTON.",
+   "INPUT.",
+   "A.ikona-tl",
+   "BUTTON.kosik-tl",
+   "A.",
+   "BUTTON.oblibene-tl",
+   "A.akt"
+  ]
+ },
+ {
+  "name": "index-4-zacatek",
+  "w": 1280,
+  "sw": 1280,
+  "header": [
+   0,
+   0,
+   1280,
+   67
+  ],
+  "outside": [
+   "A.zprava",
+   "IMG.",
+   "SPAN."
+  ],
+  "small": [
+   "SPAN.nadpisek",
+   "SPAN.odznak top",
+   "SPAN.pod",
+   "SPAN.odznak predobj",
+   "SPAN.odznak novinka",
+   "H4."
+  ],
+  "touch": [
+   "A.logo",
+   "BUTTON.",
+   "INPUT.",
+   "A.ikona-tl",
+   "BUTTON.kosik-tl",
+   "A.",
+   "BUTTON.oblibene-tl",
+   "A.akt"
+  ]
+ },
+ {
+  "name": "index-4-stred",
+  "w": 1280,
+  "sw": 1280,
+  "header": [
+   0,
+   0,
+   1280,
+   67
+  ],
+  "outside": [
+   "A.zprava",
+   "IMG.",
+   "SPAN."
+  ],
+  "small": [
+   "SPAN.nadpisek",
+   "SPAN.odznak top",
+   "SPAN.pod",
+   "SPAN.odznak predobj",
+   "SPAN.odznak novinka",
+   "H4."
+  ],
+  "touch": [
+   "A.logo",
+   "BUTTON.",
+   "INPUT.",
+   "A.ikona-tl",
+   "BUTTON.kosik-tl",
+   "A.",
+   "BUTTON.oblibene-tl",
+   "A.akt"
+  ]
+ },
+ {
+  "name": "index-4-konec",
+  "w": 1280,
+  "sw": 1280,
+  "header": [
+   0,
+   0,
+   1280,
+   67
+  ],
+  "outside": [
+   "A.zprava",
+   "IMG.",
+   "SPAN."
+  ],
+  "small": [
+   "SPAN.nadpisek",
+   "SPAN.odznak top",
+   "SPAN.pod",
+   "SPAN.odznak predobj",
+   "SPAN.odznak novinka",
+   "H4."
+  ],
+  "touch": [
+   "A.logo",
+   "BUTTON.",
+   "INPUT.",
+   "A.ikona-tl",
+   "BUTTON.kosik-tl",
+   "A.",
+   "BUTTON.oblibene-tl",
+   "A.akt"
+  ]
+ },
+ {
+  "name": "index-5-zacatek",
+  "w": 1280,
+  "sw": 1280,
+  "header": [
+   0,
+   0,
+   1280,
+   67
+  ],
+  "outside": [
+   "A.zprava",
+   "IMG.",
+   "SPAN."
+  ],
+  "small": [
+   "SPAN.nadpisek",
+   "SPAN.odznak top",
+   "SPAN.pod",
+   "SPAN.odznak predobj",
+   "SPAN.odznak novinka",
+   "H4."
+  ],
+  "touch": [
+   "A.logo",
+   "BUTTON.",
+   "INPUT.",
+   "A.ikona-tl",
+   "BUTTON.kosik-tl",
+   "A.",
+   "BUTTON.oblibene-tl",
+   "A.akt"
+  ]
+ },
+ {
+  "name": "index-5-stred",
+  "w": 1280,
+  "sw": 1280,
+  "header": [
+   0,
+   0,
+   1280,
+   67
+  ],
+  "outside": [],
+  "small": [
+   "SPAN.nadpisek",
+   "SPAN.odznak top",
+   "SPAN.pod",
+   "SPAN.odznak predobj",
+   "SPAN.odznak novinka",
+   "H4."
+  ],
+  "touch": [
+   "A.logo",
+   "BUTTON.",
+   "INPUT.",
+   "A.ikona-tl",
+   "BUTTON.kosik-tl",
+   "A.",
+   "BUTTON.oblibene-tl",
+   "A.akt"
+  ]
+ },
+ {
+  "name": "index-5-konec",
+  "w": 1280,
+  "sw": 1280,
+  "header": [
+   0,
+   0,
+   1280,
+   67
+  ],
+  "outside": [],
+  "small": [
+   "SPAN.nadpisek",
+   "SPAN.odznak top",
+   "SPAN.pod",
+   "SPAN.odznak predobj",
+   "SPAN.odznak novinka",
+   "H4."
+  ],
+  "touch": [
+   "A.logo",
+   "BUTTON.",
+   "INPUT.",
+   "A.ikona-tl",
+   "BUTTON.kosik-tl",
+   "A.",
+   "BUTTON.oblibene-tl",
+   "A.akt"
+  ]
+ },
+ {
+  "name": "index-6-zacatek",
+  "w": 1280,
+  "sw": 1280,
+  "header": [
+   0,
+   0,
+   1280,
+   67
+  ],
+  "outside": [],
+  "small": [
+   "SPAN.nadpisek",
+   "SPAN.odznak top",
+   "SPAN.pod",
+   "SPAN.odznak predobj",
+   "SPAN.odznak novinka",
+   "H4."
+  ],
+  "touch": [
+   "A.logo",
+   "BUTTON.",
+   "INPUT.",
+   "A.ikona-tl",
+   "BUTTON.kosik-tl",
+   "A.",
+   "BUTTON.oblibene-tl",
+   "A.akt"
+  ]
+ },
+ {
+  "name": "index-6-stred",
+  "w": 1280,
+  "sw": 1280,
+  "header": [
+   0,
+   0,
+   1280,
+   67
+  ],
+  "outside": [],
+  "small": [
+   "SPAN.nadpisek",
+   "SPAN.odznak top",
+   "SPAN.pod",
+   "SPAN.odznak predobj",
+   "SPAN.odznak novinka",
+   "H4."
+  ],
+  "touch": [
+   "A.logo",
+   "BUTTON.",
+   "INPUT.",
+   "A.ikona-tl",
+   "BUTTON.kosik-tl",
+   "A.",
+   "BUTTON.oblibene-tl",
+   "A.akt"
+  ]
+ },
+ {
+  "name": "index-6-konec",
+  "w": 1280,
+  "sw": 1280,
+  "header": [
+   0,
+   0,
+   1280,
+   67
+  ],
+  "outside": [],
+  "small": [
+   "SPAN.nadpisek",
+   "SPAN.odznak top",
+   "SPAN.pod",
+   "SPAN.odznak predobj",
+   "SPAN.odznak novinka",
+   "H4."
+  ],
+  "touch": [
+   "A.logo",
+   "BUTTON.",
+   "INPUT.",
+   "A.ikona-tl",
+   "BUTTON.kosik-tl",
+   "A.",
+   "BUTTON.oblibene-tl",
+   "A.akt"
+  ]
+ },
+ {
+  "name": "index-mrizka-1",
+  "w": 1280,
+  "sw": 1280,
+  "header": [
+   0,
+   0,
+   1280,
+   67
+  ],
+  "outside": [],
+  "small": [
+   "SPAN.nadpisek",
+   "SPAN.odznak top",
+   "SPAN.pod",
+   "SPAN.odznak predobj",
+   "SPAN.odznak novinka",
+   "H4."
+  ],
+  "touch": [
+   "A.logo",
+   "BUTTON.",
+   "INPUT.",
+   "A.ikona-tl",
+   "BUTTON.kosik-tl",
+   "A.",
+   "BUTTON.oblibene-tl"
+  ]
+ },
+ {
+  "name": "index-mrizka-2",
+  "w": 1280,
+  "sw": 1280,
+  "header": [
+   0,
+   0,
+   1280,
+   67
+  ],
+  "outside": [],
+  "small": [
+   "SPAN.nadpisek",
+   "SPAN.odznak top",
+   "SPAN.pod",
+   "SPAN.odznak predobj",
+   "SPAN.odznak novinka",
+   "H4."
+  ],
+  "touch": [
+   "A.logo",
+   "BUTTON.",
+   "INPUT.",
+   "A.ikona-tl",
+   "BUTTON.kosik-tl",
+   "A.",
+   "BUTTON.oblibene-tl"
+  ]
+ },
+ {
+  "name": "katalog",
+  "w": 1280,
+  "sw": 1280,
+  "header": [
+   0,
+   41,
+   1280,
+   67
+  ],
+  "outside": [],
+  "small": [
+   "SPAN.",
+   "A.",
+   "SPAN.odznak top",
+   "SPAN.pod",
+   "SPAN.odznak predobj",
+   "SPAN.odznak",
+   "SPAN.odznak novinka",
+   "H4."
+  ],
+  "touch": [
+   "A.",
+   "A.logo",
+   "BUTTON.",
+   "INPUT.",
+   "A.ikona-tl",
+   "BUTTON.kosik-tl",
+   "A.chip",
+   "BUTTON.tl tl-obrys",
+   "BUTTON.chip",
+   "SELECT.",
+   "BUTTON.oblibene-tl"
+  ]
+ },
+ {
+  "name": "filtry",
+  "w": 1280,
+  "sw": 1280,
+  "header": [
+   0,
+   41,
+   1280,
+   67
+  ],
+  "outside": [],
+  "small": [
+   "SPAN.",
+   "A.",
+   "SPAN.odznak top",
+   "SPAN.pod",
+   "SPAN.odznak predobj",
+   "SPAN.odznak",
+   "SPAN.odznak novinka",
+   "H4."
+  ],
+  "touch": [
+   "A.",
+   "A.logo",
+   "BUTTON.",
+   "INPUT.",
+   "A.ikona-tl",
+   "BUTTON.kosik-tl",
+   "A.chip",
+   "BUTTON.tl tl-obrys",
+   "BUTTON.chip",
+   "SELECT.",
+   "BUTTON.oblibene-tl",
+   "BUTTON.ikona-tl",
+   "A.volba-radek"
+  ]
+ },
+ {
+  "name": "supl",
+  "w": 1280,
+  "sw": 1280,
+  "header": [
+   0,
+   41,
+   1280,
+   67
+  ],
+  "outside": [],
+  "small": [
+   "SPAN.",
+   "A.",
+   "SPAN.odznak top",
+   "SPAN.pod",
+   "SPAN.odznak predobj",
+   "SPAN.odznak",
+   "SPAN.odznak novinka",
+   "H4."
+  ],
+  "touch": [
+   "A.",
+   "A.logo",
+   "BUTTON.",
+   "INPUT.",
+   "A.ikona-tl",
+   "BUTTON.kosik-tl",
+   "BUTTON.ikona-tl",
+   "A.chip",
+   "BUTTON.tl tl-obrys",
+   "BUTTON.chip",
+   "SELECT.",
+   "BUTTON.oblibene-tl"
+  ]
+ },
+ {
+  "name": "hledani",
+  "w": 1280,
+  "sw": 1280,
+  "header": [
+   0,
+   41,
+   1280,
+   67
+  ],
+  "outside": [],
+  "small": [
+   "SPAN.",
+   "A.",
+   "SPAN.popisek",
+   "SPAN.odznak top",
+   "SPAN.pod",
+   "SPAN.odznak predobj",
+   "SPAN.odznak",
+   "SPAN.odznak novinka",
+   "H4."
+  ],
+  "touch": [
+   "A.",
+   "A.logo",
+   "BUTTON.",
+   "INPUT.",
+   "BUTTON.smazat",
+   "A.chip",
+   "A.ikona-tl",
+   "BUTTON.kosik-tl",
+   "BUTTON.tl tl-obrys",
+   "BUTTON.chip",
+   "SELECT.",
+   "BUTTON.oblibene-tl"
+  ]
+ },
+ {
+  "name": "kategorie",
+  "w": 1280,
+  "sw": 1280,
+  "header": [
+   0,
+   41,
+   1280,
+   67
+  ],
+  "outside": [],
+  "small": [
+   "SPAN.",
+   "A.",
+   "H4.",
+   "SPAN.odznak top",
+   "SPAN.pod",
+   "SPAN.odznak predobj",
+   "SPAN.odznak",
+   "SPAN.odznak novinka"
+  ],
+  "touch": [
+   "A.",
+   "A.logo",
+   "BUTTON.",
+   "INPUT.",
+   "BUTTON.smazat",
+   "A.ikona-tl",
+   "BUTTON.kosik-tl",
+   "A.chip",
+   "BUTTON.tl tl-obrys",
+   "BUTTON.chip",
+   "SELECT.",
+   "BUTTON.oblibene-tl"
+  ]
+ },
+ {
+  "name": "katalog-tisk3d",
+  "w": 1280,
+  "sw": 1280,
+  "header": [
+   0,
+   41,
+   1280,
+   67
+  ],
+  "outside": [],
+  "small": [
+   "SPAN.",
+   "A.",
+   "SPAN.odznak",
+   "SPAN.pod",
+   "SPAN.odznak novinka",
+   "H4."
+  ],
+  "touch": [
+   "A.",
+   "A.logo",
+   "BUTTON.",
+   "BUTTON.aktivni",
+   "INPUT.",
+   "A.ikona-tl",
+   "BUTTON.kosik-tl",
+   "BUTTON.chip aktivni",
+   "BUTTON.chip",
+   "BUTTON.tl tl-obrys",
+   "SELECT.",
+   "BUTTON.oblibene-tl"
+  ]
+ },
+ {
+  "name": "katalog-obleceni",
+  "w": 1280,
+  "sw": 1280,
+  "header": [
+   0,
+   41,
+   1280,
+   67
+  ],
+  "outside": [],
+  "small": [
+   "SPAN.",
+   "A.",
+   "SPAN.odznak top",
+   "SPAN.pod",
+   "H4."
+  ],
+  "touch": [
+   "A.",
+   "A.logo",
+   "BUTTON.aktivni",
+   "BUTTON.",
+   "INPUT.",
+   "A.ikona-tl",
+   "BUTTON.kosik-tl",
+   "BUTTON.chip aktivni",
+   "BUTTON.chip",
+   "BUTTON.tl tl-obrys",
+   "SELECT.",
+   "BUTTON.oblibene-tl"
+  ]
+ },
+ {
+  "name": "mikina",
+  "w": 1280,
+  "sw": 1280,
+  "header": [
+   0,
+   41,
+   1280,
+   67
+  ],
+  "outside": [],
+  "small": [
+   "SPAN.",
+   "A.",
+   "P.galerie-pozn",
+   "BUTTON.text-odkaz maly",
+   "SPAN.pod",
+   "SPAN.odznak top",
+   "H4."
+  ],
+  "touch": [
+   "A.",
+   "A.logo",
+   "BUTTON.",
+   "INPUT.",
+   "A.ikona-tl",
+   "BUTTON.kosik-tl",
+   "BUTTON.chip",
+   "BUTTON.text-odkaz maly",
+   "BUTTON.oblibene-tl"
+  ]
+ },
+ {
+  "name": "velikosti",
+  "w": 1280,
+  "sw": 1280,
+  "header": [
+   0,
+   41,
+   1280,
+   67
+  ],
+  "outside": [],
+  "small": [
+   "SPAN.",
+   "A.",
+   "P.galerie-pozn",
+   "BUTTON.text-odkaz maly",
+   "SPAN.pod",
+   "SPAN.odznak top",
+   "TH.",
+   "H4."
+  ],
+  "touch": [
+   "A.",
+   "A.logo",
+   "BUTTON.",
+   "INPUT.",
+   "A.ikona-tl",
+   "BUTTON.kosik-tl",
+   "BUTTON.chip",
+   "BUTTON.text-odkaz maly",
+   "BUTTON.oblibene-tl"
+  ]
+ },
+ {
+  "name": "dres-black-dogs",
+  "w": 1280,
+  "sw": 1280,
+  "header": [
+   0,
+   41,
+   1280,
+   67
+  ],
+  "outside": [],
+  "small": [
+   "SPAN.",
+   "A.",
+   "P.galerie-pozn",
+   "BUTTON.text-odkaz maly",
+   "SPAN.odznak predobj",
+   "SPAN.pod",
+   "SPAN.odznak novinka",
+   "SPAN.odznak top",
+   "H4."
+  ],
+  "touch": [
+   "A.",
+   "A.logo",
+   "BUTTON.",
+   "INPUT.",
+   "A.ikona-tl",
+   "BUTTON.kosik-tl",
+   "BUTTON.text-odkaz maly",
+   "BUTTON.chip",
+   "BUTTON.oblibene-tl"
+  ]
+ },
+ {
+  "name": "organizer",
+  "w": 1280,
+  "sw": 1280,
+  "header": [
+   0,
+   41,
+   1280,
+   67
+  ],
+  "outside": [],
+  "small": [
+   "SPAN.",
+   "A.",
+   "P.galerie-pozn",
+   "SPAN.odznak",
+   "SPAN.pod",
+   "H4."
+  ],
+  "touch": [
+   "A.",
+   "A.logo",
+   "BUTTON.",
+   "INPUT.",
+   "A.ikona-tl",
+   "BUTTON.kosik-tl",
+   "BUTTON.chip",
+   "BUTTON.oblibene-tl"
+  ]
+ },
+ {
+  "name": "kosik-prazdny",
+  "w": 1280,
+  "sw": 1280,
+  "header": [
+   0,
+   41,
+   1280,
+   67
+  ],
+  "outside": [],
+  "small": [
+   "SPAN.",
+   "A.",
+   "H4."
+  ],
+  "touch": [
+   "A.",
+   "A.logo",
+   "BUTTON.",
+   "INPUT.",
+   "A.ikona-tl",
+   "BUTTON.kosik-tl"
+  ]
+ },
+ {
+  "name": "kosik-plny",
+  "w": 1280,
+  "sw": 1280,
+  "header": [
+   0,
+   41,
+   1280,
+   67
+  ],
+  "outside": [],
+  "small": [
+   "SPAN.",
+   "A.",
+   "H4."
+  ],
+  "touch": [
+   "A.",
+   "A.logo",
+   "BUTTON.",
+   "INPUT.",
+   "A.ikona-tl",
+   "BUTTON.kosik-tl"
+  ]
+ },
+ {
+  "name": "sluzby",
+  "w": 1280,
+  "sw": 1280,
+  "header": [
+   0,
+   41,
+   1280,
+   67
+  ],
+  "outside": [],
+  "small": [
+   "SPAN.",
+   "A.",
+   "SPAN.odznak",
+   "H4."
+  ],
+  "touch": [
+   "A.",
+   "A.logo",
+   "BUTTON.",
+   "INPUT.",
+   "A.ikona-tl",
+   "BUTTON.kosik-tl"
+  ]
+ },
+ {
+  "name": "o-nas",
+  "w": 1280,
+  "sw": 1280,
+  "header": [
+   0,
+   41,
+   1280,
+   67
+  ],
+  "outside": [],
+  "small": [
+   "SPAN.",
+   "A.",
+   "SPAN.odznak",
+   "H4."
+  ],
+  "touch": [
+   "A.",
+   "A.logo",
+   "BUTTON.",
+   "INPUT.",
+   "A.ikona-tl",
+   "BUTTON.kosik-tl"
+  ]
+ },
+ {
+  "name": "plan",
+  "w": 1280,
+  "sw": 1280,
+  "header": [
+   0,
+   41,
+   1280,
+   67
+  ],
+  "outside": [],
+  "small": [
+   "SPAN.",
+   "A.",
+   "SPAN.popisek",
+   "TH.",
+   "TH.cislo",
+   "H4."
+  ],
+  "touch": [
+   "A.",
+   "A.logo",
+   "BUTTON.",
+   "INPUT.",
+   "A.ikona-tl",
+   "BUTTON.kosik-tl"
+  ]
+ },
+ {
+  "name": "index-1-zacatek",
+  "w": 1920,
+  "sw": 1920,
+  "header": [
+   0,
+   0,
+   1920,
+   67
+  ],
+  "outside": [
+   "A.zprava",
+   "IMG.",
+   "SPAN."
+  ],
+  "small": [
+   "SPAN.nadpisek",
+   "SPAN.odznak top",
+   "SPAN.pod",
+   "SPAN.odznak predobj",
+   "SPAN.odznak novinka",
+   "H4."
+  ],
+  "touch": [
+   "A.logo",
+   "BUTTON.",
+   "INPUT.",
+   "A.ikona-tl",
+   "BUTTON.kosik-tl",
+   "A.",
+   "BUTTON.oblibene-tl",
+   "A.akt"
+  ]
+ },
+ {
+  "name": "index-1-stred",
+  "w": 1920,
+  "sw": 1920,
+  "header": [
+   0,
+   0,
+   1920,
+   67
+  ],
+  "outside": [
+   "A.zprava",
+   "IMG.",
+   "SPAN."
+  ],
+  "small": [
+   "SPAN.nadpisek",
+   "SPAN.odznak top",
+   "SPAN.pod",
+   "SPAN.odznak predobj",
+   "SPAN.odznak novinka",
+   "H4."
+  ],
+  "touch": [
+   "A.logo",
+   "BUTTON.",
+   "INPUT.",
+   "A.ikona-tl",
+   "BUTTON.kosik-tl",
+   "A.",
+   "BUTTON.oblibene-tl",
+   "A.akt"
+  ]
+ },
+ {
+  "name": "index-1-konec",
+  "w": 1920,
+  "sw": 1920,
+  "header": [
+   0,
+   0,
+   1920,
+   67
+  ],
+  "outside": [
+   "A.zprava",
+   "IMG.",
+   "SPAN."
+  ],
+  "small": [
+   "SPAN.nadpisek",
+   "SPAN.odznak top",
+   "SPAN.pod",
+   "SPAN.odznak predobj",
+   "SPAN.odznak novinka",
+   "H4."
+  ],
+  "touch": [
+   "A.logo",
+   "BUTTON.",
+   "INPUT.",
+   "A.ikona-tl",
+   "BUTTON.kosik-tl",
+   "A.",
+   "BUTTON.oblibene-tl",
+   "A.akt"
+  ]
+ },
+ {
+  "name": "index-2-zacatek",
+  "w": 1920,
+  "sw": 1920,
+  "header": [
+   0,
+   0,
+   1920,
+   67
+  ],
+  "outside": [
+   "A.zprava",
+   "IMG.",
+   "SPAN."
+  ],
+  "small": [
+   "SPAN.nadpisek",
+   "SPAN.odznak top",
+   "SPAN.pod",
+   "SPAN.odznak predobj",
+   "SPAN.odznak novinka",
+   "H4."
+  ],
+  "touch": [
+   "A.logo",
+   "BUTTON.",
+   "INPUT.",
+   "A.ikona-tl",
+   "BUTTON.kosik-tl",
+   "A.",
+   "BUTTON.oblibene-tl",
+   "A.akt"
+  ]
+ },
+ {
+  "name": "index-2-stred",
+  "w": 1920,
+  "sw": 1920,
+  "header": [
+   0,
+   0,
+   1920,
+   67
+  ],
+  "outside": [
+   "A.zprava",
+   "IMG.",
+   "SPAN."
+  ],
+  "small": [
+   "SPAN.nadpisek",
+   "SPAN.odznak top",
+   "SPAN.pod",
+   "SPAN.odznak predobj",
+   "SPAN.odznak novinka",
+   "H4."
+  ],
+  "touch": [
+   "A.logo",
+   "BUTTON.",
+   "INPUT.",
+   "A.ikona-tl",
+   "BUTTON.kosik-tl",
+   "A.",
+   "BUTTON.oblibene-tl",
+   "A.akt"
+  ]
+ },
+ {
+  "name": "index-2-konec",
+  "w": 1920,
+  "sw": 1920,
+  "header": [
+   0,
+   0,
+   1920,
+   67
+  ],
+  "outside": [
+   "A.zprava",
+   "IMG.",
+   "SPAN."
+  ],
+  "small": [
+   "SPAN.nadpisek",
+   "SPAN.odznak top",
+   "SPAN.pod",
+   "SPAN.odznak predobj",
+   "SPAN.odznak novinka",
+   "H4."
+  ],
+  "touch": [
+   "A.logo",
+   "BUTTON.",
+   "INPUT.",
+   "A.ikona-tl",
+   "BUTTON.kosik-tl",
+   "A.",
+   "BUTTON.oblibene-tl",
+   "A.akt"
+  ]
+ },
+ {
+  "name": "index-3-zacatek",
+  "w": 1920,
+  "sw": 1920,
+  "header": [
+   0,
+   0,
+   1920,
+   67
+  ],
+  "outside": [
+   "A.zprava",
+   "IMG.",
+   "SPAN."
+  ],
+  "small": [
+   "SPAN.nadpisek",
+   "SPAN.odznak top",
+   "SPAN.pod",
+   "SPAN.odznak predobj",
+   "SPAN.odznak novinka",
+   "H4."
+  ],
+  "touch": [
+   "A.logo",
+   "BUTTON.",
+   "INPUT.",
+   "A.ikona-tl",
+   "BUTTON.kosik-tl",
+   "A.",
+   "BUTTON.oblibene-tl",
+   "A.akt"
+  ]
+ },
+ {
+  "name": "index-3-stred",
+  "w": 1920,
+  "sw": 1920,
+  "header": [
+   0,
+   0,
+   1920,
+   67
+  ],
+  "outside": [
+   "A.zprava",
+   "IMG.",
+   "SPAN."
+  ],
+  "small": [
+   "SPAN.nadpisek",
+   "SPAN.odznak top",
+   "SPAN.pod",
+   "SPAN.odznak predobj",
+   "SPAN.odznak novinka",
+   "H4."
+  ],
+  "touch": [
+   "A.logo",
+   "BUTTON.",
+   "INPUT.",
+   "A.ikona-tl",
+   "BUTTON.kosik-tl",
+   "A.",
+   "BUTTON.oblibene-tl",
+   "A.akt"
+  ]
+ },
+ {
+  "name": "index-3-konec",
+  "w": 1920,
+  "sw": 1920,
+  "header": [
+   0,
+   0,
+   1920,
+   67
+  ],
+  "outside": [
+   "A.zprava",
+   "IMG.",
+   "SPAN."
+  ],
+  "small": [
+   "SPAN.nadpisek",
+   "SPAN.odznak top",
+   "SPAN.pod",
+   "SPAN.odznak predobj",
+   "SPAN.odznak novinka",
+   "H4."
+  ],
+  "touch": [
+   "A.logo",
+   "BUTTON.",
+   "INPUT.",
+   "A.ikona-tl",
+   "BUTTON.kosik-tl",
+   "A.",
+   "BUTTON.oblibene-tl",
+   "A.akt"
+  ]
+ },
+ {
+  "name": "index-4-zacatek",
+  "w": 1920,
+  "sw": 1920,
+  "header": [
+   0,
+   0,
+   1920,
+   67
+  ],
+  "outside": [
+   "A.zprava",
+   "IMG.",
+   "SPAN."
+  ],
+  "small": [
+   "SPAN.nadpisek",
+   "SPAN.odznak top",
+   "SPAN.pod",
+   "SPAN.odznak predobj",
+   "SPAN.odznak novinka",
+   "H4."
+  ],
+  "touch": [
+   "A.logo",
+   "BUTTON.",
+   "INPUT.",
+   "A.ikona-tl",
+   "BUTTON.kosik-tl",
+   "A.",
+   "BUTTON.oblibene-tl",
+   "A.akt"
+  ]
+ },
+ {
+  "name": "index-4-stred",
+  "w": 1920,
+  "sw": 1920,
+  "header": [
+   0,
+   0,
+   1920,
+   67
+  ],
+  "outside": [
+   "A.zprava",
+   "IMG.",
+   "SPAN."
+  ],
+  "small": [
+   "SPAN.nadpisek",
+   "SPAN.odznak top",
+   "SPAN.pod",
+   "SPAN.odznak predobj",
+   "SPAN.odznak novinka",
+   "H4."
+  ],
+  "touch": [
+   "A.logo",
+   "BUTTON.",
+   "INPUT.",
+   "A.ikona-tl",
+   "BUTTON.kosik-tl",
+   "A.",
+   "BUTTON.oblibene-tl",
+   "A.akt"
+  ]
+ },
+ {
+  "name": "index-4-konec",
+  "w": 1920,
+  "sw": 1920,
+  "header": [
+   0,
+   0,
+   1920,
+   67
+  ],
+  "outside": [
+   "A.zprava",
+   "IMG.",
+   "SPAN."
+  ],
+  "small": [
+   "SPAN.nadpisek",
+   "SPAN.odznak top",
+   "SPAN.pod",
+   "SPAN.odznak predobj",
+   "SPAN.odznak novinka",
+   "H4."
+  ],
+  "touch": [
+   "A.logo",
+   "BUTTON.",
+   "INPUT.",
+   "A.ikona-tl",
+   "BUTTON.kosik-tl",
+   "A.",
+   "BUTTON.oblibene-tl",
+   "A.akt"
+  ]
+ },
+ {
+  "name": "index-5-zacatek",
+  "w": 1920,
+  "sw": 1920,
+  "header": [
+   0,
+   0,
+   1920,
+   67
+  ],
+  "outside": [
+   "A.zprava",
+   "IMG.",
+   "SPAN."
+  ],
+  "small": [
+   "SPAN.nadpisek",
+   "SPAN.odznak top",
+   "SPAN.pod",
+   "SPAN.odznak predobj",
+   "SPAN.odznak novinka",
+   "H4."
+  ],
+  "touch": [
+   "A.logo",
+   "BUTTON.",
+   "INPUT.",
+   "A.ikona-tl",
+   "BUTTON.kosik-tl",
+   "A.",
+   "BUTTON.oblibene-tl",
+   "A.akt"
+  ]
+ },
+ {
+  "name": "index-5-stred",
+  "w": 1920,
+  "sw": 1920,
+  "header": [
+   0,
+   0,
+   1920,
+   67
+  ],
+  "outside": [],
+  "small": [
+   "SPAN.nadpisek",
+   "SPAN.odznak top",
+   "SPAN.pod",
+   "SPAN.odznak predobj",
+   "SPAN.odznak novinka",
+   "H4."
+  ],
+  "touch": [
+   "A.logo",
+   "BUTTON.",
+   "INPUT.",
+   "A.ikona-tl",
+   "BUTTON.kosik-tl",
+   "A.",
+   "BUTTON.oblibene-tl",
+   "A.akt"
+  ]
+ },
+ {
+  "name": "index-5-konec",
+  "w": 1920,
+  "sw": 1920,
+  "header": [
+   0,
+   0,
+   1920,
+   67
+  ],
+  "outside": [],
+  "small": [
+   "SPAN.nadpisek",
+   "SPAN.odznak top",
+   "SPAN.pod",
+   "SPAN.odznak predobj",
+   "SPAN.odznak novinka",
+   "H4."
+  ],
+  "touch": [
+   "A.logo",
+   "BUTTON.",
+   "INPUT.",
+   "A.ikona-tl",
+   "BUTTON.kosik-tl",
+   "A.",
+   "BUTTON.oblibene-tl",
+   "A.akt"
+  ]
+ },
+ {
+  "name": "index-6-zacatek",
+  "w": 1920,
+  "sw": 1920,
+  "header": [
+   0,
+   0,
+   1920,
+   67
+  ],
+  "outside": [],
+  "small": [
+   "SPAN.nadpisek",
+   "SPAN.odznak top",
+   "SPAN.pod",
+   "SPAN.odznak predobj",
+   "SPAN.odznak novinka",
+   "H4."
+  ],
+  "touch": [
+   "A.logo",
+   "BUTTON.",
+   "INPUT.",
+   "A.ikona-tl",
+   "BUTTON.kosik-tl",
+   "A.",
+   "BUTTON.oblibene-tl",
+   "A.akt"
+  ]
+ },
+ {
+  "name": "index-6-stred",
+  "w": 1920,
+  "sw": 1920,
+  "header": [
+   0,
+   0,
+   1920,
+   67
+  ],
+  "outside": [],
+  "small": [
+   "SPAN.nadpisek",
+   "SPAN.odznak top",
+   "SPAN.pod",
+   "SPAN.odznak predobj",
+   "SPAN.odznak novinka",
+   "H4."
+  ],
+  "touch": [
+   "A.logo",
+   "BUTTON.",
+   "INPUT.",
+   "A.ikona-tl",
+   "BUTTON.kosik-tl",
+   "A.",
+   "BUTTON.oblibene-tl",
+   "A.akt"
+  ]
+ },
+ {
+  "name": "index-6-konec",
+  "w": 1920,
+  "sw": 1920,
+  "header": [
+   0,
+   0,
+   1920,
+   67
+  ],
+  "outside": [],
+  "small": [
+   "SPAN.nadpisek",
+   "SPAN.odznak top",
+   "SPAN.pod",
+   "SPAN.odznak predobj",
+   "SPAN.odznak novinka",
+   "H4."
+  ],
+  "touch": [
+   "A.logo",
+   "BUTTON.",
+   "INPUT.",
+   "A.ikona-tl",
+   "BUTTON.kosik-tl",
+   "A.",
+   "BUTTON.oblibene-tl",
+   "A.akt"
+  ]
+ },
+ {
+  "name": "index-mrizka-1",
+  "w": 1920,
+  "sw": 1920,
+  "header": [
+   0,
+   0,
+   1920,
+   67
+  ],
+  "outside": [],
+  "small": [
+   "SPAN.nadpisek",
+   "SPAN.odznak top",
+   "SPAN.pod",
+   "SPAN.odznak predobj",
+   "SPAN.odznak novinka",
+   "H4."
+  ],
+  "touch": [
+   "A.logo",
+   "BUTTON.",
+   "INPUT.",
+   "A.ikona-tl",
+   "BUTTON.kosik-tl",
+   "A.",
+   "BUTTON.oblibene-tl"
+  ]
+ },
+ {
+  "name": "index-mrizka-2",
+  "w": 1920,
+  "sw": 1920,
+  "header": [
+   0,
+   0,
+   1920,
+   67
+  ],
+  "outside": [],
+  "small": [
+   "SPAN.nadpisek",
+   "SPAN.odznak top",
+   "SPAN.pod",
+   "SPAN.odznak predobj",
+   "SPAN.odznak novinka",
+   "H4."
+  ],
+  "touch": [
+   "A.logo",
+   "BUTTON.",
+   "INPUT.",
+   "A.ikona-tl",
+   "BUTTON.kosik-tl",
+   "A.",
+   "BUTTON.oblibene-tl"
+  ]
+ },
+ {
+  "name": "katalog",
+  "w": 1920,
+  "sw": 1920,
+  "header": [
+   0,
+   41,
+   1920,
+   67
+  ],
+  "outside": [],
+  "small": [
+   "SPAN.",
+   "A.",
+   "SPAN.odznak top",
+   "SPAN.pod",
+   "SPAN.odznak predobj",
+   "SPAN.odznak",
+   "SPAN.odznak novinka",
+   "H4."
+  ],
+  "touch": [
+   "A.",
+   "A.logo",
+   "BUTTON.",
+   "INPUT.",
+   "A.ikona-tl",
+   "BUTTON.kosik-tl",
+   "A.chip",
+   "BUTTON.tl tl-obrys",
+   "BUTTON.chip",
+   "SELECT.",
+   "BUTTON.oblibene-tl"
+  ]
+ },
+ {
+  "name": "katalog-tisk3d",
+  "w": 1920,
+  "sw": 1920,
+  "header": [
+   0,
+   41,
+   1920,
+   67
+  ],
+  "outside": [],
+  "small": [
+   "SPAN.",
+   "A.",
+   "SPAN.odznak",
+   "SPAN.pod",
+   "SPAN.odznak novinka",
+   "H4."
+  ],
+  "touch": [
+   "A.",
+   "A.logo",
+   "BUTTON.",
+   "BUTTON.aktivni",
+   "INPUT.",
+   "A.ikona-tl",
+   "BUTTON.kosik-tl",
+   "BUTTON.chip aktivni",
+   "BUTTON.chip",
+   "BUTTON.tl tl-obrys",
+   "SELECT.",
+   "BUTTON.oblibene-tl"
+  ]
+ },
+ {
+  "name": "katalog-obleceni",
+  "w": 1920,
+  "sw": 1920,
+  "header": [
+   0,
+   41,
+   1920,
+   67
+  ],
+  "outside": [],
+  "small": [
+   "SPAN.",
+   "A.",
+   "SPAN.odznak top",
+   "SPAN.pod",
+   "H4."
+  ],
+  "touch": [
+   "A.",
+   "A.logo",
+   "BUTTON.aktivni",
+   "BUTTON.",
+   "INPUT.",
+   "A.ikona-tl",
+   "BUTTON.kosik-tl",
+   "BUTTON.chip aktivni",
+   "BUTTON.chip",
+   "BUTTON.tl tl-obrys",
+   "SELECT.",
+   "BUTTON.oblibene-tl"
+  ]
+ },
+ {
+  "name": "mikina",
+  "w": 1920,
+  "sw": 1920,
+  "header": [
+   0,
+   41,
+   1920,
+   67
+  ],
+  "outside": [],
+  "small": [
+   "SPAN.",
+   "A.",
+   "P.galerie-pozn",
+   "BUTTON.text-odkaz maly",
+   "SPAN.pod",
+   "SPAN.odznak top",
+   "H4."
+  ],
+  "touch": [
+   "A.",
+   "A.logo",
+   "BUTTON.",
+   "INPUT.",
+   "A.ikona-tl",
+   "BUTTON.kosik-tl",
+   "BUTTON.chip",
+   "BUTTON.text-odkaz maly",
+   "BUTTON.oblibene-tl"
+  ]
+ },
+ {
+  "name": "dres-black-dogs",
+  "w": 1920,
+  "sw": 1920,
+  "header": [
+   0,
+   41,
+   1920,
+   67
+  ],
+  "outside": [],
+  "small": [
+   "SPAN.",
+   "A.",
+   "P.galerie-pozn",
+   "BUTTON.text-odkaz maly",
+   "SPAN.odznak predobj",
+   "SPAN.pod",
+   "SPAN.odznak novinka",
+   "SPAN.odznak top",
+   "H4."
+  ],
+  "touch": [
+   "A.",
+   "A.logo",
+   "BUTTON.",
+   "INPUT.",
+   "A.ikona-tl",
+   "BUTTON.kosik-tl",
+   "BUTTON.text-odkaz maly",
+   "BUTTON.chip",
+   "BUTTON.oblibene-tl"
+  ]
+ },
+ {
+  "name": "organizer",
+  "w": 1920,
+  "sw": 1920,
+  "header": [
+   0,
+   41,
+   1920,
+   67
+  ],
+  "outside": [],
+  "small": [
+   "SPAN.",
+   "A.",
+   "P.galerie-pozn",
+   "SPAN.odznak",
+   "SPAN.pod",
+   "H4."
+  ],
+  "touch": [
+   "A.",
+   "A.logo",
+   "BUTTON.",
+   "INPUT.",
+   "A.ikona-tl",
+   "BUTTON.kosik-tl",
+   "BUTTON.chip",
+   "BUTTON.oblibene-tl"
+  ]
+ },
+ {
+  "name": "kosik-prazdny",
+  "w": 1920,
+  "sw": 1920,
+  "header": [
+   0,
+   41,
+   1920,
+   67
+  ],
+  "outside": [],
+  "small": [
+   "SPAN.",
+   "A.",
+   "H4."
+  ],
+  "touch": [
+   "A.",
+   "A.logo",
+   "BUTTON.",
+   "INPUT.",
+   "A.ikona-tl",
+   "BUTTON.kosik-tl"
+  ]
+ },
+ {
+  "name": "kosik-plny",
+  "w": 1920,
+  "sw": 1920,
+  "header": [
+   0,
+   41,
+   1920,
+   67
+  ],
+  "outside": [],
+  "small": [
+   "SPAN.",
+   "A.",
+   "H4."
+  ],
+  "touch": [
+   "A.",
+   "A.logo",
+   "BUTTON.",
+   "INPUT.",
+   "A.ikona-tl",
+   "BUTTON.kosik-tl"
+  ]
+ },
+ {
+  "name": "sluzby",
+  "w": 1920,
+  "sw": 1920,
+  "header": [
+   0,
+   41,
+   1920,
+   67
+  ],
+  "outside": [],
+  "small": [
+   "SPAN.",
+   "A.",
+   "SPAN.odznak",
+   "H4."
+  ],
+  "touch": [
+   "A.",
+   "A.logo",
+   "BUTTON.",
+   "INPUT.",
+   "A.ikona-tl",
+   "BUTTON.kosik-tl"
+  ]
+ },
+ {
+  "name": "o-nas",
+  "w": 1920,
+  "sw": 1920,
+  "header": [
+   0,
+   41,
+   1920,
+   67
+  ],
+  "outside": [],
+  "small": [
+   "SPAN.",
+   "A.",
+   "SPAN.odznak",
+   "H4."
+  ],
+  "touch": [
+   "A.",
+   "A.logo",
+   "BUTTON.",
+   "INPUT.",
+   "A.ikona-tl",
+   "BUTTON.kosik-tl"
+  ]
+ },
+ {
+  "name": "plan",
+  "w": 1920,
+  "sw": 1920,
+  "header": [
+   0,
+   41,
+   1920,
+   67
+  ],
+  "outside": [],
+  "small": [
+   "SPAN.",
+   "A.",
+   "SPAN.popisek",
+   "TH.",
+   "TH.cislo",
+   "H4."
+  ],
+  "touch": [
+   "A.",
+   "A.logo",
+   "BUTTON.",
+   "INPUT.",
+   "A.ikona-tl",
+   "BUTTON.kosik-tl"
+  ]
+ }
+]

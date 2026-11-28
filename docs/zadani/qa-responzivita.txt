@@ -1,0 +1,28 @@
+CÍL
+Zkontroluj a oprav zobrazení e-shopu VŠTE (statický web, složka C:/Users/vojta/vste-eshop) na mobilu, tabletu a počítači ve výchozím vzhledu Volný. Web má být bez dlaždic, rámečků a bublin: produkty volně na stránce, tenké linky, velká typografie, málo textu.
+
+JAK WEB SPUSTIT A FOTIT
+Spusť si dočasný server: python -m http.server 5322 --bind 127.0.0.1 (ve složce webu) a po skončení ho ukonči.
+Snímky: msedge.exe (Program Files x86 / Microsoft / Edge / Application) s parametry --headless=new --disable-gpu --hide-scrollbars --window-size=ŠÍŘKA,VÝŠKA --virtual-time-budget=9000 --screenshot=CESTA a adresou http://127.0.0.1:5322/STRÁNKA?vzhled=volny
+Pozor: headless Edge neumí okno užší než asi 500 px. Mobil 375 px proto testuj v iframe o šířce 375 px vloženém do pomocné stránky (pomocné soubory dávej do docs/audit/qa/ a nech je tam).
+Úvodní stránka (index.html) je ze šesti scén řízených posunem (css/sceny.css, proměnná --t). Scény foť tak, že v iframe posuneš stránku do zvolené části scény (viz komentář v css/sceny.css a skript na konci index.html).
+
+CO ZKONTROLOVAT (šířky 375, 768, 1280, 1920)
+Stránky: index.html (všech 6 scén, každá na začátku, uprostřed a na konci posunu, plus spodní mřížky), katalog.html, katalog.html?kat=tisk3d, katalog.html?kat=obleceni, produkt.html?id=mikina, produkt.html?id=dres-black-dogs, produkt.html?id=organizer, kosik.html (prázdný i s položkou – položku přidej přes localStorage klíč vste-eshop-kosik, formát najdeš v js/app.js), sluzby.html, o-nas.html, plan.html.
+Hledej a oprav:
+1. vodorovné přetékání stránky (document.documentElement.scrollWidth větší než šířka okna),
+2. překrývající se nebo oříznuté texty a produkty, text mimo obrazovku, příliš malé písmo (pod 14 px u běžného textu) a příliš malé dotykové plochy (pod 44 px) na mobilu,
+3. prvky, které ve vzhledu Volný pořád vypadají jako dlaždice, rámečky nebo zaoblené bubliny (pozadí, rámeček, zaoblení) – odstraň je ve stylu css/volny.css,
+4. na úvodu: produkt ve scéně musí být na mobilu velký (aspoň polovina výšky obrazovky) a text čitelný, hlavička nesmí nic překrývat, scény se nesmí překrývat se spodními mřížkami,
+5. otevřené prvky: nabídka kategorií (klik na kategorii v hlavičce), mobilní menu, našeptávač hledání, vysunutý košík, filtry v katalogu, dialog Tabulka velikostí – musí být čitelné a celé vidět na 375 i 1280.
+
+CO SMÍŠ MĚNIT
+Jen css/volny.css, css/sceny.css a css/stranky.css (přidávej pravidla na konec s komentářem, co opravují). HTML a JS neměň – pokud je chyba v nich, popiš ji ve zprávě. Neměň data ani obrázky.
+Nesahej na vzhledy sklo a svetly (pravidla piš pod selektor html[data-styl=volny] nebo do css/sceny.css).
+
+JAK OVĚŘIT
+Po opravách pořiď snímky znovu a přeměř přetékání skriptem. Výsledné snímky po opravě ulož do docs/audit/qa/po/ (názvy stránka-šířka.png).
+Spusť taky http://127.0.0.1:5322/docs/testy/regrese.html a http://127.0.0.1:5322/docs/testy/odkazy.html (přes --dump-dom, výsledek je v prvku pre) a vypiš jejich výsledek.
+
+NA KONEC NAPIŠ
+Tabulku nálezů (stránka, šířka, problém, oprava), co jsi neopravil a proč, výsledek obou testů a seznam změněných souborů.
