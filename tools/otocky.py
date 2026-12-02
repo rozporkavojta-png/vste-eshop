@@ -38,7 +38,7 @@ for f in sorted(glob.glob(os.path.join(CIL, "*.mp4"))):
     px = [im.getpixel(p) for p in [(w // 2, 5), (w // 2, h - 6), (w // 2 - 60, 5), (w // 2 + 60, h - 6)]]
     svetla = tuple(sum(c[i] for c in px) // len(px) for i in range(3))
     sv[k] = "#%02x%02x%02x" % svetla
-    bg[k] = "#%02x%02x%02x" % tuple(round(svetla[i] * q) for i, q in enumerate((84 / 126, 15 / 24, 21 / 31)))
+    bg[k] = "#%02x%02x%02x" % tuple(round(svetla[i] * q) for i, q in enumerate((176 / 206, 166 / 197, 152 / 184)))   # poměr kraj/střed světlého pískového pozadí (start_snimky.py)
 open(os.path.join(K, "js", "otocky.js"), "w", encoding="utf-8").write(
     "/* Hotová videa otáčení (img/otocky/<klíč>.mp4, klíč = id fotky produktu nebo jeho barvy) a barva pozadí videa.\n   VYGENEROVÁNO skriptem tools/otocky.py – neupravovat ručně. */\n"
     f"const OTOCKY_HOTOVE = {json.dumps(hotove)};\nconst OTOCKY_BG = {json.dumps(bg)};\nconst OTOCKY_SV = {json.dumps(sv)};\n")

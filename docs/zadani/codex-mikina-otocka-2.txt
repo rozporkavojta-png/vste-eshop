@@ -1,0 +1,48 @@
+ÚKOL: Dočistit opravené video otáčení vínové mikiny a stejně opravit tři další barvy
+
+Složka projektu: C:\Users\vojta\vste-eshop. Navazuješ na hotovou práci jiného Codexu ve složce
+img/raw-hero/otocky-codex (skript prace/otocka.py, výsledek mikina.mp4, přehled mikina-kontrola.jpg).
+Ten vzal původní video img/raw-hero/otocky/mikina.mp4, vymazal z něj špatné linky a nakreslil jednu správnou
+linku po křivkách zadaných na klíčových snímcích. Nejdřív si jeho skript a výsledek prohlédni.
+
+ZÁVAZNÝ VZHLED LINKY (platí pro všechny barvy)
+Přesně JEDNA tenká linka. Začíná u manžety levého rukávu nositele (při pohledu zepředu rukáv vpravo), vede po
+vnější straně rukávu nahoru k rameni, přes rameno na záda a přes horní část zad jednou plynulou vlnou
+k pravému rameni nositele, kde končí. Na pravém rukávu nositele žádná linka není. Nikde jinde žádná linka.
+Vzor: img/terka3/e01-mikina-vinova.jpg (zepředu), img/terka3/60-mikina-zada.jpg (zezadu).
+
+ČÁST A: dočistit vínovou
+V img/raw-hero/otocky-codex/mikina.mp4 je linka správně, ale tam, kde se mazaly původní linky (hlavně pravý
+rukáv nositele a spodní část zad, snímky zhruba 24 až 70), zůstaly viditelné hranaté šmouhy a obdélníkové
+záplaty v látce. Oprav to: mazání udělej jemně jen v úzkém pruhu kolem původní linky (skutečné doplnění
+obrazu z okolí, například cv2.inpaint nebo vyplnění z okolní látky s měkkým okrajem), zachovej stínování
+a záhyby látky, žádné obdélníky s ostrou hranou. Nová linka ať zůstane jako teď (stejná tloušťka, plynulý
+pohyb s látkou). Výsledek ulož znovu jako img/raw-hero/otocky-codex/mikina.mp4 (starý si nech v prace).
+
+ČÁST B: tři další barvy stejným postupem
+Zdroj: img/raw-hero/otocky/mikina-cerna.mp4, mikina-kremova.mp4, mikina-seda.mp4 (každé má linky špatně,
+někde na obou rukávech, někde jinak zkroucené na zádech; každé video má jiný pohyb, křivky si pro každé
+urči zvlášť podle snímků).
+Výstup: img/raw-hero/otocky-codex/mikina-cerna.mp4, mikina-kremova.mp4, mikina-seda.mp4.
+Barvy podle nového návrhu:
+- černá mikina (vzor img/terka3/e02-mikina-cerna.jpg): linka KRÉMOVĚ BÍLÁ, logo VŠTE na hrudi BÍLÉ
+  (ve zdrojovém videu je linka i logo červené, obojí přebarvi na bílou ve všech snímcích)
+- šedá mikina (vzor img/terka3/e04-mikina-seda.jpg): linka BÍLÁ, logo BÍLÉ (ve zdroji červené, přebarvi)
+- krémová mikina (vzor img/terka3/e03-mikina-kremova.jpg): linka VÍNOVÁ, logo VÍNOVÉ (zůstává)
+První snímek černé a šedé má vypadat stejně jako nové startovní snímky img/raw-hero/start/mikina-cerna.png
+a img/raw-hero/start/mikina-seda.png (bílé logo, bílá linka na rukávu vpravo).
+
+SPOLEČNÉ POŽADAVKY
+- rozlišení, délku a počet snímků nech stejné jako má zdrojové video, bez zvuku, H.264 mp4, vysoká kvalita (crf 14 až 16)
+- mikina, pozadí a pohyb se jinak nemění
+- nepřepisuj nic mimo img/raw-hero/otocky-codex/, nic necommituj a nepushuj
+- žádní lidé ani ruce
+
+OVĚŘENÍ
+Pro každé ze čtyř videí vytáhni 12 snímků rovnoměrně po celé délce ve velikosti aspoň 480 px na snímek,
+prohlédni si je ve zvětšení a zkontroluj: jediná linka, správná barva linky i loga, žádné šmouhy, záplaty
+ani zbytky starých linek, linka neposkakuje. Přehledy ulož jako img/raw-hero/otocky-codex/<název>-kontrola.jpg.
+Když něco nesedí, oprav a zkus znovu.
+
+NA KONCI NAPIŠ: které soubory vznikly, jak jsi mazal a kreslil, co jsi ověřil a co zůstalo slabší (u které barvy
+a na kterých snímcích).

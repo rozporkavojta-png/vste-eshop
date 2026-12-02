@@ -1,0 +1,59 @@
+ÚKOL: Video otáčení mikiny VŠTE o 360 stupňů se SPRÁVNOU linkou (vlnou)
+
+Složka projektu: C:\Users\vojta\vste-eshop (statický e-shop, nic jiného v něm neměň).
+
+PROČ
+Na úvodní stránce e-shopu se mikina otáčí podle posunu stránky. Otáčení je video, které se převíjí.
+Současné video (img/raw-hero/otocky/mikina.mp4, udělal ho jiný generátor) má chybu: bílá linka je na OBOU rukávech
+a na zádech se kroutí jinak než v návrhu. Potřebujeme nové video, kde je linka přesně podle návrhu.
+
+JAK MÁ MIKINA VYPADAT (závazné)
+Podklady si prohlédni:
+- img/terka3/e01-mikina-vinova.jpg  = mikina zepředu (závazný vzhled)
+- img/terka3/60-mikina-zada.jpg     = mikina zezadu (závazný vzhled)
+- img/terka3/e06-mikina-detail.jpg  = detail loga a linky
+- img/raw-hero/start/mikina.png     = první snímek současného videa (pozadí, velikost a umístění mikiny v záběru)
+- img/raw-hero/otocky/mikina.mp4    = současné video (dobrý je styl, světlo a pozadí, špatná je linka)
+
+Mikina: vínová (#A31B1F), volnější unisex střih, kapuce, klokaní kapsa, šňůrky v barvě mikiny.
+Na hrudi malé bílé logo VŠTE s obloučkem (na levé straně hrudi nositele, při pohledu zepředu je vpravo od středu).
+LINKA: přesně JEDNA tenká bílá linka. Začíná u manžety levého rukávu nositele (při pohledu zepředu je to rukáv
+vpravo), vede po vnější straně tohoto rukávu nahoru k rameni, přes rameno přejde na záda a přes horní část zad
+vede jednou plynulou vlnou k pravému rameni nositele, kde končí.
+Na druhém rukávu (pravý rukáv nositele) žádná linka NENÍ. Zepředu není linka nikde jinde než na tom jednom rukávu.
+Žádná druhá linka, žádné zdvojení, žádné další pruhy, žádné nápisy navíc.
+
+CO MÁ VZNIKNOUT
+Soubor img/raw-hero/otocky-codex/mikina.mp4:
+- mikina se vznáší uprostřed záběru (jako na neviditelné figuríně, BEZ člověka, bez rukou, bez ramínka) a plynule
+  se otočí kolem svislé osy o celých 360 stupňů stálou rychlostí, bez zrychlování a zpomalování
+- začíná pohledem přesně zepředu a končí zase pohledem zepředu (poslední snímek navazuje na první)
+- kamera stojí, mikina se nepřibližuje ani nevzdaluje, celá se vejde do středového čtverce záběru s okrajem
+- pozadí: stejné tmavě vínové studiové pozadí jako v img/raw-hero/start/mikina.png, bez podlahy a bez předmětů
+- 1920 x 1080 (nebo čtverec aspoň 1080 x 1080), 4 sekundy, aspoň 24 snímků za sekundu, bez zvuku, H.264 mp4
+- fotorealistický vzhled látky, ostrý obraz
+
+JAK NA TO
+Způsob je na tobě. Pokud máš k dispozici generátor videa, použij ho (jako první snímek můžeš dát
+img/raw-hero/start/mikina.png nebo vlastní správně nakreslený pohled zepředu). Pokud generátor videa nemáš,
+udělej to jinak, například vygeneruj přesné pohledy a z nich slož otáčení, nebo postav 3D model s látkovou
+texturou a vyrenderuj otočku (Blender je na počítači nainstalovaný). Rozhodující je výsledek: plynulé otáčení
+a správná jediná linka ve všech úhlech.
+
+CO NESMÍŠ
+- neměň a nepřepisuj žádné stávající soubory projektu (hlavně ne img/raw-hero/otocky/mikina.mp4 a img/otocky)
+- nové soubory dávej jen do img/raw-hero/otocky-codex/ (pracovní soubory do podsložky prace)
+- žádní lidé, ruce ani obličeje v obraze
+- nic necommituj a nepushuj
+
+OVĚŘENÍ
+Z hotového videa vytáhni 8 snímků rovnoměrně po celé délce (ffmpeg je nainstalovaný), prohlédni si je a zkontroluj:
+linka je jen jedna, na jednom rukávu a přes záda, na druhém rukávu není, logo je čitelné, mikina se otočí
+dokola a konec navazuje na začátek. Když to nesedí, oprav to a zkus znovu.
+Přehled 8 snímků ulož jako img/raw-hero/otocky-codex/mikina-kontrola.jpg.
+
+NA KONCI NAPIŠ
+- jakým způsobem jsi video udělal (jaký nástroj nebo generátor)
+- které soubory vznikly
+- co jsi ověřil a jestli linka sedí ve všech úhlech
+- co se nepovedlo nebo co je slabší

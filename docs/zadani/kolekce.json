@@ -1,7 +1,7 @@
 {
  "mikina": {
   "nazev": "Mikina přes hlavu",
-  "popis": "Volnější unisex mikina s kapucí a klokaní kapsou. Malé logo na hrudi a výrazná vlna, která vede od manžety po rukávu přes rameno až přes záda.",
+  "popis": "Volnější unisex mikina s kapucí a klokaní kapsou. Malé logo na hrudi a jedna vlna, která vede od manžety po rukávu přes rameno až přes záda.",
   "stitek": "Z jižních Čech",
   "tag": "Nejžádanější oblečení",
   "barvy": [
@@ -39,9 +39,9 @@
    "max": 12,
    "vzor": "T.K. 2027"
   },
-  "dodavatel": "Kdo to dodá: Mikiny bez potisku (např. Malfini přes tisknisi, ČB). Výšivka v Budějovicích (např. Vytvoř Si Potisk – ověřit), potisk tisknisi nebo školní lis.",
-  "nakup": "Nákup: potisk cca 300 Kč, výšivka cca 380 Kč",
-  "zajem": 76
+  "dodavatel": "Kdo to dodá: Mikiny bez potisku přes tisknisi (České Budějovice, textil Malfini), potisk u tisknisi, výšivka u budějovické firmy Reklama Smrček.",
+  "nakup": "Nákup: potisk cca 380 Kč, výšivka cca 460 Kč",
+  "zajem": 74
  },
  "ksilt": {
   "nazev": "Kšiltovka",
@@ -66,26 +66,21 @@
   "volby": [
    [
     "Potisk",
-    279
+    349
    ],
    [
     "Výšivka",
-    349
+    429
    ]
   ],
-  "pers": {
-   "nazev": "Ročník nebo iniciály vzadu (výšivka)",
-   "cena": 79,
-   "max": 8,
-   "vzor": "2027"
-  },
+  "pers": null,
   "dodavatel": "Kdo to dodá: Kšiltovky Malfini (tisknisi je nabízí i s potiskem od 213 Kč), výšivka v Budějovicích.",
-  "nakup": "Nákup: potisk cca 150 Kč, výšivka cca 190 Kč",
-  "zajem": 33
+  "nakup": "Nákup: potisk cca 213–227 Kč, výšivka cca 280 Kč",
+  "zajem": 32
  },
  "taska": {
   "nazev": "Plátěná taška",
-  "popis": "Taška ze 100% bavlny s vnitřní kapsou a dlouhými uchy. Malé logo nahoře a jemná tenká vlna přes spodní část. Dvě varianty: kontrastní linka, nebo tón v tónu.",
+  "popis": "Taška ze 100% bavlny s vnitřní kapsou a dlouhými uchy. Malé logo nahoře a jemná tenká vlna přes spodní část.",
   "stitek": "Z jižních Čech",
   "tag": "",
   "barvy": [
@@ -112,13 +107,13 @@
    "vzor": "Tereza"
   },
   "dodavatel": "Kdo to dodá: tisknisi, České Budějovice – taška LUISA s potiskem (81–108 Kč/ks). Limitovaná ručně tištěná edice pro firmy od chráněné dílny Diakonie Rolnička.",
-  "nakup": "Nákup: cca 81–108 Kč",
-  "zajem": 49
+  "nakup": "Nákup: cca 86–108 Kč",
+  "zajem": 48
  },
  "sala": {
   "nazev": "Šála",
   "popis": "Pletená šála s pruhy a třásněmi. Jen pruhy a malé pletené logo dole nad třásněmi, bez vlny.",
-  "stitek": "",
+  "stitek": "Česká výroba",
   "tag": "",
   "barvy": [
    [
@@ -139,12 +134,12 @@
   ],
   "pers": null,
   "dodavatel": "Kdo to dodá: KAMA – česká rodinná pletárna, plete šály na zakázku pro týmy a školy.",
-  "nakup": "Nákup: cca 180–250 Kč",
-  "zajem": 32
+  "nakup": "Nákup: cca 250 Kč",
+  "zajem": 29
  },
  "dres": {
   "nazev": "Dres Black Dogs",
-  "popis": "Hokejový dres univerzitního týmu. Jen na předobjednávku před sezónou.",
+  "popis": "Hokejový dres univerzitního týmu VŠTE Black Dogs Budweis podle skutečného dresu: černý se světle modrým límcem a pruhy, na hrudi psaný nápis Budweis a znak týmu. Jméno a číslo v ceně, jen na předobjednávku před sezónou.",
   "stitek": "",
   "tag": "",
   "barvy": [
@@ -166,13 +161,13 @@
    "max": 14,
    "vzor": "NOVÁK 17"
   },
-  "dodavatel": "Kdo to dodá: Specializovaný výrobce hokejových dresů na zakázku (vybrat).",
-  "nakup": "Nákup: cca 600–800 Kč",
-  "zajem": 37
+  "dodavatel": "Kdo to dodá: Jersey53, výrobce sportovních dresů na zakázku (Rousínov u Brna). Nutný souhlas klubu s použitím loga.",
+  "nakup": "Nákup: cca 800 Kč",
+  "zajem": 38
  },
  "balicek": {
   "nazev": "Startovací balíček pro prváky",
-  "popis": "Zápisník, propiska, pouzdro na ISIC se šňůrkou, lahev, samolepky a kartička „Vítej na VŠTE“.",
+  "popis": "Krémová krabice s víkem: zápisník, 3 tužky, propiska, 2 zvýrazňovače, guma, pouzdro na ISIC se šňůrkou, samolepky a kartička „Vítej na VŠTE“. Plná verze má navíc nerezovou lahev a malou plátěnou tašku.",
   "stitek": "Z jižních Čech",
   "tag": "",
   "barvy": [
@@ -185,7 +180,11 @@
   "volby": [
    [
     "Základní",
-    449
+    499
+   ],
+   [
+    "Plný (s lahví a taškou)",
+    899
    ]
   ],
   "pers": {
@@ -194,13 +193,13 @@
    "max": 14,
    "vzor": "Jakub"
   },
-  "dodavatel": "Kdo to dodá: Skoro celý z Budějovic: krabice, šňůrka a samolepky tisknisi, tužky Koh-i-noor Hardtmuth (poptávka), drip káva Kmen Coffee Roasters.",
-  "nakup": "Nákup: cca 220–260 Kč",
-  "zajem": 56
+  "dodavatel": "Kdo to dodá: Skoro celý z Budějovic: krabice, šňůrky, samolepky a zápisníky tisknisi, tužky Koh-i-noor Hardtmuth, kartičku tiskárna Posekaný. Balí studenti ve škole.",
+  "nakup": "Nákup: základní cca 339 Kč, plný cca 546 Kč",
+  "zajem": 54
  },
  "hra": {
   "nazev": "Karetní hra Zkouškové",
-  "popis": "Dvě verze na porovnání: karetní hra o přežití zkouškového, nebo desková ve stylu Člověče, nezlob se. Pravidla obou najdeš níž.",
+  "popis": "Karetní hra o přežití zkouškového pro 2–5 hráčů od 18 let. Zapiš si předměty, nauč se je a slož je dřív než ostatní. Kdo první nasbírá 20 kreditů, vyhrává.",
   "stitek": "Z jižních Čech",
   "tag": "",
   "barvy": [
@@ -209,57 +208,17 @@
     "#EFE6D6"
    ]
   ],
-  "volbyNazev": "Verze",
+  "volbyNazev": "Edice",
   "volby": [
    [
-    "Karetní",
+    "Základní",
     299
-   ],
-   [
-    "Desková (Nezlob se)",
-    449
    ]
   ],
   "pers": null,
-  "dodavatel": "Kdo to dodá: Plán a krabička v budějovické tiskárně (tisknisi / Posekaný – ověřit), figurky na školní 3D tiskárně.",
-  "nakup": "Nákup: cca 180–250 Kč",
+  "dodavatel": "Kdo to dodá: Karty a krabička s ražbou v budějovické tiskárně Posekaný, případně tisknisi. Pravidla, texty a grafiku děláme sami.",
+  "nakup": "Nákup: cca 145 Kč při 300 ks",
   "zajem": 51
- },
- "power": {
-  "nazev": "Powerbanka 10 000 mAh",
-  "popis": "Tenká matná powerbanka s USB-C, nabije telefon zhruba dvakrát.",
-  "stitek": "",
-  "tag": "",
-  "barvy": [
-   [
-    "Černá",
-    "#1d1d1f"
-   ],
-   [
-    "Vínová",
-    "#A31B1F"
-   ],
-   [
-    "Krémová",
-    "#EFE6D6"
-   ]
-  ],
-  "volbyNazev": "Provedení loga",
-  "volby": [
-   [
-    "Gravír",
-    399
-   ]
-  ],
-  "pers": {
-   "nazev": "Jméno (gravír)",
-   "cena": 49,
-   "max": 14,
-   "vzor": "Tereza"
-  },
-  "dodavatel": "Kdo to dodá: Dodavatel reklamních předmětů, gravírování školním laserem.",
-  "nakup": "Nákup: cca 200–250 Kč",
-  "zajem": 60
  },
  "hrnek": {
   "nazev": "Termohrnek",
@@ -322,12 +281,12 @@
    "vzor": "Tereza"
   },
   "dodavatel": "Kdo to dodá: Hrnky bez potisku od tisknisi (142–293 Kč), gravírování školním laserem.",
-  "nakup": "Nákup: cca 150–220 Kč",
-  "zajem": 49
+  "nakup": "Nákup: cca 155–234 Kč",
+  "zajem": 48
  },
  "lahev": {
-  "nazev": "Lahev",
-  "popis": "Klasická nerezová lahev 750 ml s matným lakem. Malé gravírované logo, zvlášť jemná obíhající vlna, jméno na přání.",
+  "nazev": "Nerezová lahev",
+  "popis": "Jednoplášťová nerezová lahev 820 ml se šroubovacím uzávěrem. Malé gravírované logo, zvlášť jemná obíhající vlna, jméno na přání.",
   "stitek": "Z jižních Čech",
   "tag": "",
   "barvy": [
@@ -347,7 +306,7 @@
   "volbyNazev": "Provedení",
   "volby": [
    [
-    "Klasická 750 ml",
+    "820 ml",
     349
    ]
   ],
@@ -357,8 +316,60 @@
    "max": 14,
    "vzor": "Jakub"
   },
-  "dodavatel": "Kdo to dodá: Lahve bez potisku od dodavatele (např. tisknisi), gravírování školním laserem od 1 kusu.",
-  "nakup": "Nákup: cca 130–250 Kč",
-  "zajem": 41
+  "dodavatel": "Kdo to dodá: Lahev Guzzle 820 ml od českého dodavatele Sketch, logo i jméno gravírujeme školním laserem od 1 kusu.",
+  "nakup": "Nákup: cca 121 Kč",
+  "zajem": 40
+ },
+ "organizer": {
+  "nazev": "Organizér Poskládej si svůj stůl",
+  "popis": "Modulární organizér na pracovní stůl ze školní 3D tiskárny. Moduly mají stejnou hloubku 9,5 cm a zasouvají se do sebe skrytou rybinou, takže si stůl poskládáš v libovolném pořadí. Tiskne se až na objednávku.",
+  "stitek": "Z jižních Čech",
+  "tag": "3D tisk ze školy",
+  "barvy": [
+   [
+    "Tři barvy",
+    "conic-gradient(#E6D9C0 0 33.3%, #8A2334 0 66.6%, #8FA688 0)"
+   ],
+   [
+    "Krémová",
+    "#E6D9C0"
+   ],
+   [
+    "Vínová",
+    "#8A2334"
+   ],
+   [
+    "Šalvějová",
+    "#8FA688"
+   ]
+  ],
+  "volbyNazev": "Modul nebo sada",
+  "volby": [
+   [
+    "Sada Studijní (3 moduly)",
+    449
+   ],
+   [
+    "Kalíšek na tužky",
+    149
+   ],
+   [
+    "Stojánek na telefon",
+    199
+   ],
+   [
+    "Zásobník na bločky",
+    149
+   ]
+  ],
+  "pers": {
+   "nazev": "Jméno na stojánku (tisk tón v tónu)",
+   "cena": 49,
+   "max": 12,
+   "vzor": "Tereza"
+  },
+  "dodavatel": "Kdo to dodá: Vyrábíme sami na školních 3D tiskárnách, navrženo studenty VŠTE. Filament PLA od českého výrobce (Prusament).",
+  "nakup": "Náklad na modul: cca 25–45 Kč (filament, energie, obal)",
+  "zajem": null
  }
 }

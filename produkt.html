@@ -8,7 +8,7 @@
 <link rel="icon" href="img/logo/vste-logo.svg">
 <link rel="stylesheet" href="css/styl.css">
 <link rel="stylesheet" href="css/stranky.css">
-<script src="js/data.js"></script><script src="js/faze1.js"></script><script src="js/otocky.js"></script><script src="js/kolekce.js"></script><script src="js/fotky.js"></script><script src="js/ikony.js"></script><script src="js/app.js"></script>
+<script src="js/data.js"></script><script src="js/faze1.js"></script><script src="js/otocky.js"></script><script src="js/kolekce.js"></script><script src="js/fotky.js"></script><script src="js/ikony.js"></script><script src="js/app.js"></script><script src="js/pravidla.js"></script>
 </head>
 <body>
 <div id="hlavicka"></div>
@@ -45,9 +45,13 @@ if (!p) {
     fotky.splice(1, 0, { src: `modely/nahled-${p.id}.png`, model: `modely/${p.id}.glb`, popis: "3D – otoč si ho", typ: "3d" });
     const sk = document.createElement("script"); sk.type = "module"; sk.src = "js/vendor/model-viewer.min.js"; document.head.append(sk);
   }
-  let aktFoto = Math.max(0, fotky.findIndex(f => f.varianta && f.varianta === v));
+  /* organizér: tři 3D díly, které jdou kliknutím rozložit (js/organizer3d.js se načte až tady) */
+  const jeStul = p.id === "organizer"; let stul3d = null;
+  if (jeStul) fotky.unshift({ src: pack(p.id), popis: "3D – rozlož si ho", typ: "stul3d" });
+  let aktFoto = jeStul ? 0 : Math.max(0, fotky.findIndex(f => f.varianta && f.varianta === v));
   const hlavni = () => { const f = fotky[aktFoto];
     if (f?.typ === "otocka") return `<video class="otocka-detail" id="otocka-detail" muted playsinline preload="auto" src="img/otocky/${otKlic()}.mp4" aria-label="${esc(p.nazev)} – otáčení"></video><span class="napoveda-3d">Táhni do stran a otoč si ho</span>`;
+    if (f?.typ === "stul3d") return `<div class="stul3d" id="stul3d-detail"><img src="${f.src}" alt="${esc(p.nazev)}" width="900" height="900"></div><span class="napoveda-3d">Klikni a rozlož · táhni a otoč</span>`;
     if (f?.typ === "3d") return `<model-viewer src="${f.model}" poster="${f.src}" alt="${esc(p.nazev)} – 3D model" ar ar-modes="webxr scene-viewer quick-look" camera-controls auto-rotate auto-rotate-delay="800" rotation-per-second="24deg" shadow-intensity="0.9" exposure="1.05" interaction-prompt="auto" touch-action="pan-y"></model-viewer><span class="napoveda-3d">Táhni myší nebo prstem a otoč si ho</span>`;
     return f
     ? `<img class="${f.typ === "foto" ? "scena-render" : ""}" ${f.typ === "produkt" ? `style="view-transition-name:p-${p.id}"` : ""} src="${f.src}" alt="${esc(p.nazev)} – ${esc(f.popis)}" width="900" height="900">` : ikona(p.ikona); };
@@ -68,7 +72,7 @@ if (!p) {
     <div class="galerie">
       <div id="render" class="hlavni-render" ${fotky.length > 1 ? 'tabindex="0" role="group" aria-label="Galerie produktu"' : ""}>${hlavni()}</div>
       ${fotky.length > 1 ? `<div class="miniatury" role="group" aria-label="Fotky produktu">${fotky.map((f, i) =>
-        `<button type="button" data-foto="${i}" class="${f.typ === "foto" || f.typ === "otocka" ? "scena-mini" : f.typ === "3d" ? "mini-3d" : ""}${f.typ === "otocka" ? " mini-360" : ""}" aria-label="${esc(f.popis)}" aria-pressed="${i === aktFoto}"><img src="${f.src}" alt="" loading="lazy"><span>${esc(f.popis)}</span></button>`).join("")}</div>
+        `<button type="button" data-foto="${i}" class="${f.typ === "foto" || f.typ === "otocka" ? "scena-mini" : f.typ === "3d" || f.typ === "stul3d" ? "mini-3d" : ""}${f.typ === "otocka" ? " mini-360" : ""}" aria-label="${esc(f.popis)}" aria-pressed="${i === aktFoto}"><img src="${f.src}" alt="" loading="lazy"><span>${esc(f.popis)}</span></button>`).join("")}</div>
       <p class="galerie-pozn">${pocetFoto.produkt ? `${pocetFoto.produkt}× bez pozadí` : ""}${pocetFoto.produkt && pocetFoto.foto ? " · " : ""}${pocetFoto.foto ? `${pocetFoto.foto}× s pozadím` : ""} · vizualizace, skutečný produkt se může lišit</p>` : ""}
     </div>
     <section class="nakup-panel">
@@ -99,6 +103,7 @@ if (!p) {
       </div>
     </section>
   </div>
+  ${p.id === "zkouskove" && typeof PRAVIDLA_HRY !== "undefined" ? PRAVIDLA_HRY : ""}
   <section class="souvisejici"><h2>Hodí se k tomu</h2><div class="mrizka" id="souvisejici"></div></section>
   <div class="mobil-nakup" hidden><strong id="mobil-cena"></strong><button type="button" id="mobil-cta" class="tl tl-hlavni">Do košíku</button></div>
   <dialog id="velikosti-dialog" aria-labelledby="velikosti-nadpis">
@@ -118,7 +123,9 @@ if (!p) {
         o.akt += (o.cil - o.akt) * .25; const t = (((o.akt % 1) + 1) % 1) * (d - .07); if (!c.seeking && Math.abs(c.currentTime - t) > .004) c.currentTime = t; }
       requestAnimationFrame(samo); };
     requestAnimationFrame(samo); };
-  const ukazFoto = i => { aktFoto = i; $("#render").innerHTML = hlavni(); zapojOtocku(); $$("[data-foto]").forEach(b => b.setAttribute("aria-pressed", +b.dataset.foto === i)); };
+  const zapojStul = () => { const el = $("#stul3d-detail"); stul3d?.znic?.(); stul3d = null; if (!el) return;
+    import("./js/organizer3d.js").then(m => m.vytvorStul(el, { svetle: true, dalka: .84 })).then(o => { if (!document.body.contains(el)) return o.znic(); stul3d = o; el.classList.add("bezi"); o.barva(v); }).catch(() => {}); };
+  const ukazFoto = i => { aktFoto = i; $("#render").innerHTML = hlavni(); zapojOtocku(); zapojStul(); $$("[data-foto]").forEach(b => b.setAttribute("aria-pressed", +b.dataset.foto === i)); };
   const render = $("#render");
   const posunFoto = smer => ukazFoto((aktFoto + smer + fotky.length) % fotky.length);
   $(".galerie").addEventListener("keydown", e => {
@@ -166,7 +173,7 @@ if (!p) {
   $("#obsah").addEventListener("click", e => {
     const a = e.target.closest("[data-v]"), b = e.target.closest("[data-vel]"), f = e.target.closest("[data-foto]"), vo = e.target.closest("[data-volba]");
     if (vo) { volba = vo.dataset.volba; const fv = p.fotoVolby?.[volba], cil = pack(fv || fotoId(p, v) || p.id), k = fotky.findIndex(x => x.src === cil); if (k >= 0) ukazFoto(k); aktualizuj(); }
-    if (a) { v = a.dataset.v; const i = fotky.findIndex(x => x.varianta === v); if (i >= 0) ukazFoto(i);
+    if (a) { v = a.dataset.v; const i = jeStul ? -1 : fotky.findIndex(x => x.varianta === v); if (i >= 0) ukazFoto(i); if (jeStul) { if (aktFoto) ukazFoto(0); stul3d?.barva(v); }
       $("#chyba-v").textContent = ""; $("#volba-v").classList.remove("neplatne"); aktualizuj(); }
     if (b) { vel = b.dataset.vel; $("#chyba-vel").textContent = ""; $("#volba-vel").classList.remove("neplatne"); aktualizuj(); }
     if (f) ukazFoto(+f.dataset.foto);
@@ -191,10 +198,10 @@ if (!p) {
   $("#zavrit-dialog").onclick = () => $("#velikosti-dialog").close();
 
   const pary = { mikina: ["ksiltovka", "taska"], ksiltovka: ["mikina"], "dres-black-dogs": ["sala-black-dogs", "maskot-3d", "flexi-pes"], "sala-black-dogs": ["dres-black-dogs"],
-    termohrnek: ["lahev"], lahev: ["termohrnek"], starterpack: ["zkouskove", "powerbanka"], zkouskove: ["starterpack"], powerbanka: ["stojanek-mobil", "klipy-kabely"] };
+    termohrnek: ["lahev"], lahev: ["termohrnek"], starterpack: ["zkouskove", "lahev"], zkouskove: ["starterpack"], organizer: ["starterpack", "zkouskove"] };
   const navrhy = [...(pary[p.id] || []).map(produkt).filter(Boolean), ...PRODUKTY.filter(x => x.kat === p.kat && x.podkat === p.podkat), ...PRODUKTY.filter(x => x.kat === p.kat), ...TOP10], ids = new Set([p.id]);
   $("#souvisejici").innerHTML = navrhy.filter(x => !ids.has(x.id) && ids.add(x.id)).slice(0, 4).map(kartaProduktu).join("");
-  aktualizuj();
+  aktualizuj(); zapojStul();
 }
 </script>
 </body>

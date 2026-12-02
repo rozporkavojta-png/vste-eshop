@@ -1,0 +1,33 @@
+ÚKOL: Tři obrázky mikiny ZEZADU v dalších barvách (generátor obrázků, ne skript)
+
+Složka projektu: C:\Users\vojta\vste-eshop
+
+VZOR
+img/raw/mikina-zada.png je hotový obrázek vínové mikiny zezadu na průhledném pozadí. Po zádech vede přesně
+JEDNA tenká linka: začíná u manžety rukávu, který je na obrázku VLEVO, vede po vnější straně rukávu nahoru
+k rameni a přes horní část zad jednou plynulou vlnou k pravému rameni, kde končí. Rukáv vpravo je prázdný.
+Nikde jinde žádná linka, na zádech žádné logo ani text.
+Další vzor téhož: img/terka3/e05-mikina-cerna-zada.jpg (černá zezadu).
+Pohled zepředu na jednotlivé barvy (kvůli odstínu látky a barvě linky): img/raw/mikina-cerna.png,
+img/raw/mikina-kremova.png, img/raw/mikina-seda.png.
+
+CO VYTVOŘIT
+Generátorem obrázků vytvoř tři nové obrázky podle vzoru img/raw/mikina-zada.png. Stejný střih, stejná póza,
+stejný úhel pohledu přímo zezadu, stejná velikost a umístění mikiny v obrázku, stejný průběh linky, stejný
+styl čistého 3D produktového renderu s měkkým světlem. Mění se jen barva látky a barva linky:
+1. img/raw/mikina-cerna-zada.png    černá látka, linka krémově bílá
+2. img/raw/mikina-kremova-zada.png  krémová látka (jako img/raw/mikina-kremova.png), linka vínová
+3. img/raw/mikina-seda-zada.png     šedý melír (jako img/raw/mikina-seda.png), linka bílá
+
+POŽADAVKY
+- průhledné pozadí (PNG s alfa kanálem), čisté okraje bez světlého lemu, žádný stín na pozadí
+- velikost stejná jako vzor (nebo aspoň 1024 px na delší stranu), celá mikina v záběru
+- přesně jedna linka, stejně tenká jako ve vzoru, nepřerušená, na rukávu vpravo nic
+- žádní lidé, žádné ruce, žádná figurína, žádný text ani logo
+- nepřepisuj žádný existující soubor, nic necommituj a nepushuj
+
+OVĚŘENÍ
+Každý obrázek si otevři a zkontroluj: jediná linka od manžety levého rukávu přes záda k pravému rameni,
+správná barva látky i linky, průhledné pozadí, nic navíc. Když něco nesedí, vygeneruj znovu.
+
+NA KONCI NAPIŠ: které soubory vznikly, jejich rozměry a co jsi u každého ověřil.

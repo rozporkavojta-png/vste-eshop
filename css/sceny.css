@@ -329,3 +329,30 @@ html .s-prod .scena-produkt .scena-foto { position: relative; z-index: 1; }
 .s-prod .scena-text { container-type: inline-size; width: 100%; }
 html[data-svet="vino"] .scena.s-prod h2 { white-space: nowrap; text-wrap: nowrap; font-size: clamp(30px, min(6.6vw, 13vh, 15.5cqw), 116px); }
 @media (max-width: 860px) { html[data-svet="vino"] .scena.s-prod h2 { font-size: clamp(28px, min(10.5vw, 15.5cqw), 58px); } }
+
+/* ---- v14: scény s videem mají vždy vínové pozadí, takže i ve světlém vzhledu musí mít světlý text ---- */
+html .s-prod.ma-video { --ink: #fff !important; color: #fff; }
+html .s-prod.ma-video :is(h2, .scena-cena, .scena-odkaz, .nadpisek, .barva-nazev, .posun-napoveda) { color: #fff !important; }
+html .s-prod.ma-video .nadpisek, html .s-prod.ma-video .barva-nazev { opacity: .75; }
+
+/* ---------- v15: organizér jako 3D model (js/organizer3d.js) ---------- */
+.stul3d { position: absolute; inset: -4% -10%; z-index: 2; opacity: 0; transition: opacity .6s; }
+.stul3d canvas { display: block; width: 100%; height: 100%; outline-offset: -4px; cursor: grab; }
+.s-prod.ma-3d.bezi .stul3d { opacity: 1; }
+.s-prod.ma-3d .barvy button { background: var(--b); }
+.stul3d-napoveda { position: absolute; left: 50%; bottom: 4%; transform: translateX(-50%); z-index: 3; font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; color: #fff; opacity: .7; white-space: nowrap; pointer-events: none; }
+@media (max-width: 860px) { .stul3d { inset: 0 -2%; } .stul3d-napoveda { bottom: 0; font-size: .68rem; } }
+
+/* ---------- v16: světlé pískové pozadí scén (videa i 3D), aby byly produkty dobře vidět → tmavý text ---------- */
+html .s-prod { --bg: var(--video-bg, #b0a698) !important; }
+html .s-prod.ma-video, html .s-prod.s-tymy { --ink: #1c1b1a !important; color: #1c1b1a; }
+html .s-prod.ma-video :is(h2, .scena-cena, .scena-odkaz, .nadpisek, .barva-nazev, .posun-napoveda),
+html .s-prod.s-tymy :is(h2, .scena-cena, .scena-odkaz, .nadpisek, label) { color: #1c1b1a !important; }
+html .s-prod.ma-video .nadpisek, html .s-prod.ma-video .barva-nazev { opacity: .7; }
+html .s-prod.s-tymy .scena-produkt::before { content: ""; position: absolute; left: 50%; top: -60vh; bottom: -60vh; width: calc(min(100%, 74vh, 720px) * 1.778); transform: translateX(-50%); pointer-events: none; z-index: 0;
+  background: linear-gradient(to right, transparent 3%, color-mix(in srgb, var(--video-sv) 72%, transparent) 21%, var(--video-sv) 44%, var(--video-sv) 56%, color-mix(in srgb, var(--video-sv) 72%, transparent) 79%, transparent 97%); }
+html .s-prod.s-tymy .otocka { position: relative; z-index: 1; }
+html .s-prod.s-tymy .dres-pole input { color: #1c1b1a; border-color: rgba(28, 27, 26, .45); background: rgba(255, 255, 255, .35); }
+.dres-cislo { -webkit-text-stroke: 0; text-shadow: none; }
+.stul3d-napoveda { color: #1c1b1a; }
+html .s-prod .scena-foto { filter: drop-shadow(0 26px 26px rgba(60, 45, 30, .22)); }

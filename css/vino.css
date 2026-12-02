@@ -137,3 +137,8 @@ html[data-svet="vino"] .foto5 .radek span, html[data-svet="vino"] .tisk5-odkazy 
 html[data-svet="vino"] .scena h2 { font-size: clamp(48px, min(8vw, 15vh), 132px); }
 html[data-svet="vino"] .s-tymy h2 { font-size: clamp(44px, min(6.4vw, 11.5vh), 104px); }
 @media (max-width: 860px) { html[data-svet="vino"] .scena h2, html[data-svet="vino"] .s-tymy h2 { font-size: clamp(38px, 11vw, 64px); } }
+
+/* ---------- v16: za produkty v mřížce měkké světlé pískové světlo (bez hran), aby byly na vínové dobře vidět ---------- */
+html[data-svet="vino"][data-styl] .karta .karta-obr { background: radial-gradient(74% 68% at 50% 52%, rgba(216, 207, 194, .88), rgba(216, 207, 194, .5) 46%, rgba(216, 207, 194, 0) 86%) !important; }
+html[data-svet="vino"] .karta-obr > img:not(.akce-foto) { filter: drop-shadow(0 16px 16px rgba(40, 20, 15, .3)); }
+html[data-svet="vino"] .karta:hover .karta-obr > img:not(.akce-foto) { filter: drop-shadow(0 24px 22px rgba(40, 20, 15, .36)); }

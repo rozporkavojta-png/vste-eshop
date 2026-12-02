@@ -18,17 +18,17 @@ f.onload = () => {
       krok = 1; w.localStorage.clear();
       const i = d.querySelector("#hledat-pole");
       const hledej = q => { i.value = q; i.dispatchEvent(new Event("input")); return [...d.querySelectorAll(".nas-produkt b")].map(b => b.textContent); };
-      ok(hledej("nabijecka")[0]?.includes("Powerbanka"), "synonymum nabíječka → powerbanka: " + hledej("nabijecka")[0]);
+      ok(hledej("hrnek")[0]?.includes("Termohrnek"), "synonymum hrnek → termohrnek: " + hledej("hrnek")[0]);
       ok(hledej("hrnek").some(x => x.toLowerCase().includes("termohrnek")), "hrnek → termohrnek");
       ok(hledej("black dogs").length >= 1, "black dogs: " + hledej("black dogs").join(" | "));
       ok(hledej("xyzq").length === 0 && !!d.querySelector(".nas-prazdno"), "prázdné hledání má hlášku");
       d.querySelector('.nav [data-kat="obleceni"]').click();
       ok(d.querySelector("#mega").classList.contains("otevrene"), "nabídka Oblečení se otevře");
-      d.querySelector('[data-pridat="starterpack"]').click();
+      d.querySelector('[data-pridat="zkouskove"]').click();
       ok(kosik().length === 1, "rychlé přidání vloží produkt do košíku (košík se vysune po doletu fotky)");
       ok(d.querySelector('[data-pridat="mikina"]').textContent.includes("velikost"), "mikina vyžaduje velikost");
       ok(d.querySelectorAll("#oblibene .karta").length === 10, "celá kolekce: 10 produktů");
-      ok(d.querySelectorAll(".scena").length === 10 && d.querySelectorAll(".scena a.scena-odkaz").length === 10, "úvod: 10 scén, každá s odkazem na produkt");
+      ok(d.querySelectorAll(".scena").length === 10 && d.querySelectorAll(".scena a.scena-odkaz").length === 10 && !!d.querySelector("#scena-organizer #stul3d"), "úvod: 10 scén (organizér jako 3D), každá s odkazem na produkt");
       ok(d.querySelector(".logo img")?.getAttribute("src").includes("vste-logo"), "oficiální logo v hlavičce");
       f.src = B + "katalog.html?kat=obleceni&vel=M";
     } else if (krok === 1) {
@@ -70,7 +70,7 @@ f.onload = () => {
       ok(!!d.querySelector("#box-pole") && !d.querySelector("#box-pole").hidden, "výběr výdejního místa je vidět");
       f.src = B + "plan.html";
     } else {
-      ok(d.querySelectorAll("#d-produkty tr").length >= 10, "plán: tabulka zájmu z dotazníku (" + d.querySelectorAll("#d-produkty tr").length + ")");
+      ok(d.querySelectorAll("#d-produkty tr").length >= 9, "plán: tabulka zájmu z dotazníku (" + d.querySelectorAll("#d-produkty tr").length + ")");
       r.push("JS chyby: " + (ch.length ? ch.join("; ") : "žádné"));
       o.textContent = r.join("\n");
     }

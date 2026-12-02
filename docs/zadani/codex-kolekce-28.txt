@@ -1,0 +1,35 @@
+ÚKOL: Tři produktové obrázky pro e-shop VŠTE podle nového návrhu (28. 11.)
+
+Složka projektu: C:\Users\vojta\vste-eshop. Obrázky vytvoř generátorem obrázků (nekresli je skriptem).
+
+CO MÁ VZNIKNOUT (tři soubory PNG, každý aspoň 1536 x 1536, PRŮHLEDNÉ pozadí, jen produkt, bez stínu na podlaze,
+bez lidí a rukou, fotorealistický studiový vzhled, měkké světlo, produkt vyplní zhruba 85 % plochy):
+
+1) img/raw/zkouskove.png
+   Krabička karetní hry Zkouškové přesně podle img/terka3/hra-1-krabicka.jpg:
+   krémová pevná krabička (víko) s vínovým logem VŠTE s obloučkem nahoře, velkým vínovým nápisem ZKOUŠKOVÉ,
+   podtitulem karetní hra o přežití zkouškového, dole vínová vlnitá stuha a řádek 2–5 hráčů • 18+ • 20–30 min.
+   Jen zavřená krabička sama, pohled tři čtvrtě mírně shora (ať je vidět víko i dva boky). Bez karet okolo.
+   Texty musí být správně česky s diakritikou a čitelné.
+
+2) img/raw/mikina-cerna.png
+   Černá mikina s kapucí přesně podle img/terka3/e02-mikina-cerna.jpg, pohled zepředu, položená naplocho
+   stejně jako stávající img/raw/mikina.png (stejný střih, stejná velikost a umístění v obraze).
+   Malé BÍLÉ logo VŠTE s obloučkem na hrudi. Jedna tenká KRÉMOVĚ BÍLÁ linka po vnější straně jednoho rukávu
+   (rukáv vpravo při pohledu zepředu), od manžety nahoru k rameni. Na druhém rukávu nic. Žádná jiná linka.
+
+3) img/raw/mikina-seda.png
+   Šedá melírovaná mikina přesně podle img/terka3/e04-mikina-seda.jpg, jinak úplně stejně jako bod 2:
+   malé BÍLÉ logo VŠTE, jedna tenká BÍLÁ linka po vnější straně rukávu vpravo, na druhém rukávu nic.
+
+POZOR
+- stávající soubory img/raw/zkouskove.png, img/raw/mikina-cerna.png a img/raw/mikina-seda.png nejdřív zkopíruj
+  do img/raw/stare-28/ (záloha), teprve pak je nahraď novými
+- nic jiného v projektu neměň, nic necommituj a nepushuj
+- logo VŠTE: vzor je v img/logo/ a na podkladových obrázcích, nepřekresluj ho jinak
+
+OVĚŘENÍ
+Každý hotový obrázek si prohlédni: průhledné pozadí (rohy mají alfa 0), správné texty, správná barva loga
+a linky, jen jedna linka na mikině. Když něco nesedí, vygeneruj znovu.
+
+NA KONCI NAPIŠ: které soubory vznikly, co jsi ověřil a co je případně slabší.

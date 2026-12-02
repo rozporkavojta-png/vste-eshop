@@ -1,0 +1,49 @@
+ÚKOL: Tři nové obrázky hokejového dresu Black Dogs podle SKUTEČNÉHO dresu týmu (generátor obrázků, ne skript)
+
+Složka projektu: C:\Users\vojta\vste-eshop
+
+PROČ
+Dosavadní obrázky dresu (img/raw/dres-black-dogs.png, img/raw/dres-black-dogs-zada-cisty.png,
+img/raw/dres-black-dogs-zada.png) jsou vymyšlené: mají vínové pruhy a velké trojúhelníkové logo přes celou hruď.
+Skutečný dres týmu VŠTE Black Dogs Budweis vypadá jinak a e-shop ho má ukazovat správně.
+
+PODKLADY (prohlédni si je, jsou to fotky z webu týmu, slouží jen jako předloha, do výsledku z nich nic nekopíruj)
+- docs/vste-identita/black-dogs/dresy-foto.jpg   hráči v černých dresech, je dobře vidět hruď
+- docs/vste-identita/black-dogs/kapitani.png     kapitán v černém dresu zblízka
+- docs/vste-identita/black-dogs/logo-bdb.png     logo týmu (trojúhelník s hlavou psa)
+- img/logo/vste-logo-ref.png                     logo VŠTE
+
+JAK SKUTEČNÝ DRES VYPADÁ (závazné)
+- černý hokejový dres s dlouhým rukávem
+- přes hruď velký bílý PSANÝ nápis Budweis (ozdobné psací písmo jako na fotce, velké B, mírně stoupá),
+  musí být přesně a čitelně napsáno Budweis, žádné jiné slovo, žádné překlepy
+- nad nápisem uprostřed hrudi malé logo týmu (trojúhelník s hlavou psa), malé, asi 9 cm
+- světle modrý límec a světle modrý pruh na každém rukávu u lokte, dole na dresu a na koncích rukávů
+  tenké bílé a šedé proužky
+- BEZ log sponzorů (žádný Bauer, Kaufland, Tipsport, BPA ani jiné značky), bez nápisů navíc
+- na pravém rameni malé logo VŠTE (bílé)
+
+CO VYTVOŘIT (generátorem obrázků, průhledné pozadí, 1024 x 1024 px)
+Styl, velikost dresu v obrázku, póza (dres rozložený naplocho, rukávy mírně od těla) a úhel pohledu přesně
+jako mají stávající obrázky, aby šly vyměnit bez úprav webu. Stávající soubory nejdřív zkopíruj do
+img/raw/stare-28/ (stejná jména), pak je přepiš novými:
+1. img/raw/dres-black-dogs.png             dres ZEPŘEDU podle popisu výše
+2. img/raw/dres-black-dogs-zada-cisty.png  dres ZEZADU bez jména a bez čísla (čistá černá záda, modrý límec,
+                                           modré pruhy na rukávech, proužky dole). Záda musí být stejně velká
+                                           a na stejném místě jako ve stávajícím souboru, web na ně sám píše
+                                           jméno a číslo.
+3. img/raw/dres-black-dogs-zada.png        dres ZEZADU se jménem NOVÁK (bílé hůlkové písmo nahoře) a velkým
+                                           bílým číslem 17 pod ním
+
+POŽADAVKY
+- průhledné pozadí (PNG s alfa kanálem), čisté okraje, žádný stín na pozadí
+- čistý 3D produktový render s měkkým světlem, látka dresu s jemnou síťovinou
+- žádní lidé, žádné ruce, žádná figurína
+- kromě tří jmenovaných souborů a kopií ve stare-28 nic neměň, nic necommituj a nepushuj
+
+OVĚŘENÍ
+Každý obrázek si otevři ve zvětšení a zkontroluj: nápis je přesně Budweis a je čitelný, malé logo psa nad
+ním, světle modrý límec a pruhy, žádné logo sponzora, žádné vínové pruhy, průhledné pozadí, na zádech NOVÁK
+a 17 bez chyb (u třetího), čistá záda (u druhého). Když něco nesedí, vygeneruj znovu.
+
+NA KONCI NAPIŠ: které soubory vznikly, co jsi u každého ověřil a co případně zůstalo slabší.

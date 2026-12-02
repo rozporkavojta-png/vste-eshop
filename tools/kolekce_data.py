@@ -1,4 +1,4 @@
-"""Vygeneruje js/kolekce.js z docs/zadani/kolekce.json (data vytažená z Terčina souboru Produkty_VSTE.html, 27. 11. 2026)
+"""Vygeneruje js/kolekce.js z docs/zadani/kolekce.json (data vytažená z Terčina souboru Produkty_VSTE.html, 28. 11. 2026)
 a doplní do js/app.js podporu „volby“ (provedení / velikost / verze s vlastní cenou).
 Spuštění: python tools/kolekce_data.py"""
 import os, json
@@ -14,11 +14,11 @@ MAPA = {
  "sala":    dict(id="sala", kat="obleceni", podkat="doplnky", nazev="Šála", foto={"Krémová": "sala-kremova"}, poradi=7),
  "dres":    dict(id="dres-black-dogs", kat="tymy", podkat="black-dogs", nazev="Dres Black Dogs", foto={}, velikosti=["S", "M", "L", "XL", "XXL"], tabulka="dres", zada="dres-black-dogs-zada", predobj=True, poradi=8),
  "balicek": dict(id="starterpack", kat="skola", podkat="start", nazev="Startovací balíček pro prváky", foto={}, poradi=3),
- "hra":     dict(id="zkouskove", kat="skola", podkat="hry", nazev="Hra Zkouškové", foto={}, fotoVolby={"Desková (Nezlob se)": "zkouskove-deskova"}, poradi=4),
- "power":   dict(id="powerbanka", kat="elektro", podkat="nabijeni", nazev="Powerbanka 10 000 mAh", foto={"Vínová": "powerbanka-vinova", "Krémová": "powerbanka-kremova"}, poradi=2),
+ "hra":     dict(id="zkouskove", kat="skola", podkat="hry", nazev="Karetní hra Zkouškové", foto={}, poradi=4),
  "hrnek":   dict(id="termohrnek", kat="piti", podkat="kava", nazev="Termohrnek", foto={"Černá": "termohrnek-cerna", "Šedý melír": "termohrnek-seda", "Šalvějová": "termohrnek-salvejova",
                  "Petrolejová": "termohrnek-petrolejova", "Okrová": "termohrnek-okrova", "Pudrová růžová": "termohrnek-ruzova", "Lahvově zelená": "termohrnek-zelena"}, poradi=9),
- "lahev":   dict(id="lahev", kat="piti", podkat="lahve", nazev="Lahev", foto={"Krémová": "lahev-kremova", "Černá": "lahev-cerna"}, poradi=10),
+ "organizer": dict(id="organizer", kat="tisk3d", podkat="stul", nazev="Organizér Poskládej si svůj stůl", foto={}, poradi=2),
+ "lahev":   dict(id="lahev", kat="piti", podkat="lahve", nazev="Nerezová lahev", foto={"Krémová": "lahev-kremova", "Černá": "lahev-cerna"}, poradi=10),
 }
 VLASTNOSTI = {
  "mikina": ["Malé logo na hrudi", "Výrazná vlna přes rukáv a záda", "Potisk nebo výšivka"],
@@ -26,23 +26,23 @@ VLASTNOSTI = {
  "taska": ["100% bavlna, vnitřní kapsa", "Dlouhá ucha", "Tenká vlna přes celou šířku"],
  "sala": ["Pletená, s třásněmi", "Pruhy a malé pletené logo", "Česká pletárna"],
  "dres-black-dogs": ["Jméno a číslo v ceně", "Jen na předobjednávku", "Hokejový střih"],
- "starterpack": ["Zápisník, propiska, lahev", "Pouzdro na ISIC se šňůrkou", "Samolepky a kartička"],
- "zkouskove": ["Karetní: 2–5 hráčů, 20 minut", "Desková: 2–4 hráči, 30 minut", "Figurky z 3D tisku"],
- "powerbanka": ["Nabije telefon zhruba dvakrát", "USB-C", "Gravírované logo"],
+ "starterpack": ["Zápisník, tužky, propiska", "Pouzdro na ISIC se šňůrkou", "Samolepky a kartička"],
+ "zkouskove": ["2–5 hráčů, od 18 let", "Hra na 30 minut", "93 karet, kostka a žetony"],
  "termohrnek": ["Tři velikosti", "Vlna dělí dvě barvy", "Jméno na přání"],
- "lahev": ["Nerez, 750 ml", "Matný lak", "Gravírované logo a vlna"],
+ "lahev": ["Nerez, 820 ml", "Matný lak", "Gravírované logo a vlna"],
+ "organizer": ["Moduly se zasouvají do sebe", "Tisk na školní 3D tiskárně", "Telefon na výšku i na šířku"],
 }
-GALERIE = {  # další fotky s pozadím z Terčina návrhu (bez lidí)
- "mikina": [("img/terka2/u03.jpg", "Vlna přes záda")],
- "ksiltovka": [("img/terka2/u05.jpg", "Vlna po boku")],
- "taska": [("img/terka2/u07.jpg", "Jemná vlna"), ("img/terka2/u08.jpg", "Tón v tónu")],
- "sala": [("img/terka2/u09.jpg", "Dvě barvy")],
- "dres-black-dogs": [("img/terka2/u10.jpg", "V šatně")],
- "starterpack": [("img/terka2/u11.jpg", "Obsah balíčku")],
- "zkouskove": [("img/terka2/u22.jpg", "Herní plán"), ("img/terka2/u23.jpg", "Figurky z 3D tisku"), ("img/terka2/u25.jpg", "Typy karet")],
- "powerbanka": [("img/terka2/u15.jpg", "Tři barvy")],
- "termohrnek": [("img/terka2/u16.jpg", "Osm barev"), ("img/terka2/u18.jpg", "Tři velikosti")],
- "lahev": [("img/terka2/u20.jpg", "Tři barvy")],
+GALERIE = {  # fotky z Terčina souboru z 28. 11. (img/terka3), jen ty bez lidí a rukou
+ "mikina": [("e01-mikina-vinova", "Vínová"), ("e02-mikina-cerna", "Černá"), ("e03-mikina-kremova", "Krémová"), ("e04-mikina-seda", "Šedý melír"),
+            ("60-mikina-zada", "Záda"), ("e05-mikina-cerna-zada", "Záda černá"), ("e06-mikina-detail", "Detail")],
+ "ksiltovka": [("63-ksiltovka", "Černá"), ("e07-ksiltovka-vinova", "Vínová"), ("e08-ksiltovka-kremova", "Krémová"), ("e09-ksiltovka-zezadu", "Zezadu")],
+ "taska": [("e11-taska-rezna", "Režná"), ("e12-taska-cerna", "Černá"), ("71-taska-jemna", "Obě")],
+ "sala": [("65-sala", "Obě barvy"), ("e10-sala-detail", "Detail")],
+ "dres-black-dogs": [],   # stará fotka ukazovala dřívější (vymyšlený) vzhled dresu
+ "starterpack": [("e18-balicek-zavreny", "Zavřený"), ("e19-balicek-otevreny", "Otevřený"), ("e20-balicek-obsah", "Obsah")],
+ "zkouskove": [("hra-1-krabicka", "Krabička"), ("hra-2-karty", "Pět typů karet"), ("hra-5-tah", "Hrací plocha hráče")],
+ "termohrnek": [("84-termohrnek-barvy", "Barvy"), ("79-termohrnek-velikosti", "Velikosti")],
+ "lahev": [("80-lahve", "Barvy"), ("e14-lahev-vinova", "Vínová"), ("e15-lahev-jmeno", "Se jménem")],
 }
 j = lambda v: json.dumps(v, ensure_ascii=False)
 radky = []
@@ -68,12 +68,12 @@ for tid, m in MAPA.items():
         "personalizace": (f'{pers["nazev"]} (+{pers["cena"]} Kč)' if pers and pers["cena"] else (f'{pers["nazev"]} (v ceně)' if pers else None)),
         "persMax": pers["max"] if pers else None, "persVzor": pers["vzor"] if pers else None,
         "galerie": ([{"src": f'img/produkty/{m["zada"]}.webp', "popis": "Zezadu", "typ": "produkt"}] if m.get("zada") else [])
-                   + [{"src": s, "popis": p, "typ": "foto"} for s, p in GALERIE.get(m["id"], [])],
+                   + [{"src": f"img/terka3/{s}.jpg", "popis": p, "typ": "foto"} for s, p in GALERIE.get(m["id"], [])],
     }
     radky.append(f'  {j(m["id"])}: {j(o)},')
 
 js = '''/* =====================================================================
-   KOLEKCE VŠTE (27. 11. 2026) – jediný sortiment e-shopu: deset produktů podle Terčina souboru Produkty_VSTE.html.
+   KOLEKCE VŠTE (2. 12. 2026) – jediný sortiment e-shopu: deset produktů podle reportu Report_eshop_VSTE_v4 (bez powerbanky).
    VYGENEROVÁNO skriptem tools/kolekce_data.py z docs/zadani/kolekce.json – neupravovat ručně, upravit skript nebo JSON.
    Pravidla kolekce: malé logo, výrazná vlna (nikdy se nedotýká loga), čtyři barvy, potisk nebo výšivka, personalizace od 1 kusu.
    Načítá se po js/data.js a js/faze1.js a nahrazuje jimi připravený sortiment (ostatní produkty zůstávají v PRODUKTY_VSE).
@@ -93,10 +93,10 @@ if (typeof BARVY_TECEK !== "undefined") Object.assign(BARVY_TECEK, BARVY_KOLEKCE
   const uprav = (id, z) => Object.assign(KATEGORIE.find(k => k.id === id) || {}, z);
   uprav("obleceni", { nazev: "Oblečení", popis: "Mikina, kšiltovka, taška a šála.", hlavni: "mikina", podkat: [["mikiny", "Mikina"], ["doplnky", "Doplňky"]] });
   uprav("tymy", { nazev: "Fanshop Black Dogs", kratce: "Black Dogs", popis: "Hokejový dres na předobjednávku.", hlavni: "dres-black-dogs", podkat: [["black-dogs", "Black Dogs"]] });
-  uprav("skola", { nazev: "Do školy a dárky", kratce: "Do školy", popis: "Startovací balíček a hra Zkouškové.", hlavni: "starterpack", podkat: [["start", "Pro prváky"], ["hry", "Hra"]] });
-  uprav("elektro", { nazev: "Elektronika", popis: "Powerbanka na celý den.", hlavni: "powerbanka", podkat: [["nabijeni", "Nabíjení"]] });
+  uprav("skola", { nazev: "Do školy a dárky", kratce: "Do školy", popis: "Startovací balíček a karetní hra Zkouškové.", hlavni: "starterpack", podkat: [["start", "Pro prváky"], ["hry", "Hra"]] });
+  uprav("tisk3d", { nazev: "3D tisk ze školy", kratce: "3D tisk", popis: "Organizér Poskládej si svůj stůl.", hlavni: "organizer", podkat: [["stul", "Na pracovní stůl"]] });
   uprav("piti", { nazev: "Na pití", popis: "Termohrnek a lahev.", hlavni: "termohrnek", podkat: [["kava", "Termohrnek"], ["lahve", "Lahev"]] });
-  KATEGORIE.splice(0, KATEGORIE.length, ...["obleceni", "tymy", "skola", "elektro", "piti"].map(id => KATEGORIE.find(k => k.id === id)).filter(Boolean));
+  KATEGORIE.splice(0, KATEGORIE.length, ...["obleceni", "tisk3d", "tymy", "skola", "piti"].map(id => KATEGORIE.find(k => k.id === id)).filter(Boolean));
   if (typeof MODELY_3D !== "undefined") MODELY_3D.clear();
   BALICKY.splice(0, BALICKY.length);
 }

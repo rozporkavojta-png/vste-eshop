@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>VŠTE Shop – Kolekce VŠTE</title>
-<meta name="description" content="Kolekce VŠTE: mikina, kšiltovka, taška, šála, dres Black Dogs, startovací balíček, hra Zkouškové, powerbanka, termohrnek a lahev. Studentský návrh e-shopu VŠTE České Budějovice.">
+<meta name="description" content="Kolekce VŠTE: mikina, organizér z 3D tisku, kšiltovka, taška, šála, dres Black Dogs, startovací balíček, karetní hra Zkouškové, termohrnek a lahev. Studentský návrh e-shopu VŠTE České Budějovice.">
 <link rel="icon" href="img/logo/vste-logo.svg">
 <link rel="stylesheet" href="css/styl.css">
 <link rel="stylesheet" href="css/sceny.css">
@@ -15,7 +15,7 @@
 
 <!-- Úvod = deset scén přes celou obrazovku, jedna pro každý produkt kolekce.
      Produkt se posunem otáčí (48 snímků z videa, img/otocky/<id>), vedle je jen název, cena a odkaz.
-     Scény staví skript dole z js/kolekce.js; dres má navíc psaní jména a čísla. -->
+     Scény staví skript dole z js/kolekce.js; dres má navíc psaní jména a čísla, organizér je 3D model (js/organizer3d.js). -->
 <main id="obsah">
   <h1 class="sr">VŠTE Shop – Kolekce VŠTE</h1>
   <div id="sceny"></div>
@@ -34,13 +34,13 @@ document.addEventListener("DOMContentLoaded", () => {
   const sipka = '<svg class="ik" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
   const mene = matchMedia("(prefers-reduced-motion: reduce)").matches;
   /* krátká hesla – jinak se použije název produktu */
-  const HESLA = { mikina: "Teplo<br>do lavic.", "dres-black-dogs": "Tvoje jméno.<br>Tvoje číslo.", powerbanka: "Celý den<br>výuky.", starterpack: "Přežij první<br>semestr.", zkouskove: "Trénink na<br>zkouškové.",
-    ksiltovka: "Stín na<br>přednášky.", taska: "Uveze<br>i skripta.", sala: "Zahřeje<br>na zastávce.", termohrnek: "Káva<br>do lavice.", lahev: "Voda<br>na cvika." };   // návrhy nadpisů: Gemini (docs/zadani/gemini-nadpisy.json)
+  const HESLA = { mikina: "Teplo<br>do lavic.", "dres-black-dogs": "Tvoje jméno.<br>Tvoje číslo.", starterpack: "Přežij první<br>semestr.", zkouskove: "Trénink na<br>zkouškové.",
+    ksiltovka: "Stín na<br>přednášky.", taska: "Uveze<br>i skripta.", sala: "Zahřeje<br>na zastávce.", termohrnek: "Káva<br>do lavice.", lahev: "Voda<br>na cvika.", organizer: "Poskládej<br>svůj stůl." };   // návrhy nadpisů: Gemini (docs/zadani/gemini-nadpisy.json)
   const barvaHex = b => (typeof BARVY_KOLEKCE !== "undefined" && BARVY_KOLEKCE[b]) || "#999";
 
   /* ---- postavit scény ---- */
   $("#sceny").innerHTML = PRODUKTY.map((p, i) => {
-    const dres = p.id === "dres-black-dogs", klic0 = fotoId(p) || p.id, video = OTOCKY.has(klic0) && !dres, od = (p.volby || []).length > 1 ? "od " : "";
+    const dres = p.id === "dres-black-dogs", stul = p.id === "organizer", klic0 = fotoId(p) || p.id, video = (OTOCKY.has(klic0) && !dres) || stul, od = (p.volby || []).length > 1 ? "od " : "";
     const barvy = p.varianty.length > 1 ? `<div class="barvy" role="group" aria-label="Barva"><span class="barva-nazev">${esc(p.varianty[0])}</span>${p.varianty.map((b, k) =>
       `<button type="button" data-barva="${esc(b)}" style="--b:${barvaHex(b)}" aria-pressed="${k === 0}" aria-label="${esc(b)}"></button>`).join("")}</div>` : "";
     const pole = dres ? `<div class="dres-pole"><label>Jméno<input id="dres-jmeno" maxlength="10" value="Novák" autocomplete="off" spellcheck="false"></label>
@@ -49,8 +49,8 @@ document.addEventListener("DOMContentLoaded", () => {
       ? `<div class="scena-produkt otocka"><div class="otocka-vnitrek"><img src="img/produkty/dres-black-dogs.webp" alt="Dres Black Dogs zepředu" width="900" height="900">
           <div class="zada"><img src="img/produkty/dres-black-dogs-zada-cisty.webp" alt="Dres Black Dogs zezadu" width="900" height="900">
           <span class="dres-napis" id="dres-napis-jmeno" aria-hidden="true">NOVÁK</span><span class="dres-cislo" id="dres-napis-cislo" aria-hidden="true">17</span></div></div></div>`
-      : `<div class="scena-produkt">${video ? `<video class="otocka-platno" muted playsinline preload="auto" tabindex="-1" aria-hidden="true"></video>` : ""}<img class="scena-foto" src="img/produkty/${fotoId(p) || p.id}.webp" alt="${esc(p.nazev)}" width="900" height="900"></div>`;
-    return `<section class="scena s-prod${dres ? " s-tymy tmava" : ""}${video ? " ma-video" : ""}" data-id="${p.id}" data-klic="${klic0}" id="scena-${p.id}" style="${typeof OTOCKY_BG !== "undefined" && OTOCKY_BG[p.id] && !dres ? "--video-bg:" + OTOCKY_BG[p.id] + ";--video-sv:" + OTOCKY_SV[p.id] : ""}" aria-labelledby="s${i + 1}">
+      : `<div class="scena-produkt">${stul ? `<div class="stul3d" id="stul3d"></div><span class="stul3d-napoveda" aria-hidden="true">klikni a rozlož · táhni a otoč</span>` : video ? `<video class="otocka-platno" muted playsinline preload="auto" tabindex="-1" aria-hidden="true"></video>` : ""}<img class="scena-foto" src="img/produkty/${fotoId(p) || p.id}.webp" alt="${esc(p.nazev)}" width="900" height="900"></div>`;
+    return `<section class="scena s-prod${dres ? " s-tymy" : ""}${video ? " ma-video" : ""}${stul ? " ma-3d" : ""}" data-id="${p.id}" data-klic="${klic0}" id="scena-${p.id}" style="${stul || dres ? "--video-bg:#b0a698;--video-sv:#cec5b8" : typeof OTOCKY_BG !== "undefined" && OTOCKY_BG[p.id] && !dres ? "--video-bg:" + OTOCKY_BG[p.id] + ";--video-sv:" + OTOCKY_SV[p.id] : ""}" aria-labelledby="s${i + 1}">
       <div class="scena-lepiva">
         <div class="obal scena-obsah${i % 2 ? " naopak" : ""}">
         <div class="scena-text"><span class="nadpisek">${String(i + 1).padStart(2, "0")} / ${String(PRODUKTY.length).padStart(2, "0")} · ${esc(kategorie(p.kat).nazev)}</span>
@@ -66,7 +66,11 @@ document.addEventListener("DOMContentLoaded", () => {
   const stav = new Map();
   const nastavVideo = (s, k) => { const v = s.querySelector(".otocka-platno"); if (!v || v.dataset.klic === k) return; v.dataset.klic = k; s.classList.remove("bezi");
     if (OTOCKY_BG[k]) { s.style.setProperty("--video-bg", OTOCKY_BG[k]); s.style.setProperty("--video-sv", OTOCKY_SV[k]); } v.src = `img/otocky/${k}.mp4`; v.load(); };
-  const nacti = s => { if (stav.has(s) || !s.classList.contains("ma-video")) return; const v = s.querySelector(".otocka-platno"), o = { v, cil: 0, akt: 0 }; stav.set(s, o);
+  /* organizér: 3D model se načte, až se scéna blíží; posun ho otáčí, klik rozloží */
+  let stul3d = null;
+  const nactiStul = s => { if (stul3d) return; let ceka = null; stul3d = { otoc() {}, barva(x) { ceka = x; } };
+    import("./js/organizer3d.js").then(m => m.vytvorStul($("#stul3d"), { svetle: true })).then(o => { stul3d = o; if (ceka) o.barva(ceka); s.classList.add("bezi"); krok(); }).catch(() => {}); };
+  const nacti = s => { if (s.classList.contains("ma-3d")) return nactiStul(s); if (stav.has(s) || !s.classList.contains("ma-video")) return; const v = s.querySelector(".otocka-platno"), o = { v, cil: 0, akt: 0 }; stav.set(s, o);
     v.addEventListener("seeked", () => s.classList.add("bezi")); v.addEventListener("loadeddata", () => { v.currentTime = Math.max(.001, o.akt); });
     nastavVideo(s, s.dataset.klic); };
   const smycka = () => { for (const [, o] of stav) { const v = o.v; if (!v.duration || v.readyState < 2) continue;
@@ -80,7 +84,7 @@ document.addEventListener("DOMContentLoaded", () => {
     sceny.forEach((s, i) => { const r = s.getBoundingClientRect(), d = r.height - innerHeight;
       if (r.top < innerHeight * 2.2 && r.bottom > -innerHeight) nacti(s);
       const t = mene ? 0 : Math.min(1, Math.max(0, -r.top / (d || 1)));
-      s.style.setProperty("--t", t.toFixed(4)); { const o = stav.get(s); if (o) o.cil = t; }
+      s.style.setProperty("--t", t.toFixed(4)); { const o = stav.get(s); if (o) o.cil = t; else if (stul3d && s.classList.contains("ma-3d")) stul3d.otoc(t); }
       if (r.top <= innerHeight / 2) akt = i; });
     $$("#tecky a").forEach((a, i) => a.classList.toggle("akt", i === akt));
     $("#tecky").classList.toggle("skryt", sceny[sceny.length - 1].getBoundingClientRect().bottom < innerHeight * 0.6);
@@ -90,6 +94,7 @@ document.addEventListener("DOMContentLoaded", () => {
   $("#sceny").addEventListener("click", e => { const b = e.target.closest("[data-barva]"); if (!b) return;
     const s = b.closest(".scena"), p = produkt(s.dataset.id), barva = b.dataset.barva, k = fotoId(p, barva) || p.id, maVideo = s.classList.contains("ma-video") && OTOCKY.has(k);
     s.querySelectorAll("[data-barva]").forEach(x => x.setAttribute("aria-pressed", x === b)); s.querySelector(".barva-nazev").textContent = barva;
+    if (s.classList.contains("ma-3d")) { nactiStul(s); stul3d.barva(barva); s.querySelector(".scena-odkaz").href = `produkt.html?id=${p.id}&v=${encodeURIComponent(barva)}`; return; }
     s.querySelector(".scena-foto").src = `img/produkty/${k}.webp`;
     s.classList.toggle("jina-barva", !maVideo); if (maVideo) { nacti(s); nastavVideo(s, k); }
     s.querySelector(".scena-odkaz").href = `produkt.html?id=${p.id}&v=${encodeURIComponent(barva)}`; });
