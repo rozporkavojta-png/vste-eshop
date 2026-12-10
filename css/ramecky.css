@@ -1,0 +1,73 @@
+/* =====================================================================
+   v17 „VÍNOVÁ + RÁMEČKY“ – jedna paleta bez přechodů:
+   stránka = plná vínová, produkty = čisté světlé rámečky (scény, karty, detail), text krémový.
+   Načítá se jako poslední styl (index, katalog, produkt …) a přebíjí starší pokusy s přechody.
+   ===================================================================== */
+:root { --ram: #cfc5b6; --ram-okraj: rgba(246, 236, 234, .22); --ram-r: 14px; --vino-plna: #5f1016; --kremova: #f6ecea; }
+
+/* ---------- scény úvodu: vínová plocha, produkt v rámečku ---------- */
+html .s-prod { --bg: var(--vino-plna) !important; }
+html .s-prod .scena-lepiva { background: var(--vino-plna); }
+html .s-prod .scena-lepiva::after { display: none !important; }
+html .s-prod.ma-video, html .s-prod.s-tymy { --ink: var(--kremova) !important; color: var(--kremova); }
+html .s-prod.ma-video :is(h2, .scena-cena, .scena-odkaz, .nadpisek, .barva-nazev, .posun-napoveda),
+html .s-prod.s-tymy :is(h2, .scena-cena, .scena-odkaz, .nadpisek, label) { color: var(--kremova) !important; }
+html .s-prod .scena-produkt { --strana: min(100%, 74vh, 720px); }
+/* rámeček = čtverec uprostřed sloupce produktu (místo dřívějšího svislého pruhu s přechodem) */
+html .s-prod .scena-produkt::before, html .s-prod.ma-video .scena-produkt::before, html .s-prod.s-tymy .scena-produkt::before {
+  content: ""; position: absolute; left: 50%; top: 50%; bottom: auto; width: var(--strana); height: auto; aspect-ratio: 1; transform: translate(-50%, -50%);
+  background: var(--ram); border-radius: var(--ram-r); box-shadow: 0 0 0 1px var(--ram-okraj); pointer-events: none; z-index: 0; }
+html .s-prod .scena-produkt .otocka-platno, html .s-prod.ma-video:has(.naopak) .scena-produkt .otocka-platno {
+  width: var(--strana); border-radius: var(--ram-r); -webkit-mask-image: none; mask-image: none; }
+html .s-prod .scena-produkt .scena-foto { max-width: calc(var(--strana) * .8); max-height: calc(var(--strana) * .8); filter: drop-shadow(0 20px 20px rgba(60, 45, 30, .25)); }
+/* 3D organizér a dres uvnitř stejného rámečku */
+html .s-prod .stul3d { inset: auto; left: 50%; top: 50%; width: var(--strana); aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: var(--ram-r); overflow: hidden; }
+html .s-prod .stul3d-napoveda { bottom: calc(50% - var(--strana) / 2 + 14px); color: #2a2220; }
+html .s-prod.s-tymy .otocka-vnitrek { height: auto; width: calc(var(--strana) * .86); max-width: 86%; }
+html .s-prod.s-tymy .otocka { display: grid; place-items: center; }
+html .s-prod.s-tymy .otocka-vnitrek img { filter: drop-shadow(0 20px 20px rgba(60, 45, 30, .3)); }
+html .s-prod.s-tymy .dres-pole input { color: var(--kremova); border-color: rgba(246, 236, 234, .6); background: none; }
+html .s-prod .barvy button { border-color: var(--kremova); }
+@media (max-width: 860px) { html .s-prod .scena-produkt { --strana: min(100%, 46vh, 720px); } }
+
+/* ---------- karty produktů: plný světlý rámeček, žádná záře ---------- */
+html[data-svet="vino"][data-styl] .karta .karta-obr, html[data-svet="vino"] .karta-obr {
+  background: var(--ram) !important; border-radius: var(--ram-r); box-shadow: 0 0 0 1px var(--ram-okraj); overflow: hidden; display: grid; place-items: center; }
+html[data-svet="vino"][data-styl] .karta-obr > img:not(.akce-foto) { width: 84%; height: 84%; object-fit: contain; filter: drop-shadow(0 12px 12px rgba(60, 45, 30, .22)); }
+html[data-svet="vino"][data-styl] .karta:hover .karta-obr > img:not(.akce-foto) { transform: scale(1.04); filter: drop-shadow(0 16px 14px rgba(60, 45, 30, .28)); }
+html[data-svet="vino"] .karta-text { border-top: 0; padding-top: 12px; }
+html[data-svet="vino"][data-styl] :is(.nas-obr, .polozka-obr, .balicek-obr span, .mega-tip img, .miniatury button img) { background: var(--ram) !important; border-radius: 8px; }
+
+/* ---------- detail: hlavní obrázek v rámečku ---------- */
+html[data-svet="vino"][data-styl] .galerie .hlavni-render, html[data-svet="vino"] .hlavni-render { background: var(--ram) !important; border-radius: var(--ram-r); box-shadow: 0 0 0 1px var(--ram-okraj); }
+html[data-svet="vino"] .hlavni-render > img:not(.scena-render) { filter: drop-shadow(0 20px 20px rgba(60, 45, 30, .25)); }
+html[data-svet="vino"] .hlavni-render .otocka-detail { width: 100%; height: 100%; object-fit: cover; }
+
+/* ---------- úvod dole: celá kolekce ve větších kartách (místo drobných obrázků) ---------- */
+.uvod .sekce.vse { max-width: min(1500px, 94vw); }
+.uvod .vse .top-mrizka { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 44px 22px; }
+.uvod .vse .karta-text h3 { font-size: 15px !important; }
+@media (max-width: 1100px) { .uvod .vse .top-mrizka { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 700px) { .uvod .vse .top-mrizka { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 12px; } }
+
+/* ---------- logo školy: větší a čitelné ---------- */
+html .hl-radek .logo img { height: 36px; }
+html .pat-mrizka .logo img { height: 46px; }
+html .logo span, html .logo b { font-size: 1.15em; }
+
+/* ---------- nadpisy scén: řádky se nesmí dotýkat (háčky, čárky a kroužky nad verzálkami potřebují místo) ---------- */
+html[data-svet="vino"] .scena.s-prod h2, html .scena.s-prod h2 { line-height: 1.24 !important; padding-top: .12em; }
+html[data-svet="vino"] :is(h1, .b-hlava h2, .vse .b-hlava h2) { line-height: 1.22; }
+html .karta-text h3 { line-height: 1.3; }
+
+/* ---------- výkon: co není vidět, se nepřekresluje ---------- */
+html .s-prod.ma-video.bezi:not(.jina-barva) .scena-foto { visibility: hidden; }
+html .s-prod .scena-lepiva { contain: layout paint style; }
+.uvod .sekce.vse, .paticka { content-visibility: auto; contain-intrinsic-size: auto 1100px; }
+html .s-prod .otocka-platno { backface-visibility: hidden; }
+
+/* ---------- v18: velké nadpisy na celém webu – víc místa mezi řádky (slova pod sebou se nesmí lepit) ---------- */
+html[data-svet="vino"] :is(h1, h2, h3, h4, .b-hlava h2, .vse .b-hlava h2, .prazdny-stav h1, .pravidla h2, .souvisejici h2, .nakup-panel h1, .hero h1, .hero h2),
+html :is(h1, h2) { line-height: 1.34 !important; }
+html[data-svet="vino"] .scena.s-prod h2, html .scena.s-prod h2 { line-height: 1.38 !important; padding-top: .06em; }
+html[data-svet="vino"] :is(.karta-text h3, .pat-mrizka h4) { line-height: 1.4 !important; }

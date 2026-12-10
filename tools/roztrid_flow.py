@@ -12,7 +12,10 @@ def snimek(v):
 pocty = {}
 for v in sorted(glob.glob(os.path.join(D, "video", "*1080p*.mp4"))):
     f = snimek(v); d = sorted((sum(ImageStat.Stat(ImageChops.difference(f, r)).rms), k) for k, r in ref.items())
-    k = d[0][1]; pocty[k] = pocty.get(k, 0) + 1
-    cil = os.path.join(D, "video", f"{k}__{pocty[k]}.mp4"); os.replace(v, cil)
+    k = d[0][1]
+    if d[0][0] > 60: print("NEZNÁMÉ (nepodobá se žádnému startovnímu snímku), nechávám:", os.path.basename(v)); continue
+    n = 1
+    while os.path.exists(os.path.join(D, "video", f"{k}__{n}.mp4")): n += 1          # nikdy nepřepisovat dřívější soubor
+    pocty[k] = n; cil = os.path.join(D, "video", f"{k}__{n}.mp4"); os.replace(v, cil)
     print(f"{k:28s} {d[0][0]:6.1f}  (druhý {d[1][1]} {d[1][0]:.1f})  {os.path.basename(v)[:40]}")
 print("chybí:", sorted(set(ref) - set(pocty)))

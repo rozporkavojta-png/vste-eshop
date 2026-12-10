@@ -353,6 +353,5 @@ html .s-prod.s-tymy .scena-produkt::before { content: ""; position: absolute; le
   background: linear-gradient(to right, transparent 3%, color-mix(in srgb, var(--video-sv) 72%, transparent) 21%, var(--video-sv) 44%, var(--video-sv) 56%, color-mix(in srgb, var(--video-sv) 72%, transparent) 79%, transparent 97%); }
 html .s-prod.s-tymy .otocka { position: relative; z-index: 1; }
 html .s-prod.s-tymy .dres-pole input { color: #1c1b1a; border-color: rgba(28, 27, 26, .45); background: rgba(255, 255, 255, .35); }
-.dres-cislo { -webkit-text-stroke: 0; text-shadow: none; }
 .stul3d-napoveda { color: #1c1b1a; }
 html .s-prod .scena-foto { filter: drop-shadow(0 26px 26px rgba(60, 45, 30, .22)); }

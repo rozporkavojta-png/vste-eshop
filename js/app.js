@@ -7,7 +7,7 @@ const VZHLED = (() => { const u = new URLSearchParams(location.search).get("vzhl
 document.documentElement.dataset.vzhled = VZHLED === "sklo" ? "sklo" : "svetly";
 if (VZHLED !== "sklo" && VZHLED !== "svetly") document.documentElement.dataset.styl = "volny";
 if (VZHLED !== "sklo" && VZHLED !== "svetly" && VZHLED !== "volny") document.documentElement.dataset.svet = "vino";
-document.head.insertAdjacentHTML("beforeend", '<link rel="stylesheet" href="css/svetly.css"><link rel="stylesheet" href="css/volny.css"><link rel="stylesheet" href="css/vino.css">');
+document.head.insertAdjacentHTML("beforeend", '<link rel="stylesheet" href="css/svetly.css"><link rel="stylesheet" href="css/volny.css"><link rel="stylesheet" href="css/vino.css"><link rel="stylesheet" href="css/ramecky.css">');
 
 /* =====================================================================
    E-shop VŠTE – společné části všech stránek
@@ -42,7 +42,7 @@ function fotoId(p, varianta = "") {
 }
 function obrazek(p, varianta = "", lazy = true) {
   const f = fotoId(p, varianta);
-  return f ? `<img src="img/produkty/${f}.webp" alt="${esc(p.nazev)}"${lazy ? ' loading="lazy"' : ""} width="800" height="800">` : ikona(p.ikona);
+  return f ? `<img src="img/produkty/${f}.webp" alt="${esc(p.nazev)}"${lazy ? ' loading="lazy"' : ""} decoding="async" width="800" height="800">` : ikona(p.ikona);
 }
 function pozadi() { return "var(--karta)"; }           // zpětná kompatibilita
 

@@ -14,7 +14,7 @@ const hladce = t => t * t * (3 - 2 * t), omez = (t, a = 0, b = 1) => Math.min(b,
 export async function vytvorStul(el, { svetle = false, dalka: D = .96 } = {}) {
   const klid = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: "low-power" });
-  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
+  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 1.5));
   renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.15;
   renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   const platno = renderer.domElement; platno.setAttribute("role", "img");
@@ -40,6 +40,7 @@ export async function vytvorStul(el, { svetle = false, dalka: D = .96 } = {}) {
     o.castShadow = o.receiveShadow = true; dily[n] = { o, x0: o.position.x, z0: o.position.z, cil: new THREE.Color(BARVY_STOLU[MIX[n]]) }; });
   sestava.add(gltf.scene);
 
+  try { await renderer.compileAsync(scena, kamera); } catch {}      // shadery se přeloží předem, první snímek pak nezasekne posun
   const s = { otoceni: -.42, cilOtoceni: -.42, posun: 0, roz: 0, cilRoz: 0, spinave: true, videt: true, zije: true };
   const kresli = () => { s.spinave = true; };
 

@@ -69,11 +69,14 @@ document.addEventListener("DOMContentLoaded", () => {
   /* organizér: 3D model se načte, až se scéna blíží; posun ho otáčí, klik rozloží */
   let stul3d = null;
   const nactiStul = s => { if (stul3d) return; let ceka = null; stul3d = { otoc() {}, barva(x) { ceka = x; } };
-    import("./js/organizer3d.js").then(m => m.vytvorStul($("#stul3d"), { svetle: true })).then(o => { stul3d = o; if (ceka) o.barva(ceka); s.classList.add("bezi"); krok(); }).catch(() => {}); };
-  const nacti = s => { if (s.classList.contains("ma-3d")) return nactiStul(s); if (stav.has(s) || !s.classList.contains("ma-video")) return; const v = s.querySelector(".otocka-platno"), o = { v, cil: 0, akt: 0 }; stav.set(s, o);
-    v.addEventListener("seeked", () => s.classList.add("bezi")); v.addEventListener("loadeddata", () => { v.currentTime = Math.max(.001, o.akt); });
-    nastavVideo(s, s.dataset.klic); };
-  const smycka = () => { for (const [, o] of stav) { const v = o.v; if (!v.duration || v.readyState < 2) continue;
+    import("./js/organizer3d.js").then(m => m.vytvorStul($("#stul3d"), { svetle: true, dalka: .76 })).then(o => { stul3d = o; if (ceka) o.barva(ceka); s.classList.add("bezi"); krok(); }).catch(() => {}); };
+  /* video se načte, až když se scéna blíží, a zase uvolní, když je daleko (v paměti jsou nejvýš 3–4 dekodéry) */
+  const nacti = s => { if (s.classList.contains("ma-3d")) return nactiStul(s); if (stav.has(s) || !s.classList.contains("ma-video")) return; const v = s.querySelector(".otocka-platno"), o = { v, cil: 0, akt: 0, videt: false }; stav.set(s, o);
+    if (!v.dataset.zapojeno) { v.dataset.zapojeno = "1"; v.addEventListener("seeked", () => { if (stav.has(s)) s.classList.add("bezi"); });
+      v.addEventListener("loadeddata", () => { const x = stav.get(s); if (x) v.currentTime = Math.max(.001, x.akt); }); }
+    nastavVideo(s, s.dataset.barvaKlic || s.dataset.klic); };
+  const uvolni = s => { const o = stav.get(s); if (!o) return; stav.delete(s); s.classList.remove("bezi"); delete o.v.dataset.klic; o.v.removeAttribute("src"); o.v.load(); };
+  const smycka = () => { for (const [, o] of stav) { const v = o.v; if (!o.videt || !v.duration || v.readyState < 2) continue;
       const cil = o.cil * (v.duration - .07); o.akt += (cil - o.akt) * .22; if (Math.abs(cil - o.akt) < .004) o.akt = cil;
       if (!v.seeking && Math.abs(v.currentTime - o.akt) > .004) v.currentTime = o.akt; }
     requestAnimationFrame(smycka); };
@@ -81,10 +84,13 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function krok() {
     let akt = 0;
-    sceny.forEach((s, i) => { const r = s.getBoundingClientRect(), d = r.height - innerHeight;
-      if (r.top < innerHeight * 2.2 && r.bottom > -innerHeight) nacti(s);
-      const t = mene ? 0 : Math.min(1, Math.max(0, -r.top / (d || 1)));
-      s.style.setProperty("--t", t.toFixed(4)); { const o = stav.get(s); if (o) o.cil = t; else if (stul3d && s.classList.contains("ma-3d")) stul3d.otoc(t); }
+    const vh = innerHeight;
+    sceny.forEach((s, i) => { const r = s.getBoundingClientRect(), d = r.height - vh, videt = r.bottom > -40 && r.top < vh + 40;
+      if (r.top < vh * 2.2 && r.bottom > -vh) nacti(s); else if (r.top > vh * 4.5 || r.bottom < -vh * 3) uvolni(s);
+      const o = stav.get(s); if (o) o.videt = videt;
+      if (videt) { const t = mene ? 0 : Math.min(1, Math.max(0, -r.top / (d || 1)));     /* jen viditelná scéna přepočítává styly */
+        if (s._t !== t) { s._t = t; s.style.setProperty("--t", t.toFixed(4)); }
+        if (o) o.cil = t; else if (stul3d && s.classList.contains("ma-3d")) stul3d.otoc(t); }
       if (r.top <= innerHeight / 2) akt = i; });
     $$("#tecky a").forEach((a, i) => a.classList.toggle("akt", i === akt));
     $("#tecky").classList.toggle("skryt", sceny[sceny.length - 1].getBoundingClientRect().bottom < innerHeight * 0.6);
@@ -96,7 +102,7 @@ document.addEventListener("DOMContentLoaded", () => {
     s.querySelectorAll("[data-barva]").forEach(x => x.setAttribute("aria-pressed", x === b)); s.querySelector(".barva-nazev").textContent = barva;
     if (s.classList.contains("ma-3d")) { nactiStul(s); stul3d.barva(barva); s.querySelector(".scena-odkaz").href = `produkt.html?id=${p.id}&v=${encodeURIComponent(barva)}`; return; }
     s.querySelector(".scena-foto").src = `img/produkty/${k}.webp`;
-    s.classList.toggle("jina-barva", !maVideo); if (maVideo) { nacti(s); nastavVideo(s, k); }
+    s.classList.toggle("jina-barva", !maVideo); if (maVideo) { s.dataset.barvaKlic = k; nacti(s); nastavVideo(s, k); }
     s.querySelector(".scena-odkaz").href = `produkt.html?id=${p.id}&v=${encodeURIComponent(barva)}`; });
 
   /* ---- dres: vlastní jméno a číslo ---- */
@@ -114,6 +120,8 @@ document.addEventListener("DOMContentLoaded", () => {
   let ceka = false;
   addEventListener("scroll", () => { if (!ceka) { ceka = true; requestAnimationFrame(() => { ceka = false; krok(); }); } }, { passive: true });
   addEventListener("resize", krok); krok();
+  /* 3D organizér: knihovna i model se připraví v klidu po načtení stránky, aby se posun u jeho scény nezasekl */
+  { const s3 = $(".scena.ma-3d"); if (s3) (window.requestIdleCallback || (f => setTimeout(f, 1200)))(() => nactiStul(s3), { timeout: 3000 }); }
 
   $("#oblibene").innerHTML = PRODUKTY.map(kartaProduktu).join("");
 });

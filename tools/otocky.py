@@ -10,14 +10,14 @@ ZDROJ, CIL = os.path.join(K, "img", "raw-hero", "otocky"), os.path.join(K, "img"
 os.makedirs(CIL, exist_ok=True)
 chci = [a for a in sys.argv[1:] if not a.startswith("--")]
 VSE = "--vse" in sys.argv
-STRANA, FPS = 864, 96      # čtverec 864 px (zobrazuje se nejvýš 720 px); 96 sn./s = 4× dopočítané mezisnímky → jemné otáčení
+STRANA, FPS = 720, 96      # čtverec 864 px (zobrazuje se nejvýš 720 px); 96 sn./s = 4× dopočítané mezisnímky → jemné otáčení
 def preved(src):
     k = os.path.basename(src)[:-4]; cil = os.path.join(CIL, k + ".mp4"); tmp = cil + ".tmp.mp4"
     w, h = map(int, subprocess.check_output(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height", "-of", "csv=p=0", src]).decode().strip().split(",")[:2])
     s = min(h, STRANA)
     subprocess.check_call(["ffmpeg", "-v", "error", "-y", "-i", src, "-vf",
                            f"crop={h}:{h}:{(w - h) // 2}:0,scale={s}:{s}:flags=lanczos,minterpolate=fps={FPS}:mi_mode=mci:mc_mode=aobmc:me_mode=bidir:vsbmc=1",
-                           "-an", "-c:v", "libx264", "-preset", "medium", "-crf", "21", "-g", "4", "-bf", "0", "-pix_fmt", "yuv420p", "-movflags", "+faststart", tmp])
+                           "-an", "-c:v", "libx264", "-preset", "medium", "-crf", "21", "-g", "3", "-bf", "0", "-pix_fmt", "yuv420p", "-movflags", "+faststart", tmp])
     os.replace(tmp, cil)
     print(k, f"{w}x{h} -> {s}x{s} @{FPS}", round(os.path.getsize(cil) / 1e6, 1), "MB", flush=True)
 ukoly = []
