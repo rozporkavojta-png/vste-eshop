@@ -6,9 +6,10 @@
 <title>VŠTE Shop – Kolekce VŠTE</title>
 <meta name="description" content="Kolekce VŠTE: mikina, organizér z 3D tisku, kšiltovka, taška, šála, dres Black Dogs, startovací balíček, karetní hra Zkouškové, termohrnek a lahev. Studentský návrh e-shopu VŠTE České Budějovice.">
 <link rel="icon" href="img/logo/vste-logo.svg">
+<link rel="preload" href="css/pismo/anton-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="css/pismo/anton-latin-ext-400-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="css/pismo/outfit-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" as="image" href="img/produkty/mikina.webp" fetchpriority="high">
 <link rel="stylesheet" href="css/styl.css">
 <link rel="stylesheet" href="css/sceny.css">
-<script src="js/data.js"></script><script src="js/faze1.js"></script><script src="js/otocky.js"></script><script src="js/kolekce.js"></script><script src="js/fotky.js"></script><script src="js/ikony.js"></script><script src="js/app.js"></script>
+<script src="js/data.js"></script><script src="js/faze1.js"></script><script src="js/otocky.js"></script><script src="js/kolekce.js"></script><script src="js/fotky.js"></script><script src="js/ikony.js"></script><script src="js/app.js"></script><link rel="stylesheet" href="css/svetly.css"><link rel="stylesheet" href="css/volny.css"><link rel="stylesheet" href="css/vino.css"><link rel="stylesheet" href="css/ramecky.css">
 </head>
 <body class="uvod">
 <div id="hlavicka"></div>
@@ -46,10 +47,10 @@ document.addEventListener("DOMContentLoaded", () => {
     const pole = dres ? `<div class="dres-pole"><label>Jméno<input id="dres-jmeno" maxlength="10" value="Novák" autocomplete="off" spellcheck="false"></label>
         <label>Číslo<input id="dres-cislo" inputmode="numeric" maxlength="2" value="17" autocomplete="off"></label></div>` : "";
     const produkt = dres
-      ? `<div class="scena-produkt otocka"><div class="otocka-vnitrek"><img src="img/produkty/dres-black-dogs.webp" alt="Dres Black Dogs zepředu" width="900" height="900">
-          <div class="zada"><img src="img/produkty/dres-black-dogs-zada-cisty.webp" alt="Dres Black Dogs zezadu" width="900" height="900">
+      ? `<div class="scena-produkt otocka"><div class="otocka-vnitrek"><img src="img/produkty/dres-black-dogs.webp" alt="Dres Black Dogs zepředu" width="900" height="900" loading="lazy" decoding="async">
+          <div class="zada"><img src="img/produkty/dres-black-dogs-zada-cisty.webp" alt="Dres Black Dogs zezadu" width="900" height="900" loading="lazy" decoding="async">
           <span class="dres-napis" id="dres-napis-jmeno" aria-hidden="true">NOVÁK</span><span class="dres-cislo" id="dres-napis-cislo" aria-hidden="true">17</span></div></div></div>`
-      : `<div class="scena-produkt">${stul ? `<div class="stul3d" id="stul3d"></div><span class="stul3d-napoveda" aria-hidden="true">klikni a rozlož · táhni a otoč</span>` : video ? `<video class="otocka-platno" muted playsinline preload="auto" tabindex="-1" aria-hidden="true"></video>` : ""}<img class="scena-foto" src="img/produkty/${fotoId(p) || p.id}.webp" alt="${esc(p.nazev)}" width="900" height="900"></div>`;
+      : `<div class="scena-produkt">${stul ? `<div class="stul3d" id="stul3d"></div><span class="stul3d-napoveda" aria-hidden="true">klikni a rozlož · táhni a otoč</span>` : video ? `<video class="otocka-platno" muted playsinline preload="auto" tabindex="-1" aria-hidden="true"></video>` : ""}<img class="scena-foto" src="img/produkty/${fotoId(p) || p.id}.webp" alt="${esc(p.nazev)}" width="900" height="900" ${i ? 'loading="lazy" decoding="async"' : 'fetchpriority="high"'}></div>`;
     return `<section class="scena s-prod${dres ? " s-tymy" : ""}${video ? " ma-video" : ""}${stul ? " ma-3d" : ""}" data-id="${p.id}" data-klic="${klic0}" id="scena-${p.id}" style="${stul || dres ? "--video-bg:#b0a698;--video-sv:#cec5b8" : typeof OTOCKY_BG !== "undefined" && OTOCKY_BG[p.id] && !dres ? "--video-bg:" + OTOCKY_BG[p.id] + ";--video-sv:" + OTOCKY_SV[p.id] : ""}" aria-labelledby="s${i + 1}">
       <div class="scena-lepiva">
         <div class="obal scena-obsah${i % 2 ? " naopak" : ""}">
@@ -68,8 +69,10 @@ document.addEventListener("DOMContentLoaded", () => {
     if (OTOCKY_BG[k]) { s.style.setProperty("--video-bg", OTOCKY_BG[k]); s.style.setProperty("--video-sv", OTOCKY_SV[k]); } v.src = `img/otocky/${k}.mp4`; v.load(); };
   /* organizér: 3D model se načte, až se scéna blíží; posun ho otáčí, klik rozloží */
   let stul3d = null;
+  /* 3D knihovna (170 kB) se stahuje až po načtení stránky, aby nebrzdila první scénu */
+  const zaLoadem = f => document.readyState === "complete" ? f() : new Promise(r => addEventListener("load", () => r(f()), { once: true }));
   const nactiStul = s => { if (stul3d) return; let ceka = null; stul3d = { otoc() {}, barva(x) { ceka = x; } };
-    import("./js/organizer3d.js").then(m => m.vytvorStul($("#stul3d"), { svetle: true, dalka: .76 })).then(o => { stul3d = o; if (ceka) o.barva(ceka); s.classList.add("bezi"); krok(); }).catch(() => {}); };
+    zaLoadem(() => import("./js/organizer3d.js")).then(m => m.vytvorStul($("#stul3d"), { svetle: true, dalka: .76 })).then(o => { stul3d = o; if (ceka) o.barva(ceka); s.classList.add("bezi"); krok(); }).catch(() => {}); };
   /* video se načte, až když se scéna blíží, a zase uvolní, když je daleko (v paměti jsou nejvýš 3–4 dekodéry) */
   const nacti = s => { if (s.classList.contains("ma-3d")) return nactiStul(s); if (stav.has(s) || !s.classList.contains("ma-video")) return; const v = s.querySelector(".otocka-platno"), o = { v, cil: 0, akt: 0, videt: false }; stav.set(s, o);
     if (!v.dataset.zapojeno) { v.dataset.zapojeno = "1"; v.addEventListener("seeked", () => { if (stav.has(s)) s.classList.add("bezi"); });

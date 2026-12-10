@@ -7,7 +7,16 @@ const VZHLED = (() => { const u = new URLSearchParams(location.search).get("vzhl
 document.documentElement.dataset.vzhled = VZHLED === "sklo" ? "sklo" : "svetly";
 if (VZHLED !== "sklo" && VZHLED !== "svetly") document.documentElement.dataset.styl = "volny";
 if (VZHLED !== "sklo" && VZHLED !== "svetly" && VZHLED !== "volny") document.documentElement.dataset.svet = "vino";
-document.head.insertAdjacentHTML("beforeend", '<link rel="stylesheet" href="css/svetly.css"><link rel="stylesheet" href="css/volny.css"><link rel="stylesheet" href="css/vino.css"><link rel="stylesheet" href="css/ramecky.css">');
+/* styly vzhledu jsou přímo v hlavičce stránek (načtou se hned); sem jen pojistka pro stránku, která je nemá */
+if (!document.querySelector('link[href="css/vino.css"]')) document.head.insertAdjacentHTML("beforeend", '<link rel="stylesheet" href="css/svetly.css"><link rel="stylesheet" href="css/volny.css"><link rel="stylesheet" href="css/vino.css"><link rel="stylesheet" href="css/ramecky.css">');
+
+/* rychlost: odkaz se při najetí myší (nebo dotyku) předem vykreslí, takže stránka se pak otevře hned (Chrome, Edge) */
+try { if (HTMLScriptElement.supports?.("speculationrules")) { const sk = document.createElement("script"); sk.type = "speculationrules";
+  const zde = location.pathname.replace(/[^/]*$/, "");
+  sk.textContent = JSON.stringify({ prerender: [{ where: { and: [{ href_matches: zde + "*" }, { not: { href_matches: "*vzhled=*" } }, { not: { href_matches: "*.mp4" } }] }, eagerness: "moderate" }] });
+  document.head.append(sk); } } catch {}
+/* rychlost: fotky a písma si pamatuje service worker (sw.js), další návštěva je načte z disku; na localhostu vypnuto kvůli vývoji */
+if ("serviceWorker" in navigator && location.protocol === "https:") addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
 
 /* =====================================================================
    E-shop VŠTE – společné části všech stránek
@@ -40,9 +49,12 @@ function fotoId(p, varianta = "") {
   if (v && typeof FOTKY !== "undefined" && FOTKY.has(v)) return v;
   return typeof FOTKY !== "undefined" && FOTKY.has(p.id) ? p.id : null;
 }
-function obrazek(p, varianta = "", lazy = true) {
-  const f = fotoId(p, varianta);
-  return f ? `<img src="img/produkty/${f}.webp" alt="${esc(p.nazev)}"${lazy ? ' loading="lazy"' : ""} decoding="async" width="800" height="800">` : ikona(p.ikona);
+/* malý náhled fotky (480 px, tools/miniatury.py); když chybí, obrázek si sám načte velkou fotku */
+function mini(src) { const m = /^(?:img\/(produkty|terka3|sceny)|(modely))\/([^/?]+)\.(?:webp|jpe?g|png)$/.exec(src || ""); return m ? `img/mini/${m[1] || m[2]}/${m[3]}.webp` : src; }
+const zalozni = src => `onerror="this.onerror=null;this.removeAttribute('srcset');this.src='${src}'"`;
+function obrazek(p, varianta = "", lazy = true, sizes = "(max-width: 700px) 50vw, 360px") {
+  const f = fotoId(p, varianta), v = `img/produkty/${f}.webp`, m = mini(v);
+  return f ? `<img src="${m}" srcset="${m} 480w, ${v} 900w" sizes="${sizes}" ${zalozni(v)} alt="${esc(p.nazev)}"${lazy ? ' loading="lazy"' : ""} decoding="async" width="800" height="800">` : ikona(p.ikona);
 }
 function pozadi() { return "var(--karta)"; }           // zpětná kompatibilita
 
